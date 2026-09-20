@@ -6217,11 +6217,16 @@
         },
         "cabin_chair_cherry": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_cabin_chair_v1_spring",
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "east": {
@@ -6229,6 +6234,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "north": {
@@ -6236,6 +6245,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "activities": [
@@ -6262,11 +6275,16 @@
         },
         "cabin_chair_walnut": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_cabin_chair_v2_spring",
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "east": {
@@ -6274,6 +6292,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "north": {
@@ -6281,6 +6303,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "activities": [
@@ -6307,11 +6333,16 @@
         },
         "cabin_chair_oak": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_cabin_chair_v3_spring",
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "east": {
@@ -6319,6 +6350,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "north": {
@@ -6326,6 +6361,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "activities": [
@@ -7794,6 +7833,176 @@
                 ]
             }
         },
+        "cottage_sofa_pink": {
+            "size": [
+                8,
+                3
+            ],
+            "collision_grid": [
+                "11111111",
+                "13333331",
+                "13333331"
+            ],
+            "south": {
+                "sprite": "spr_furniture_cottage_sofa_v1_main_south",
+                "offset": [
+                    36,
+                    8
+                ]
+            },
+            "east": {
+                "sprite": "spr_furniture_cottage_sofa_v1_main_east",
+                "offset": [
+                    12,
+                    24
+                ],
+                "top_sprite": "spr_furniture_cottage_sofa_v1_top_east",
+                "top_sprite_depth_offset": 37
+            },
+            "north": {
+                "sprite": "spr_furniture_cottage_sofa_v1_main_north",
+                "offset": [
+                    36,
+                    8
+                ],
+                "top_sprite": "spr_furniture_cottage_sofa_v1_top_north",
+                "top_sprite_depth_offset": 13
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -20,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                1
+                            ],
+                            "north": [
+                                -20,
+                                7
+                            ]
+                        },
+                        {
+                            "south": [
+                                -4,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                16
+                            ],
+                            "north": [
+                                -4,
+                                7
+                            ]
+                        },
+                        {
+                            "south": [
+                                12,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                30
+                            ],
+                            "north": [
+                                12,
+                                7
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "cottage_sofa_green": {
+            "size": [
+                8,
+                3
+            ],
+            "collision_grid": [
+                "11111111",
+                "13333331",
+                "13333331"
+            ],
+            "south": {
+                "sprite": "spr_furniture_cottage_sofa_v2_main_south",
+                "offset": [
+                    36,
+                    8
+                ]
+            },
+            "east": {
+                "sprite": "spr_furniture_cottage_sofa_v2_main_east",
+                "offset": [
+                    12,
+                    24
+                ],
+                "top_sprite": "spr_furniture_cottage_sofa_v2_top_east",
+                "top_sprite_depth_offset": 37
+            },
+            "north": {
+                "sprite": "spr_furniture_cottage_sofa_v2_main_north",
+                "offset": [
+                    36,
+                    8
+                ],
+                "top_sprite": "spr_furniture_cottage_sofa_v2_top_north",
+                "top_sprite_depth_offset": 13
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -20,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                1
+                            ],
+                            "north": [
+                                -20,
+                                7
+                            ]
+                        },
+                        {
+                            "south": [
+                                -4,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                16
+                            ],
+                            "north": [
+                                -4,
+                                7
+                            ]
+                        },
+                        {
+                            "south": [
+                                12,
+                                12
+                            ],
+                            "east": [
+                                6,
+                                30
+                            ],
+                            "north": [
+                                12,
+                                7
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
         "starter_potted_plant": {
             "south": {
                 "sprite": "spr_decor_starter_potted_plant_spring",
@@ -8138,6 +8347,17 @@
                 "FFFFFF",
                 "FFFFFF"
             ],
+            "child_grid": [
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "100010"
+            ],
             "interaction_turn_on": {
                 "turn_on_sound": "SoundEffects/Objects/LightFire",
                 "turn_off_sound": "SoundEffects/Objects/LightFireOff",
@@ -8154,7 +8374,11 @@
                     24,
                     56
                 ],
-                "on_sprite": "spr_furniture_default_fireplace_v1_spring_on"
+                "on_sprite": "spr_furniture_default_fireplace_v1_spring_on",
+                "child_grid_offset": [
+                    4,
+                    -30
+                ]
             }
         },
         "worn_nightstand": {
@@ -11160,7 +11384,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_witch_queen_throne_v1_main_south",
                 "offset": [
@@ -11213,7 +11441,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_witch_queen_throne_v2_main_south",
                 "offset": [
@@ -12372,7 +12604,7 @@
                 4,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "1",
             "south": {
                 "sprite": "spr_decor_spooky_haybale_spring_south",
@@ -12450,11 +12682,11 @@
             ],
             "collision_grid": [
                 "000000",
-                "000222",
-                "000222",
-                "000222",
-                "000222",
-                "000222"
+                "000111",
+                "000111",
+                "000111",
+                "000111",
+                "000111"
             ],
             "mirror_west": false,
             "can_be_child": false,
@@ -13129,7 +13361,7 @@
                 2,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "4",
             "mirror_west": false,
             "south": {
@@ -13400,7 +13632,7 @@
                 2,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "4",
             "mirror_west": false,
             "south": {
@@ -13938,7 +14170,7 @@
             }
         },
         "cavern_mushroom_stool_pink": {
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "1",
             "mirror_west": false,
             "south": {
@@ -14008,7 +14240,7 @@
             ]
         },
         "cavern_mushroom_stool_green": {
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "1",
             "mirror_west": false,
             "south": {
@@ -14082,7 +14314,7 @@
             ]
         },
         "cavern_mushroom_stool_purple": {
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": "1",
             "mirror_west": false,
             "south": {
@@ -18503,7 +18735,7 @@
                 6,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": [
                 "011110",
                 "011110"
@@ -18652,7 +18884,7 @@
                 6,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": [
                 "011110",
                 "011110"
@@ -18801,7 +19033,7 @@
                 6,
                 2
             ],
-            "collision_grid": "4",
+            "collision_grid": "3",
             "child_grid": [
                 "011110",
                 "011110"
@@ -27714,6 +27946,726 @@
                 "sprite": "spr_furniture_animated_bird_fountain_main"
             }
         },
+        "animated_bubble_emitter_frog": {
+            "collision_grid": "1",
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "pause_when_off": true
+            },
+            "south": {
+                "offset": [
+                    8,
+                    8
+                ],
+                "sprite": "spr_furniture_animated_bubble_emitter_frog_main_off",
+                "on_sprite": "spr_furniture_animated_bubble_emitter_frog_main_on"
+            }
+        },
+        "animated_bubble_emitter_fish": {
+            "collision_grid": "1",
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "pause_when_off": true
+            },
+            "south": {
+                "offset": [
+                    8,
+                    8
+                ],
+                "sprite": "spr_furniture_animated_bubble_emitter_fish_main_off",
+                "on_sprite": "spr_furniture_animated_bubble_emitter_fish_main_on"
+            }
+        },
+        "animated_bubble_emitter_flower": {
+            "collision_grid": "1",
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "pause_when_off": true
+            },
+            "south": {
+                "offset": [
+                    8,
+                    8
+                ],
+                "sprite": "spr_furniture_animated_bubble_emitter_flower_main_off",
+                "on_sprite": "spr_furniture_animated_bubble_emitter_flower_main_on"
+            }
+        },
+        "animated_cloud_window_v1_white": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_white_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_white_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_white": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_white_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_white_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
+        "animated_cloud_window_v1_cream": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_cream_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_cream_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_cream": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_cream_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_cream_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
+        "animated_cloud_window_v1_oak": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_oak_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_oak_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_oak": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_oak_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_oak_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
+        "animated_cloud_window_v1_walnut": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_walnut_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_walnut_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_walnut": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_walnut_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_walnut_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
+        "animated_cloud_window_v1_black": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_black_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_black_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_black": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_black_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_black_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
+        "animated_cloud_window_v1_gold": {
+            "size": [
+                5,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "00000",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "01110",
+                "00000"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v1_gold_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v1_gold_off",
+                "offset": [
+                    20,
+                    55
+                ]
+            }
+        },
+        "animated_cloud_window_v2_gold": {
+            "size": [
+                7,
+                8
+            ],
+            "collision_grid": [
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2222222",
+                "2444442"
+            ],
+            "rule_grid": [
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "WWWWWWW",
+                "FFFFFFF"
+            ],
+            "window_tiles": [
+                "0000000",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0011100",
+                "0000000",
+                "0000000"
+            ],
+            "child_grid": [
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0000000",
+                "0111100"
+            ],
+            "interaction_turn_on": {
+                "interact_local": "misc_local/turn_on",
+                "interact_local_off": "misc_local/turn_off",
+                "turn_on_sound": "SoundEffects/Objects/LampSwitch",
+                "turn_off_sound": "SoundEffects/Objects/LampSwitch",
+                "pause_when_off": false
+            },
+            "south": {
+                "sprite": "spr_furniture_animated_cloud_window_v2_gold_on",
+                "on_sprite": "spr_furniture_animated_cloud_window_v2_gold_off",
+                "offset": [
+                    28,
+                    55
+                ],
+                "child_grid_offset": [
+                    4,
+                    -5
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        [
+                            -8,
+                            8
+                        ],
+                        [
+                            8,
+                            8
+                        ]
+                    ],
+                    "direction": "south",
+                    "tag": "seat"
+                }
+            ]
+        },
         "queen_berry_trophy": {
             "collision_grid": "1",
             "south": {
@@ -28946,11 +29898,13 @@
             "interaction_turn_on": {
                 "interact_local": "misc_local/turn_on",
                 "interact_local_off": "misc_local/turn_off",
-                "pause_when_off": true
+                "turn_on_sound": "SoundEffects/Objects/VoidSwitch",
+                "turn_off_sound": "SoundEffects/Objects/VoidSwitch",
+                "pause_when_off": false
             },
             "south": {
-                "sprite": "spr_furniture_ruins_window_v1_main_off",
-                "on_sprite": "spr_furniture_ruins_window_v1_main_on",
+                "sprite": "spr_furniture_ruins_window_v1_main_on",
+                "on_sprite": "spr_furniture_ruins_window_v1_main_off",
                 "offset": [
                     12,
                     55
@@ -28975,11 +29929,13 @@
             "interaction_turn_on": {
                 "interact_local": "misc_local/turn_on",
                 "interact_local_off": "misc_local/turn_off",
-                "pause_when_off": true
+                "turn_on_sound": "SoundEffects/Objects/VoidSwitch",
+                "turn_off_sound": "SoundEffects/Objects/VoidSwitch",
+                "pause_when_off": false
             },
             "south": {
-                "sprite": "spr_furniture_ruins_window_v2_main_off",
-                "on_sprite": "spr_furniture_ruins_window_v2_main_on",
+                "sprite": "spr_furniture_ruins_window_v2_main_on",
+                "on_sprite": "spr_furniture_ruins_window_v2_main_off",
                 "offset": [
                     12,
                     55
@@ -29004,11 +29960,13 @@
             "interaction_turn_on": {
                 "interact_local": "misc_local/turn_on",
                 "interact_local_off": "misc_local/turn_off",
-                "pause_when_off": true
+                "turn_on_sound": "SoundEffects/Objects/VoidSwitch",
+                "turn_off_sound": "SoundEffects/Objects/VoidSwitch",
+                "pause_when_off": false
             },
             "south": {
-                "sprite": "spr_furniture_ruins_window_v3_main_off",
-                "on_sprite": "spr_furniture_ruins_window_v3_main_on",
+                "sprite": "spr_furniture_ruins_window_v3_main_on",
+                "on_sprite": "spr_furniture_ruins_window_v3_main_off",
                 "offset": [
                     12,
                     55
@@ -30413,11 +31371,16 @@
         },
         "dingy_chair_v1": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_dingy_cardboard_box_chair_v1_main_south",
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "east": {
@@ -30425,6 +31388,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "north": {
@@ -30432,6 +31399,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "west": {
@@ -30439,6 +31410,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "activities": [
@@ -30469,11 +31444,16 @@
         },
         "dingy_chair_v2": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_dingy_cardboard_box_chair_v2_main_south",
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "east": {
@@ -30481,6 +31461,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "north": {
@@ -30488,6 +31472,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "west": {
@@ -30495,6 +31483,10 @@
                 "offset": [
                     8,
                     0
+                ],
+                "child_grid_offset": [
+                    0,
+                    -7
                 ]
             },
             "activities": [
@@ -31020,7 +32012,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_void_throne_1_v1_main_south",
                 "offset": [
@@ -31073,7 +32069,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_void_throne_1_v2_main_south",
                 "offset": [
@@ -31409,11 +32409,11 @@
                 "interact_local_off": "misc_local/turn_off",
                 "turn_on_sound": "SoundEffects/Objects/VoidSwitch",
                 "turn_off_sound": "SoundEffects/Objects/VoidSwitch",
-                "pause_when_off": true
+                "pause_when_off": false
             },
             "south": {
-                "sprite": "spr_furniture_void_window_v1_main_off",
-                "on_sprite": "spr_furniture_void_window_v1_main_on",
+                "sprite": "spr_furniture_void_window_v1_main_on",
+                "on_sprite": "spr_furniture_void_window_v1_main_off",
                 "offset": [
                     12,
                     55
@@ -31440,11 +32440,11 @@
                 "interact_local_off": "misc_local/turn_off",
                 "turn_on_sound": "SoundEffects/Objects/VoidSwitch",
                 "turn_off_sound": "SoundEffects/Objects/VoidSwitch",
-                "pause_when_off": true
+                "pause_when_off": false
             },
             "south": {
-                "sprite": "spr_furniture_void_window_v2_main_off",
-                "on_sprite": "spr_furniture_void_window_v2_main_on",
+                "sprite": "spr_furniture_void_window_v2_main_on",
+                "on_sprite": "spr_furniture_void_window_v2_main_off",
                 "offset": [
                     12,
                     55
@@ -32854,10 +33854,10 @@
             "collision_grid": [
                 "222200",
                 "022222",
-                "000222",
-                "000222",
-                "000022",
-                "000022"
+                "000111",
+                "000111",
+                "000011",
+                "000011"
             ],
             "mirror_west": false,
             "can_be_child": false,
@@ -32910,10 +33910,10 @@
             "collision_grid": [
                 "222200",
                 "022222",
-                "000222",
-                "000222",
-                "000022",
-                "000022"
+                "000111",
+                "000111",
+                "000011",
+                "000011"
             ],
             "mirror_west": false,
             "can_be_child": false,
@@ -33564,10 +34564,10 @@
             ],
             "collision_grid": [
                 "2222",
-                "2332",
-                "2332",
-                "2332",
-                "2332"
+                "2442",
+                "2442",
+                "2442",
+                "2442"
             ],
             "south": {
                 "sprite": "spr_furniture_cherry_chair_main_south",
@@ -33738,11 +34738,16 @@
         },
         "lemon_stool": {
             "collision_grid": "3",
+            "child_grid": "1",
             "south": {
                 "sprite": "spr_furniture_lemon_stool_main_south",
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "east": {
@@ -33750,6 +34755,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "north": {
@@ -33757,6 +34766,10 @@
                 "offset": [
                     8,
                     8
+                ],
+                "child_grid_offset": [
+                    0,
+                    -5
                 ]
             },
             "activities": [
@@ -33941,10 +34954,10 @@
             "collision_grid": [
                 "00033000",
                 "00033000",
-                "22233222",
-                "22222222",
-                "22222222",
-                "22222222"
+                "11144111",
+                "11122111",
+                "11122111",
+                "11122111"
             ],
             "south": {
                 "sprite": "spr_furniture_adeline_desk_main",
@@ -33976,7 +34989,7 @@
             ],
             "collision_grid": [
                 "003300",
-                "113311",
+                "003300",
                 "113311",
                 "111111",
                 "111111"
@@ -34068,9 +35081,9 @@
                 5
             ],
             "collision_grid": [
-                "1111111",
-                "1111111",
-                "1111111",
+                "2222222",
+                "2222222",
+                "2222222",
                 "0033300",
                 "0033300"
             ],
@@ -34114,8 +35127,8 @@
             ],
             "collision_grid": [
                 "00111",
-                "33111",
-                "33111",
+                "33222",
+                "33222",
                 "00111"
             ],
             "south": {
@@ -34154,7 +35167,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_caldarus_chair_main_south",
                 "offset": [
@@ -34223,10 +35240,10 @@
             ],
             "collision_grid": [
                 "0033300",
-                "1133311",
-                "1111111",
-                "1111111",
-                "1111111"
+                "1144411",
+                "1122211",
+                "1122211",
+                "1122211"
             ],
             "south": {
                 "sprite": "spr_furniture_caldarus_desk_main_south",
@@ -34257,8 +35274,8 @@
                 4
             ],
             "collision_grid": [
-                "001111100",
-                "111111100",
+                "002222200",
+                "112222200",
                 "111000111",
                 "000000010"
             ],
@@ -34360,11 +35377,11 @@
                 5
             ],
             "collision_grid": [
-                "111111111",
-                "111111111",
-                "111111111",
-                "111111111",
-                "000000330"
+                "222222222",
+                "222222222",
+                "222222222",
+                "222222222",
+                "000003330"
             ],
             "south": {
                 "sprite": "spr_furniture_celine_desk_main_north",
@@ -34403,8 +35420,8 @@
                 3
             ],
             "collision_grid": [
-                "111111",
-                "111111",
+                "222222",
+                "222222",
                 "000011"
             ],
             "south": {
@@ -34511,11 +35528,11 @@
             ],
             "collision_grid": [
                 "00033000",
-                "11133111",
-                "11111111",
-                "11111111",
-                "11111111",
-                "11111111"
+                "22244222",
+                "22222222",
+                "22222222",
+                "22222222",
+                "22222222"
             ],
             "south": {
                 "sprite": "spr_furniture_eiland_desk_main",
@@ -34546,8 +35563,8 @@
                 3
             ],
             "collision_grid": [
-                "11111111",
-                "11111111",
+                "22222222",
+                "22222222",
                 "00000011"
             ],
             "south": {
@@ -34591,7 +35608,7 @@
                 3
             ],
             "collision_grid": [
-                "1111",
+                "2222",
                 "1331",
                 "1331"
             ],
@@ -34651,9 +35668,9 @@
             "collision_grid": [
                 "0033300",
                 "0033300",
-                "1133311",
-                "1111111",
-                "1111111"
+                "1144411",
+                "1122211",
+                "1122211"
             ],
             "south": {
                 "sprite": "spr_furniture_hayden_desk_main",
@@ -34662,7 +35679,7 @@
                     15
                 ],
                 "top_sprite": "spr_furniture_hayden_desk_top",
-                "top_sprite_depth_offset": 24
+                "top_sprite_depth_offset": 2
             },
             "activities": [
                 {
@@ -34683,7 +35700,7 @@
                 7,
                 2
             ],
-            "collision_grid": "1",
+            "collision_grid": "2",
             "south": {
                 "sprite": "spr_furniture_hayden_crop_station_spring",
                 "offset": [
@@ -34804,7 +35821,7 @@
                 3
             ],
             "collision_grid": [
-                "1111",
+                "2222",
                 "3333",
                 "3333"
             ],
@@ -34991,7 +36008,7 @@
                 3
             ],
             "collision_grid": [
-                "1111",
+                "2222",
                 "1331",
                 "1331"
             ],
@@ -35049,9 +36066,9 @@
                 4
             ],
             "collision_grid": [
-                "1111111",
-                "1111111",
-                "1111111",
+                "1122111",
+                "1122111",
+                "1122111",
                 "0033000"
             ],
             "south": {
@@ -35082,10 +36099,10 @@
             "collision_grid": [
                 "222200",
                 "022222",
-                "000222",
-                "000222",
-                "000022",
-                "000022"
+                "000111",
+                "000111",
+                "000011",
+                "000011"
             ],
             "mirror_west": false,
             "can_be_child": false,
@@ -35136,7 +36153,7 @@
                 3
             ],
             "collision_grid": [
-                "1111",
+                "2222",
                 "1331",
                 "1331"
             ],
@@ -35196,9 +36213,9 @@
             "collision_grid": [
                 "003300",
                 "003300",
-                "113311",
-                "111111",
-                "111111"
+                "114411",
+                "112211",
+                "112211"
             ],
             "south": {
                 "sprite": "spr_furniture_reina_desk_main",
@@ -35229,8 +36246,8 @@
                 3
             ],
             "collision_grid": [
-                "111111111",
-                "111111111",
+                "111111222",
+                "111111222",
                 "000000000"
             ],
             "can_be_child": false,
@@ -35283,7 +36300,7 @@
                 3
             ],
             "collision_grid": [
-                "111",
+                "222",
                 "131",
                 "131"
             ],
@@ -35382,11 +36399,11 @@
             ],
             "collision_grid": [
                 "000000",
-                "000222",
-                "000222",
-                "000222",
-                "000222",
-                "000222"
+                "000111",
+                "000111",
+                "000111",
+                "000111",
+                "000111"
             ],
             "mirror_west": false,
             "can_be_child": false,
@@ -35428,7 +36445,11 @@
                 3,
                 3
             ],
-            "collision_grid": "3",
+            "collision_grid": [
+                "444",
+                "333",
+                "333"
+            ],
             "south": {
                 "sprite": "spr_furniture_seridia_chair_main_south",
                 "offset": [
@@ -35482,10 +36503,10 @@
             ],
             "collision_grid": [
                 "000333000",
-                "333131111",
-                "111111111",
-                "111111111",
-                "011111110"
+                "444242222",
+                "222222222",
+                "222222222",
+                "022222220"
             ],
             "south": {
                 "sprite": "spr_furniture_seridia_desk_main_south",
@@ -35536,9 +36557,9 @@
                 3
             ],
             "collision_grid": [
-                "11111111",
-                "11111111",
-                "01111110"
+                "11122111",
+                "11122111",
+                "01122110"
             ],
             "light_always_on": {
                 "light": "circle_hundred",
@@ -35578,7 +36599,7 @@
                 3
             ],
             "collision_grid": [
-                "1111",
+                "2222",
                 "1331",
                 "3333"
             ],
@@ -35637,9 +36658,9 @@
             ],
             "collision_grid": [
                 "00033000",
-                "11133111",
-                "11111111",
-                "11111111"
+                "22244111",
+                "22222111",
+                "22222111"
             ],
             "south": {
                 "sprite": "spr_furniture_valen_desk_main",
@@ -35670,9 +36691,9 @@
                 3
             ],
             "collision_grid": [
-                "1133111333111",
-                "1111111111111",
-                "1111111111111"
+                "1134222444222",
+                "1112222222222",
+                "1112222222222"
             ],
             "south": {
                 "sprite": "spr_furniture_valen_potion_station_main_south",
@@ -36908,6 +37929,941 @@
                 ]
             }
         },
+        "ornate_painted_screen_white": {
+            "size": [
+                8,
+                1
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_ornate_painted_screen_white_spring_south",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_painted_screen_white_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_painted_screen_white_spring_north",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_ornate_painted_screen_white_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            }
+        },
+        "ornate_painted_screen_walnut": {
+            "size": [
+                8,
+                1
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_ornate_painted_screen_walnut_spring_south",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_painted_screen_walnut_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_painted_screen_walnut_spring_north",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_ornate_painted_screen_walnut_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            }
+        },
+        "ornate_painted_screen_oak": {
+            "size": [
+                8,
+                1
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_ornate_painted_screen_oak_spring_south",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_painted_screen_oak_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_painted_screen_oak_spring_north",
+                "offset": [
+                    32,
+                    4
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_ornate_painted_screen_oak_spring_east",
+                "offset": [
+                    0,
+                    60
+                ]
+            }
+        },
+        "ornate_sofa_v1": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v1_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v1_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v1_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v1_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v2": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v2_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v2_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v2_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v2_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v3": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v3_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v3_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v3_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v3_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v4": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v4_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v4_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v4_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v4_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v5": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v5_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v5_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v5_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v5_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v6": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v6_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v6_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v6_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v6_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "ornate_sofa_v7": {
+            "size": [
+                10,
+                3
+            ],
+            "collision_grid": [
+                "1111111111",
+                "1133333311",
+                "1133333311"
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_sofa_v7_spring_south",
+                "offset": [
+                    40,
+                    5
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_ornate_sofa_v7_spring_east",
+                "offset": [
+                    12,
+                    21
+                ],
+                "top_sprite": "spr_decor_ornate_sofa_v7_top_east",
+                "top_sprite_depth_offset": 50
+            },
+            "north": {
+                "sprite": "spr_decor_ornate_sofa_v7_spring_north",
+                "offset": [
+                    40,
+                    21
+                ]
+            },
+            "activities": [
+                {
+                    "positions": [
+                        {
+                            "south": [
+                                -16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                40
+                            ],
+                            "north": [
+                                16,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                0,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                24
+                            ],
+                            "north": [
+                                0,
+                                -6
+                            ]
+                        },
+                        {
+                            "south": [
+                                16,
+                                13
+                            ],
+                            "east": [
+                                8,
+                                8
+                            ],
+                            "north": [
+                                -16,
+                                -6
+                            ]
+                        }
+                    ],
+                    "tag": "seat"
+                }
+            ]
+        },
+        "mini_tea_set_cup_walnut": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_cup_walnut_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_cup_walnut_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_cup_walnut_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_cup_walnut_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "mini_tea_set_cup_white": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_cup_white_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_cup_white_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_cup_white_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_cup_white_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "mini_tea_set_cup_oak": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_cup_oak_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_cup_oak_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_cup_oak_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_cup_oak_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "mini_tea_set_teapot_walnut": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_teapot_walnut_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_teapot_walnut_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_teapot_walnut_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_teapot_walnut_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "mini_tea_set_teapot_white": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_teapot_white_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_teapot_white_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_teapot_white_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_teapot_white_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "mini_tea_set_teapot_oak": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_decor_mini_tea_set_teapot_oak_spring_south",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_mini_tea_set_teapot_oak_spring_east",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_mini_tea_set_teapot_oak_spring_north",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "west": {
+                "sprite": "spr_decor_mini_tea_set_teapot_oak_spring_west",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "ornate_banister_walnut": {
+            "fence": true,
+            "on_twos_only": true,
+            "bird_perch": [
+                0,
+                -16
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_banister_walnut",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "ornate_banister_white": {
+            "fence": true,
+            "on_twos_only": true,
+            "bird_perch": [
+                0,
+                -16
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_banister_white",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "ornate_banister_oak": {
+            "fence": true,
+            "on_twos_only": true,
+            "bird_perch": [
+                0,
+                -16
+            ],
+            "south": {
+                "sprite": "spr_decor_ornate_banister_oak",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
         "dragon_ruins_pillar_v1": {
             "collision_grid": "2",
             "south": {
@@ -37198,6 +39154,17 @@
                 "FFFFFF",
                 "FFFFFF"
             ],
+            "child_grid": [
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "000000",
+                "111111"
+            ],
             "interaction_turn_on": {
                 "turn_on_sound": "SoundEffects/Objects/LightFire",
                 "turn_off_sound": "SoundEffects/Objects/LightFireOff",
@@ -37215,7 +39182,11 @@
                     65
                 ],
                 "on_sprite": "spr_decor_dragon_fireplace_spring_on",
-                "floor_sprite": "spr_decor_dragon_fireplace_bottom_off"
+                "floor_sprite": "spr_decor_dragon_fireplace_bottom_off",
+                "child_grid_offset": [
+                    0,
+                    -32
+                ]
             }
         },
         "large_dragon_rug": {
@@ -38743,6 +40714,272 @@
                 "offset": [
                     16,
                     23
+                ]
+            }
+        },
+        "painting_fields_of_mistria": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_fields_of_mistria_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_town": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_town_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_farm": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_farm_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_forest": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_forest_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_unknown": {
+            "size": [
+                4,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_unknown_main",
+                "offset": [
+                    16,
+                    55
+                ]
+            }
+        },
+        "painting_hills": {
+            "size": [
+                4,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_hills_main",
+                "offset": [
+                    16,
+                    55
+                ]
+            }
+        },
+        "painting_ocean_horizon": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_ocean_horizon_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_henrietta": {
+            "size": [
+                4,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_henrietta_main",
+                "offset": [
+                    16,
+                    55
+                ]
+            }
+        },
+        "painting_lava": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_lava_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_wildflowers_v1": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_wildflowers_v1_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_wildflowers_v2": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_wildflowers_v2_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_leaves_v1": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_leaves_v1_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_leaves_v2": {
+            "size": [
+                6,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_leaves_v2_main",
+                "offset": [
+                    24,
+                    55
+                ]
+            }
+        },
+        "painting_mushroom_v1": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_mushroom_v1_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_mushroom_v2": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_mushroom_v2_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_lilac_v1": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_lilac_v1_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_lilac_v2": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_lilac_v2_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_rose_v1": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_rose_v1_main",
+                "offset": [
+                    12,
+                    55
+                ]
+            }
+        },
+        "painting_rose_v2": {
+            "size": [
+                3,
+                7
+            ],
+            "rule_grid": "W",
+            "south": {
+                "sprite": "spr_decor_painting_rose_v2_main",
+                "offset": [
+                    12,
+                    55
                 ]
             }
         }

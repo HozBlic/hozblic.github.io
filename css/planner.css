@@ -155,7 +155,7 @@
 }
 
 .dropdown-section.open>.dropdown-section-items {
-    max-height: 10000px;
+    max-height: 20000px;
 }
 
 .dropdown_wrap .dropdown.searching {
@@ -170,7 +170,7 @@
 }
 
 .dropdown.searching .dropdown-section-items {
-    max-height: 10000px;
+    max-height: 20000px;
 }
 
 
