@@ -1312,6 +1312,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "max_occupants": 4,
                 "permitted_animal_size": "large",
                 "double_manger": false,
@@ -1436,6 +1437,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "max_occupants": 8,
                 "permitted_animal_size": "large",
                 "double_manger": true,
@@ -1560,6 +1562,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "max_occupants": 12,
                 "permitted_animal_size": "large",
                 "double_manger": true,
@@ -1592,6 +1595,126 @@
                 "winter": [
                     "spr_placeable_large_barn_red_winter",
                     "spr_placeable_large_barn_black_winter"
+                ]
+            }
+        },
+        "large_barn_gold": {
+            "size": [
+                18,
+                12
+            ],
+            "collision_grid": [
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "222222222222222222",
+                "000000000000000000"
+            ],
+            "blueprints": [
+                "large_barn_gold_blueprint"
+            ],
+            "farm_plate": {
+                "sprite": "spr_stable_name_plate_spring",
+                "offset": [
+                    52,
+                    2
+                ]
+            },
+            "name": "Large Gold Barn",
+            "location_id": "large_barn_gold",
+            "offset": [
+                72,
+                86
+            ],
+            "door_hides_on_open": false,
+            "door_offset": [
+                0,
+                1
+            ],
+            "transition_offset": [
+                -16,
+                -14
+            ],
+            "light_bottom_offset": [
+                0,
+                -46
+            ],
+            "light_top_offset": [
+                0,
+                -2
+            ],
+            "door_closed": [
+                "spr_placeable_large_barn_gold_door_spring_closed"
+            ],
+            "open_door": true,
+            "doorway_floor": [
+                "spr_placeable_large_barn_gold_door_doorway_floor_closed"
+            ],
+            "entrance_offset": [
+                0,
+                -18
+            ],
+            "transparency_boxes": [
+                {
+                    "offset": [
+                        8,
+                        -42
+                    ],
+                    "size": [
+                        128,
+                        42
+                    ]
+                },
+                {
+                    "offset": [
+                        24,
+                        -64
+                    ],
+                    "size": [
+                        96,
+                        24
+                    ]
+                }
+            ],
+            "stable": {
+                "gold": true,
+                "max_occupants": 12,
+                "permitted_animal_size": "large",
+                "double_manger": true,
+                "manger_size": 6,
+                "incubators": 0,
+                "farm_bell": {
+                    "idle": "spr_stable_bell_gold_spring_idle",
+                    "ring": "spr_stable_bell_gold_spring_ring",
+                    "offset": [
+                        -52,
+                        2
+                    ]
+                },
+                "send_animal_in_offset": [
+                    0,
+                    32
+                ],
+                "send_animal_out_offset": [
+                    0,
+                    0
+                ],
+                "exit_direction": "south",
+                "animal_door_point": "large_barn/animal_door"
+            },
+            "sprites": {
+                "spring": [
+                    "spr_placeable_large_barn_gold_spring"
+                ],
+                "winter": [
+                    "spr_placeable_large_barn_gold_winter"
                 ]
             }
         },
@@ -1690,6 +1813,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "double_manger": false,
                 "manger_size": 4,
                 "incubators": 1,
@@ -1822,6 +1946,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "double_manger": true,
                 "manger_size": 4,
                 "incubators": 2,
@@ -1964,6 +2089,7 @@
                 }
             ],
             "stable": {
+                "gold": false,
                 "double_manger": true,
                 "manger_size": 6,
                 "incubators": 4,
@@ -1996,6 +2122,143 @@
                 "winter": [
                     "spr_placeable_large_coop_red_winter",
                     "spr_placeable_large_coop_black_winter"
+                ]
+            }
+        },
+        "large_coop_gold": {
+            "size": [
+                16,
+                12
+            ],
+            "collision_grid": [
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222200",
+                "2222222222222210",
+                "2222222222224400",
+                "2222222222222210",
+                "0000000000000000"
+            ],
+            "blueprints": [
+                "large_coop_gold_blueprint"
+            ],
+            "farm_plate": {
+                "sprite": "spr_stable_name_plate_spring",
+                "offset": [
+                    40,
+                    1
+                ]
+            },
+            "name": "Large Gold Coop",
+            "location_id": "large_coop_gold",
+            "offset": [
+                56,
+                87
+            ],
+            "entrance_offset": [
+                39,
+                -14
+            ],
+            "open_door": false,
+            "door_hides_on_open": true,
+            "door_offset": [
+                0,
+                -1
+            ],
+            "transition_offset": [
+                -8,
+                -19
+            ],
+            "light_bottom_offset": [
+                0,
+                -46
+            ],
+            "light_top_offset": [
+                0,
+                0
+            ],
+            "door_closed": [
+                "spr_placeable_small_coop_gold_door_spring_closed"
+            ],
+            "doorway_floor": [
+                "spr_placeable_small_coop_gold_door_doorwayfloor_closed"
+            ],
+            "ramps": [
+                "spr_placeable_large_coop_gold_ramp_spring"
+            ],
+            "ramp_offset": [
+                55,
+                -23
+            ],
+            "transparency_boxes": [
+                {
+                    "offset": [
+                        8,
+                        -32
+                    ],
+                    "size": [
+                        102,
+                        32
+                    ]
+                },
+                {
+                    "offset": [
+                        16,
+                        -44
+                    ],
+                    "size": [
+                        84,
+                        12
+                    ]
+                },
+                {
+                    "offset": [
+                        24,
+                        -52
+                    ],
+                    "size": [
+                        68,
+                        8
+                    ]
+                }
+            ],
+            "stable": {
+                "gold": true,
+                "double_manger": true,
+                "manger_size": 6,
+                "incubators": 4,
+                "max_occupants": 12,
+                "permitted_animal_size": "small",
+                "farm_bell": {
+                    "idle": "spr_stable_bell_gold_spring_idle",
+                    "ring": "spr_stable_bell_gold_spring_ring",
+                    "offset": [
+                        -36,
+                        1
+                    ]
+                },
+                "send_animal_in_offset": [
+                    24,
+                    4
+                ],
+                "send_animal_out_offset": [
+                    0,
+                    0
+                ],
+                "exit_direction": "east",
+                "animal_door_point": "large_coop/animal_door"
+            },
+            "sprites": {
+                "spring": [
+                    "spr_placeable_large_coop_gold_spring"
+                ],
+                "winter": [
+                    "spr_placeable_large_coop_gold_winter"
                 ]
             }
         },
@@ -12818,6 +13081,25 @@
                 "inventory_size": 30
             }
         },
+        "stable_storage_chest_gold": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_furniture_gold_chest_spring_closed",
+                "offset": [
+                    14,
+                    0
+                ]
+            },
+            "interaction_chest": {
+                "open_sprite": "spr_furniture_gold_chest_spring_opened",
+                "opening_sprite": "spr_furniture_gold_chest_spring_opening",
+                "bounce_sprite": "spr_furniture_gold_chest_spring_bounce",
+                "inventory_size": 54
+            }
+        },
         "stable_window": {
             "size": [
                 4,
@@ -12835,6 +13117,29 @@
             ],
             "south": {
                 "sprite": "spr_stable_window_spring",
+                "offset": [
+                    16,
+                    55
+                ]
+            }
+        },
+        "stable_window_gold": {
+            "size": [
+                4,
+                7
+            ],
+            "rule_grid": "W",
+            "window_tiles": [
+                "0000",
+                "0000",
+                "0000",
+                "1111",
+                "1111",
+                "0000",
+                "0000"
+            ],
+            "south": {
+                "sprite": "spr_stable_window_gold_spring",
                 "offset": [
                     16,
                     55
@@ -16007,6 +16312,17 @@
                 ]
             }
         },
+        "construction_fence_gold": {
+            "on_twos_only": true,
+            "fence": true,
+            "south": {
+                "sprite": "spr_construction_fence_gold_main",
+                "offset": [
+                    8,
+                    5
+                ]
+            }
+        },
         "stable_crafting_table": {
             "size": [
                 4,
@@ -16164,6 +16480,45 @@
                 ]
             }
         },
+        "coop_construction_large_mc_gold": {
+            "size": [
+                1,
+                1
+            ],
+            "south": {
+                "sprite": "spr_coop_construction_large_mc_gold_spring",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
+        "coop_construction_large_tl_gold": {
+            "size": [
+                1,
+                1
+            ],
+            "south": {
+                "sprite": "spr_coop_construction_large_tl_gold_spring",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
+        "coop_construction_large_tr_gold": {
+            "size": [
+                1,
+                1
+            ],
+            "south": {
+                "sprite": "spr_coop_construction_large_tr_gold_spring",
+                "offset": [
+                    0,
+                    -8
+                ]
+            }
+        },
         "small_coop_construction_dropcloth": {
             "size": [
                 12,
@@ -16209,6 +16564,23 @@
             "rug": true,
             "south": {
                 "sprite": "spr_coop_dropcloth_large",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
+        "large_coop_construction_dropcloth_gold": {
+            "size": [
+                16,
+                12
+            ],
+            "mirror_west": false,
+            "collision_grid": "0",
+            "depth_to_floor": true,
+            "rug": true,
+            "south": {
+                "sprite": "spr_coop_dropcloth_large_gold",
                 "offset": [
                     0,
                     0
@@ -16332,6 +16704,32 @@
                 ]
             }
         },
+        "barn_construction_large_tl_gold": {
+            "size": [
+                1,
+                1
+            ],
+            "south": {
+                "sprite": "spr_barn_construction_large_tl_gold_spring",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
+        "barn_construction_large_tm_gold": {
+            "size": [
+                1,
+                1
+            ],
+            "south": {
+                "sprite": "spr_barn_construction_large_tm_gold_spring",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
         "small_barn_construction_dropcloth": {
             "size": [
                 14,
@@ -16377,6 +16775,23 @@
             "rug": true,
             "south": {
                 "sprite": "spr_barn_dropcloth_large",
+                "offset": [
+                    0,
+                    0
+                ]
+            }
+        },
+        "large_barn_construction_dropcloth_gold": {
+            "size": [
+                18,
+                12
+            ],
+            "mirror_west": false,
+            "collision_grid": "0",
+            "depth_to_floor": true,
+            "rug": true,
+            "south": {
+                "sprite": "spr_barn_dropcloth_large_gold",
                 "offset": [
                     0,
                     0
@@ -25598,7 +26013,9 @@
             "destructable": false,
             "placeable_locations": [
                 "large_coop",
-                "large_barn"
+                "large_barn",
+                "large_coop_gold",
+                "large_barn_gold"
             ],
             "essence_machine": {
                 "interaction_fiddle_path": "interaction/ocarina_offset",
@@ -34019,7 +34436,9 @@
             "mirror_west": false,
             "placeable_locations": [
                 "large_coop",
-                "large_barn"
+                "large_barn",
+                "large_coop_gold",
+                "large_barn_gold"
             ],
             "collision_grid": "2",
             "south": {
@@ -40982,6 +41401,244 @@
                     55
                 ]
             }
+        },
+        "golden_fence": {
+            "on_twos_only": true,
+            "fence": true,
+            "south": {
+                "sprite": "spr_decor_golden_fence_main",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "gold_alpaca_statue": {
+            "size": [
+                2,
+                3
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_gold_alpaca_statue_main_south",
+                "offset": [
+                    8,
+                    16
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_alpaca_statue_main_east",
+                "offset": [
+                    12,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_alpaca_statue_main_north",
+                "offset": [
+                    8,
+                    16
+                ]
+            }
+        },
+        "gold_capybara_statue": {
+            "size": [
+                2,
+                3
+            ],
+            "south": {
+                "sprite": "spr_decor_gold_capybara_statue_main_south",
+                "offset": [
+                    8,
+                    0
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_capybara_statue_main_east",
+                "offset": [
+                    12,
+                    0
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_capybara_statue_main_north",
+                "offset": [
+                    8,
+                    0
+                ]
+            }
+        },
+        "gold_chicken_statue": {
+            "south": {
+                "sprite": "spr_decor_gold_chicken_statue_main_south",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_chicken_statue_main_east",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_chicken_statue_main_north",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "gold_cow_statue": {
+            "size": [
+                2,
+                4
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_gold_cow_statue_main_south",
+                "offset": [
+                    8,
+                    24
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_cow_statue_main_east",
+                "offset": [
+                    16,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_cow_statue_main_north",
+                "offset": [
+                    8,
+                    24
+                ]
+            }
+        },
+        "gold_duck_statue": {
+            "south": {
+                "sprite": "spr_decor_gold_duck_statue_main_south",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_duck_statue_main_east",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_duck_statue_main_north",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "gold_horse_statue": {
+            "size": [
+                2,
+                3
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_gold_horse_statue_main_south",
+                "offset": [
+                    8,
+                    16
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_horse_statue_main_east",
+                "offset": [
+                    12,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_horse_statue_main_north",
+                "offset": [
+                    8,
+                    16
+                ]
+            }
+        },
+        "gold_rabbit_statue": {
+            "south": {
+                "sprite": "spr_decor_gold_rabbit_statue_main_south",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_rabbit_statue_main_east",
+                "offset": [
+                    8,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_rabbit_statue_main_north",
+                "offset": [
+                    8,
+                    8
+                ]
+            }
+        },
+        "gold_sheep_statue": {
+            "size": [
+                2,
+                3
+            ],
+            "collision_grid": "2",
+            "south": {
+                "sprite": "spr_decor_gold_sheep_statue_main_south",
+                "offset": [
+                    8,
+                    16
+                ]
+            },
+            "east": {
+                "sprite": "spr_decor_gold_sheep_statue_main_east",
+                "offset": [
+                    12,
+                    8
+                ]
+            },
+            "north": {
+                "sprite": "spr_decor_gold_sheep_statue_main_north",
+                "offset": [
+                    8,
+                    16
+                ]
+            }
+        },
+        "gold_chest": {
+            "size": [
+                4,
+                2
+            ],
+            "south": {
+                "sprite": "spr_furniture_gold_chest_spring_closed",
+                "offset": [
+                    16,
+                    0
+                ]
+            },
+            "interaction_chest": {
+                "open_sprite": "spr_furniture_gold_chest_spring_opened",
+                "opening_sprite": "spr_furniture_gold_chest_spring_opening",
+                "bounce_sprite": "spr_furniture_gold_chest_spring_bounce",
+                "inventory_size": 54
+            }
         }
     },
     "grass": {
@@ -42192,6 +42849,12 @@
                         2
                     ],
                     "exclusive": false
+                },
+                {
+                    "item": "perfect_iron_ore",
+                    "chance": 1,
+                    "exclusive": false,
+                    "perfect_pick_chance": 1
                 }
             ],
             "hp": 6,
@@ -42557,7 +43220,8 @@
                 {
                     "item": "perfect_pink_diamond",
                     "chance": 5,
-                    "exclusive": false
+                    "exclusive": false,
+                    "perfect_pick_chance": 5
                 }
             ],
             "hp": 15,

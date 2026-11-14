@@ -2278,8 +2278,8 @@ async function loadMenuItems() {
     $('.dropdown-item.house_upgrade').removeClass('selected');
     $(`.dropdown-item.house_upgrade[data-value="${objMistriaDataPlanner.house_upgrade}"]`).addClass('selected');
 
-    const objTabs = await (await fetch('json/tabs_planner.json?v=5')).json();
-    objItemsPlanner = await (await fetch('json/items_planner.json?v=2')).json();
+    const objTabs = await (await fetch('json/tabs_planner.json?v=6')).json();
+    objItemsPlanner = await (await fetch('json/items_planner.json?v=3')).json();
 
     var setTips = new Set();
     var setTipsHtml = new Set();
@@ -3478,8 +3478,8 @@ function sectionActions(strAction) {
 
 $(function () {
     (async () => {
-        objKeyItemDict = await (await fetch('../json/dict.json?v=4')).json();
-        objItemKeyDict = await (await fetch('../json/dict_reverse.json?v=4')).json();
+        objKeyItemDict = await (await fetch('../json/dict.json?v=5')).json();
+        objItemKeyDict = await (await fetch('../json/dict_reverse.json?v=5')).json();
 
         objSoilIndex = {
             'grass': objItemKeyDict['tile_grassautotile'][0],
@@ -3493,8 +3493,8 @@ $(function () {
         const objDefaultItems = objMistriaDataPlannerDefault.layout[0].farm.none;
         arrDefaultElements = objDefaultItems[intBorderFenceIndex].concat(objDefaultItems[intStarterFenceIndex]).map(arrCoord => arrCoord.join(","));
 
-        objSpriteCategories = await (await fetch('../json/categories.json?v=4')).json();
-        objZindex_Items = await (await fetch('../json/zindexes.json?v=2')).json();
+        objSpriteCategories = await (await fetch('../json/categories.json?v=5')).json();
+        objZindex_Items = await (await fetch('../json/zindexes.json?v=3')).json();
 
         arrGrid_Collision = await (await fetch('../json/collision.json')).json();
         arrCollisionUpgradeGrid = await (await fetch('../json/collision_houseupgrade.json')).json();

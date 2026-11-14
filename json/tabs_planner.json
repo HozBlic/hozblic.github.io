@@ -114,8 +114,8 @@
                     "img_item_path": "items/"
                 },
                 "items": [
-                    10,
-                    15
+                    15,
+                    10
                 ]
             },
             "soil": {
@@ -430,8 +430,27 @@
             },
             "9": {
                 "info": {
-                    "name": "Cooking Set",
+                    "name": "Chicken Statue Set",
                     "img": "9",
+                    "img_item_section_path": "furniture_sets/",
+                    "img_item_path": "items/"
+                },
+                "items": [
+                    1865,
+                    1866,
+                    1867,
+                    1868,
+                    1869,
+                    1870,
+                    1871,
+                    1872,
+                    1873
+                ]
+            },
+            "10": {
+                "info": {
+                    "name": "Cooking Set",
+                    "img": "10",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -449,10 +468,10 @@
                     275
                 ]
             },
-            "10": {
+            "11": {
                 "info": {
                     "name": "Cottage Garden Set",
-                    "img": "10",
+                    "img": "11",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -473,10 +492,10 @@
                     289
                 ]
             },
-            "11": {
+            "12": {
                 "info": {
                     "name": "Counter Set",
-                    "img": "11",
+                    "img": "12",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -497,10 +516,10 @@
                     303
                 ]
             },
-            "12": {
+            "13": {
                 "info": {
                     "name": "Craft Set",
-                    "img": "12",
+                    "img": "13",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -522,10 +541,10 @@
                     318
                 ]
             },
-            "13": {
+            "14": {
                 "info": {
                     "name": "Crop Sign Set (Spring)",
-                    "img": "13",
+                    "img": "14",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -547,10 +566,10 @@
                     333
                 ]
             },
-            "14": {
+            "15": {
                 "info": {
                     "name": "Crop Sign Set (Summer)",
-                    "img": "14",
+                    "img": "15",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -579,10 +598,10 @@
                     355
                 ]
             },
-            "15": {
+            "16": {
                 "info": {
                     "name": "Crop Sign Set (Fall)",
-                    "img": "15",
+                    "img": "16",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -605,10 +624,10 @@
                     371
                 ]
             },
-            "16": {
+            "17": {
                 "info": {
                     "name": "Crop Sign Set (Winter)",
-                    "img": "16",
+                    "img": "17",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -625,10 +644,10 @@
                     381
                 ]
             },
-            "17": {
+            "18": {
                 "info": {
                     "name": "Dragon Claw Altar Set",
-                    "img": "17",
+                    "img": "18",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -639,10 +658,10 @@
                     385
                 ]
             },
-            "18": {
+            "19": {
                 "info": {
                     "name": "Emerald Set",
-                    "img": "18",
+                    "img": "19",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -659,10 +678,10 @@
                     395
                 ]
             },
-            "19": {
+            "20": {
                 "info": {
                     "name": "Explorer Set",
-                    "img": "19",
+                    "img": "20",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -690,10 +709,10 @@
                     421
                 ]
             },
-            "20": {
+            "21": {
                 "info": {
                     "name": "Fall Set",
-                    "img": "20",
+                    "img": "21",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -712,10 +731,10 @@
                     436
                 ]
             },
-            "21": {
+            "22": {
                 "info": {
                     "name": "Faux Spring Plant Set",
-                    "img": "21",
+                    "img": "22",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -741,10 +760,10 @@
                     455
                 ]
             },
-            "22": {
+            "23": {
                 "info": {
                     "name": "Faux Summer Plant Set",
-                    "img": "22",
+                    "img": "23",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -771,10 +790,10 @@
                     475
                 ]
             },
-            "23": {
+            "24": {
                 "info": {
                     "name": "Faux Fall Plant Set",
-                    "img": "23",
+                    "img": "24",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -798,10 +817,10 @@
                     492
                 ]
             },
-            "24": {
+            "25": {
                 "info": {
                     "name": "Faux Winter Plant Set",
-                    "img": "24",
+                    "img": "25",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -822,10 +841,10 @@
                     506
                 ]
             },
-            "25": {
+            "26": {
                 "info": {
                     "name": "Faux Deep Woods Set",
-                    "img": "25",
+                    "img": "26",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -836,10 +855,10 @@
                     510
                 ]
             },
-            "26": {
+            "27": {
                 "info": {
                     "name": "Faux Mines Plant Set",
-                    "img": "26",
+                    "img": "27",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -870,10 +889,10 @@
                     534
                 ]
             },
-            "27": {
+            "28": {
                 "info": {
                     "name": "Faux Shell Set",
-                    "img": "27",
+                    "img": "28",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -884,10 +903,10 @@
                     538
                 ]
             },
-            "28": {
+            "29": {
                 "info": {
                     "name": "Fishing Set",
-                    "img": "28",
+                    "img": "29",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -918,10 +937,10 @@
                     566
                 ]
             },
-            "29": {
+            "30": {
                 "info": {
                     "name": "Haunted Attic Set",
-                    "img": "29",
+                    "img": "30",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -956,10 +975,10 @@
                     598
                 ]
             },
-            "30": {
+            "31": {
                 "info": {
                     "name": "Insect Set",
-                    "img": "30",
+                    "img": "31",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -997,10 +1016,10 @@
                     635
                 ]
             },
-            "31": {
+            "32": {
                 "info": {
                     "name": "Kitchen Set",
-                    "img": "31",
+                    "img": "32",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1030,10 +1049,10 @@
                     654
                 ]
             },
-            "32": {
+            "33": {
                 "info": {
                     "name": "Lava Caves Set",
-                    "img": "32",
+                    "img": "33",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1057,10 +1076,10 @@
                     673
                 ]
             },
-            "33": {
+            "34": {
                 "info": {
                     "name": "Lemon Set",
-                    "img": "33",
+                    "img": "34",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1073,10 +1092,10 @@
                     680
                 ]
             },
-            "34": {
+            "35": {
                 "info": {
                     "name": "Lovely Cottage Set",
-                    "img": "34",
+                    "img": "35",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1111,10 +1130,10 @@
                     711
                 ]
             },
-            "35": {
+            "36": {
                 "info": {
                     "name": "Mermaid Set",
-                    "img": "35",
+                    "img": "36",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1127,10 +1146,10 @@
                     717
                 ]
             },
-            "36": {
+            "37": {
                 "info": {
                     "name": "Mineshaft Set",
-                    "img": "36",
+                    "img": "37",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1152,10 +1171,10 @@
                     734
                 ]
             },
-            "37": {
+            "38": {
                 "info": {
                     "name": "Mistrian History Set",
-                    "img": "37",
+                    "img": "38",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1207,10 +1226,10 @@
                     779
                 ]
             },
-            "38": {
+            "39": {
                 "info": {
                     "name": "Monster Set",
-                    "img": "38",
+                    "img": "39",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1246,10 +1265,10 @@
                     1665
                 ]
             },
-            "39": {
+            "40": {
                 "info": {
                     "name": "Ornate Rug Set",
-                    "img": "39",
+                    "img": "40",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1274,10 +1293,10 @@
                     797
                 ]
             },
-            "40": {
+            "41": {
                 "info": {
                     "name": "Paving Stone Set",
-                    "img": "40",
+                    "img": "41",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1326,10 +1345,10 @@
                     839
                 ]
             },
-            "41": {
+            "42": {
                 "info": {
                     "name": "Picnic Decor Set",
-                    "img": "41",
+                    "img": "42",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1354,10 +1373,10 @@
                     857
                 ]
             },
-            "42": {
+            "43": {
                 "info": {
                     "name": "Ruins Set",
-                    "img": "42",
+                    "img": "43",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1384,10 +1403,10 @@
                     879
                 ]
             },
-            "43": {
+            "44": {
                 "info": {
                     "name": "Rustic Cabin Set",
-                    "img": "43",
+                    "img": "44",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1429,10 +1448,10 @@
                     920
                 ]
             },
-            "44": {
+            "45": {
                 "info": {
                     "name": "Shooting Star Set",
-                    "img": "44",
+                    "img": "45",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1454,10 +1473,10 @@
                     935
                 ]
             },
-            "45": {
+            "46": {
                 "info": {
                     "name": "Spring Set",
-                    "img": "45",
+                    "img": "46",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1482,10 +1501,10 @@
                     956
                 ]
             },
-            "46": {
+            "47": {
                 "info": {
                     "name": "Starter Farm Set",
-                    "img": "46",
+                    "img": "47",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1506,10 +1525,10 @@
                     982
                 ]
             },
-            "47": {
+            "48": {
                 "info": {
                     "name": "Stone Garden Set",
-                    "img": "47",
+                    "img": "48",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1531,10 +1550,10 @@
                     997
                 ]
             },
-            "48": {
+            "49": {
                 "info": {
                     "name": "Summer Set",
-                    "img": "48",
+                    "img": "49",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1553,10 +1572,10 @@
                     1011
                 ]
             },
-            "49": {
+            "50": {
                 "info": {
                     "name": "Tabletop Clutter Set",
-                    "img": "49",
+                    "img": "50",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1599,10 +1618,10 @@
                     1049
                 ]
             },
-            "50": {
+            "51": {
                 "info": {
                     "name": "Tide Set",
-                    "img": "50",
+                    "img": "51",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1621,10 +1640,10 @@
                     1062
                 ]
             },
-            "51": {
+            "52": {
                 "info": {
                     "name": "Training Dummy Set",
-                    "img": "51",
+                    "img": "52",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1634,10 +1653,10 @@
                     1066
                 ]
             },
-            "52": {
+            "53": {
                 "info": {
                     "name": "Void Set",
-                    "img": "52",
+                    "img": "53",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1660,10 +1679,10 @@
                     1086
                 ]
             },
-            "53": {
+            "54": {
                 "info": {
                     "name": "Witch Queen Set",
-                    "img": "53",
+                    "img": "54",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1692,10 +1711,10 @@
                     1110
                 ]
             },
-            "54": {
+            "55": {
                 "info": {
                     "name": "Worn Set",
-                    "img": "54",
+                    "img": "55",
                     "img_item_section_path": "furniture_sets/",
                     "img_item_path": "items/"
                 },
@@ -1712,7 +1731,7 @@
                     1124
                 ]
             },
-            "55": {
+            "56": {
                 "info": {
                     "name": "Without set",
                     "img_item_path": "items/"
@@ -1855,7 +1874,9 @@
                     1731,
                     1678,
                     1505,
+                    1880,
                     1379,
+                    1879,
                     1179,
                     1303,
                     1429,
@@ -1917,11 +1938,15 @@
                     1779,
                     1464,
                     1243,
+                    1875,
                     1242,
                     1310,
                     1511,
+                    1881,
                     1269,
+                    1877,
                     1257,
+                    1876,
                     1302,
                     1390,
                     1245,
@@ -2027,6 +2052,7 @@
                     1438,
                     1336,
                     1386,
+                    1883,
                     1273,
                     1259,
                     1154,
@@ -2062,7 +2088,9 @@
                     1412,
                     1730,
                     1477,
+                    1874,
                     1396,
+                    1884,
                     1522,
                     1439,
                     1503,
@@ -2251,7 +2279,9 @@
                     1140,
                     1283,
                     1205,
+                    1882,
                     1399,
+                    1878,
                     1368,
                     1493,
                     1680,
@@ -2545,6 +2575,7 @@
                     1123,
                     "divider",
                     1782,
+                    1873,
                     664,
                     665,
                     1822,
@@ -3467,6 +3498,14 @@
                     541,
                     1406,
                     1306,
+                    1865,
+                    1866,
+                    1867,
+                    1868,
+                    1869,
+                    1870,
+                    1871,
+                    1872,
                     1027,
                     1028,
                     1697,
@@ -3772,7 +3811,9 @@
                     1731,
                     1678,
                     1505,
+                    1880,
                     1379,
+                    1879,
                     1179,
                     1303,
                     1429,
@@ -3805,11 +3846,15 @@
                     1779,
                     1464,
                     1243,
+                    1875,
                     1242,
                     1310,
                     1511,
+                    1881,
                     1269,
+                    1877,
                     1257,
+                    1876,
                     1302,
                     1390,
                     1245,
@@ -3875,6 +3920,7 @@
                     540,
                     1336,
                     1386,
+                    1883,
                     1273,
                     1259,
                     1154,
@@ -3901,7 +3947,9 @@
                     1412,
                     1730,
                     1477,
+                    1874,
                     1396,
+                    1884,
                     1522,
                     1439,
                     1503,
@@ -4021,7 +4069,9 @@
                     1140,
                     1283,
                     1205,
+                    1882,
                     1399,
+                    1878,
                     1368,
                     1493,
                     1419,
@@ -4060,9 +4110,11 @@
                     1629,
                     1630,
                     1631,
+                    1885,
                     1632,
                     1633,
                     1634,
+                    1886,
                     1635,
                     1636,
                     1809

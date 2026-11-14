@@ -31,7 +31,7 @@ const fruits = [
     'pinecone',
     'pomegranate',
 ]
-const buildingColors = ['black', 'red', 'white', 'wood']
+const buildingColors = ['black', 'red', 'white', 'wood', 'gold']
 const childCategories = ['top_sprite', 'door_closed', 'farm_plate', 'floor_sprite', 'farm_bell', 'ramp', 'on_sprite', 'animal_toy']
 const childOffsetKey = {
     door_closed: 'door_offset',
@@ -398,12 +398,12 @@ class SpriteStore {
 
     async loadTextures() {
         this.#logStage('LOADING DATA')
-        this.spriteMapping = (await (await fetch('../sprites/sheet_items.json?v=3')).json()).frames
-        this.objectData = await (await fetch('../sprites/fiddle_sprites.json?v=3')).json()
+        this.spriteMapping = (await (await fetch('../sprites/sheet_items.json?v=4')).json()).frames
+        this.objectData = await (await fetch('../sprites/fiddle_sprites.json?v=4')).json()
         // this.spriteSheetMeta = await (await fetch('../json/sheet_sprites.json')).json()
         this.tileSpriteMeta = await (await fetch('../sprites/sheet_exterior.json?v=2')).json()
         this.tileSheetData.meta = this.tileSpriteMeta.meta
-        this.textureSheet = (await PIXI.Assets.load('../sprites/sheet_items.json?v=2'));
+        this.textureSheet = (await PIXI.Assets.load('../sprites/sheet_items.json?v=4'));
         this.textureSheet.textureSource.scaleMode = PIXI.SCALE_MODES.NEAREST
         this.textures = this.textureSheet.textures;
 
@@ -428,7 +428,7 @@ class SpriteStore {
 
         this.#mapTiles()
 
-        const tileSheet = await PIXI.Assets.load('../sprites/sheet_exterior.png?v=3')
+        const tileSheet = await PIXI.Assets.load('../sprites/sheet_exterior.png?v=4')
         tileSheet.source.scaleMode = PIXI.SCALE_MODES.NEAREST
         const sheet = new PIXI.Spritesheet(tileSheet, this.tileSheetData)
         await sheet.parse()

@@ -469,7 +469,6 @@ var objTabs =
                             "simmered_daikon",
                             "sliced_turnip",
                             "smoked_trout_soup",
-                            "harvest_day_pie",
                             "spell_fruit_parfait",
                             "spicy_cheddar_biscuit",
                             "spicy_corn",
@@ -1244,13 +1243,22 @@ var objTabs =
                             "crop_sign_garlic",
                             "gemstone_bridge_v1",
                             "cavern_crystal_lamp_green",
+                            "gold_alpaca_statue",
                             "gold_alpaca_trophy",
+                            "gold_capybara_statue",
+                            "gold_chicken_statue",
+                            "gold_cow_statue",
                             "gold_cow_trophy",
                             "crystal_resonator_gold",
+                            "gold_duck_statue",
                             "gold_floor_mirror",
+                            "gold_horse_statue",
                             "gold_horse_trophy",
+                            "gold_rabbit_statue",
+                            "gold_sheep_statue",
                             "gold_sheep_trophy",
                             "gold_wall_mirror",
+                            "golden_fence",
                             "queen_berry_trophy",
                             "field_flower_two",
                             "field_grass",
@@ -3300,6 +3308,7 @@ var objTabs =
                             "top_long_sleeve_beekeeper",
                             "top_long_sleeve_striped",
                             "top_plaid_flannel",
+                            "top_pumpkin",
                             "top_rogue"
                         ]
                     },
@@ -3327,6 +3336,7 @@ var objTabs =
                             "dress_court",
                             "dress_maid",
                             "dress_modest",
+                            "dress_pumpkin",
                             "dress_sleeveless_basic",
                             "dress_spring_festival"
                         ]
@@ -3434,6 +3444,7 @@ var objTabs =
                             "pants_exalted",
                             "pants_explorer",
                             "pants_hunter",
+                            "pants_pumpkin",
                             "pants_rogue"
                         ]
                     },
@@ -7589,6 +7600,23 @@ var objTabs =
                     },
                     "9": {
                         "info": {
+                            "name": "Chicken Statue Set",
+                            "wikilink": "Woodcrafting#Chicken_Statue_Set"
+                        },
+                        "items": [
+                            "gold_alpaca_statue",
+                            "gold_capybara_statue",
+                            "gold_chicken_statue",
+                            "gold_cow_statue",
+                            "gold_duck_statue",
+                            "gold_horse_statue",
+                            "gold_rabbit_statue",
+                            "gold_sheep_statue",
+                            "golden_fence"
+                        ]
+                    },
+                    "10": {
+                        "info": {
                             "name": "Cooking Set",
                             "wikilink": "Woodcrafting#Cooking_Set"
                         },
@@ -7606,7 +7634,7 @@ var objTabs =
                             "cooking_tea_kettle_v3"
                         ]
                     },
-                    "10": {
+                    "11": {
                         "info": {
                             "name": "Cottage Garden Set",
                             "wikilink": "Woodcrafting#Cottage_Garden_Set"
@@ -7628,7 +7656,7 @@ var objTabs =
                             "cottage_garden_workbench_v2"
                         ]
                     },
-                    "11": {
+                    "12": {
                         "info": {
                             "name": "Counter Set",
                             "wikilink": "Woodcrafting#Counter_Set"
@@ -7650,7 +7678,7 @@ var objTabs =
                             "counter_cottage_v2"
                         ]
                     },
-                    "12": {
+                    "13": {
                         "info": {
                             "name": "Craft Set",
                             "wikilink": "Woodcrafting#Craft_Set"
@@ -7673,7 +7701,7 @@ var objTabs =
                             "craft_yarn_basket_v3"
                         ]
                     },
-                    "13": {
+                    "14": {
                         "info": {
                             "name": "Crop Sign Set (Spring)",
                             "wikilink": "Woodcrafting#Crop_Sign_Set_(Spring)"
@@ -7696,7 +7724,7 @@ var objTabs =
                             "crop_sign_turnip"
                         ]
                     },
-                    "14": {
+                    "15": {
                         "info": {
                             "name": "Crop Sign Set (Summer)",
                             "wikilink": "Woodcrafting#Crop_Sign_Set_(Summer)"
@@ -7726,7 +7754,7 @@ var objTabs =
                             "crop_sign_watermelon"
                         ]
                     },
-                    "15": {
+                    "16": {
                         "info": {
                             "name": "Crop Sign Set (Fall)",
                             "wikilink": "Woodcrafting#Crop_Sign_Set_(Fall)"
@@ -7750,7 +7778,7 @@ var objTabs =
                             "crop_sign_wheat"
                         ]
                     },
-                    "16": {
+                    "17": {
                         "info": {
                             "name": "Crop Sign Set (Winter)",
                             "wikilink": "Woodcrafting#Crop_Sign_Set_(Winter)"
@@ -7768,7 +7796,7 @@ var objTabs =
                             "crop_sign_snow_peas"
                         ]
                     },
-                    "17": {
+                    "18": {
                         "info": {
                             "name": "Dragon Claw Altar Set",
                             "wikilink": "Woodcrafting#Dragon_Claw_Altar_Set"
@@ -7780,7 +7808,7 @@ var objTabs =
                             "dragon_altar_water"
                         ]
                     },
-                    "18": {
+                    "19": {
                         "info": {
                             "name": "Emerald Set",
                             "wikilink": "Woodcrafting#Emerald_Set"
@@ -7800,7 +7828,7 @@ var objTabs =
                             "emerald_wallpaper_v2"
                         ]
                     },
-                    "19": {
+                    "20": {
                         "info": {
                             "name": "Explorer Set",
                             "wikilink": "Woodcrafting#Explorer_Set"
@@ -7835,7 +7863,7 @@ var objTabs =
                             "explorer_wallpaper_green"
                         ]
                     },
-                    "20": {
+                    "21": {
                         "info": {
                             "name": "Fall Set",
                             "wikilink": "Woodcrafting#Fall_Set"
@@ -7855,7 +7883,7 @@ var objTabs =
                             "fall_bed_yellow"
                         ]
                     },
-                    "21": {
+                    "22": {
                         "info": {
                             "name": "Faux Spring Plant Set",
                             "wikilink": "Woodcrafting#Faux_Spring_Plant_Set"
@@ -7882,7 +7910,7 @@ var objTabs =
                             "crop_faux_wild_leek"
                         ]
                     },
-                    "22": {
+                    "23": {
                         "info": {
                             "name": "Faux Summer Plant Set",
                             "wikilink": "Woodcrafting#Faux_Summer_Plant_Set"
@@ -7910,7 +7938,7 @@ var objTabs =
                             "crop_faux_watermelon"
                         ]
                     },
-                    "23": {
+                    "24": {
                         "info": {
                             "name": "Faux Fall Plant Set",
                             "wikilink": "Woodcrafting#Faux_Fall_Plant_Set"
@@ -7935,7 +7963,7 @@ var objTabs =
                             "crop_faux_wheat"
                         ]
                     },
-                    "24": {
+                    "25": {
                         "info": {
                             "name": "Faux Winter Plant Set",
                             "wikilink": "Woodcrafting#Faux_Winter_Plant_Set"
@@ -7957,7 +7985,7 @@ var objTabs =
                             "crop_faux_snow_peas"
                         ]
                     },
-                    "25": {
+                    "26": {
                         "info": {
                             "name": "Faux Deep Woods Set",
                             "wikilink": "Woodcrafting#Faux_Deep_Woods_Set"
@@ -7969,7 +7997,7 @@ var objTabs =
                             "crop_faux_walnut"
                         ]
                     },
-                    "26": {
+                    "27": {
                         "info": {
                             "name": "Faux Mines Plant Set",
                             "wikilink": "Woodcrafting#Faux_Mines_Plant_Set"
@@ -8001,7 +8029,7 @@ var objTabs =
                             "crop_faux_written_root"
                         ]
                     },
-                    "27": {
+                    "28": {
                         "info": {
                             "name": "Faux Shell Set",
                             "wikilink": "Woodcrafting#Faux_Shell_Set"
@@ -8013,7 +8041,7 @@ var objTabs =
                             "crop_faux_spirula_shell"
                         ]
                     },
-                    "28": {
+                    "29": {
                         "info": {
                             "name": "Fishing Set",
                             "wikilink": "Woodcrafting#Fishing_Set"
@@ -8049,7 +8077,7 @@ var objTabs =
                             "fishing_window_silver"
                         ]
                     },
-                    "29": {
+                    "30": {
                         "info": {
                             "name": "Haunted Attic Set",
                             "wikilink": "Woodcrafting#Haunted_Attic_Set"
@@ -8089,7 +8117,7 @@ var objTabs =
                             "haunted_attic_candle_cluster_dark"
                         ]
                     },
-                    "30": {
+                    "31": {
                         "info": {
                             "name": "Insect Set",
                             "wikilink": "Woodcrafting#Insect_Set"
@@ -8134,7 +8162,7 @@ var objTabs =
                             "moth_lamp_v3"
                         ]
                     },
-                    "31": {
+                    "32": {
                         "info": {
                             "name": "Kitchen Set",
                             "wikilink": "Woodcrafting#Kitchen_Set"
@@ -8165,7 +8193,7 @@ var objTabs =
                             "kitchen_utensil_holder_white"
                         ]
                     },
-                    "32": {
+                    "33": {
                         "info": {
                             "name": "Lava Caves Set",
                             "wikilink": "Woodcrafting#Lava_Caves_Set"
@@ -8192,7 +8220,7 @@ var objTabs =
                             "lava_caves_gold_node"
                         ]
                     },
-                    "33": {
+                    "34": {
                         "info": {
                             "name": "Lemon Set",
                             "wikilink": "Woodcrafting#Lemon_Set"
@@ -8208,7 +8236,7 @@ var objTabs =
                             "lemon_wallpaper"
                         ]
                     },
-                    "34": {
+                    "35": {
                         "info": {
                             "name": "Lovely Cottage Set",
                             "wikilink": "Woodcrafting#Lovely_Cottage_Set"
@@ -8248,7 +8276,7 @@ var objTabs =
                             "cottage_wall_window_oak"
                         ]
                     },
-                    "35": {
+                    "36": {
                         "info": {
                             "name": "Mermaid Set",
                             "wikilink": "Woodcrafting#Mermaid_Set"
@@ -8262,7 +8290,7 @@ var objTabs =
                             "mermaid_bed_v3"
                         ]
                     },
-                    "36": {
+                    "37": {
                         "info": {
                             "name": "Mineshaft Set",
                             "wikilink": "Woodcrafting#Mineshaft_Set"
@@ -8287,7 +8315,7 @@ var objTabs =
                             "miners_ruby_rock"
                         ]
                     },
-                    "37": {
+                    "38": {
                         "info": {
                             "name": "Mistrian History Set",
                             "wikilink": "Woodcrafting#Mistrian_History_Set"
@@ -8340,7 +8368,7 @@ var objTabs =
                             "stone_dragon_figure_v3"
                         ]
                     },
-                    "38": {
+                    "39": {
                         "info": {
                             "name": "Monster Set",
                             "wikilink": "Woodcrafting#Monster_Set"
@@ -8377,7 +8405,7 @@ var objTabs =
                             "void_gryphon_statue_purple"
                         ]
                     },
-                    "39": {
+                    "40": {
                         "info": {
                             "name": "Ornate Rug Set",
                             "wikilink": "Woodcrafting#Ornate_Rug_Set"
@@ -8403,7 +8431,7 @@ var objTabs =
                             "ornate_rug_small_red"
                         ]
                     },
-                    "40": {
+                    "41": {
                         "info": {
                             "name": "Paving Stone Set",
                             "wikilink": "Woodcrafting#Paving_Stone_Set"
@@ -8453,7 +8481,7 @@ var objTabs =
                             "color_paving_stone_v42"
                         ]
                     },
-                    "41": {
+                    "42": {
                         "info": {
                             "name": "Picnic Decor Set",
                             "wikilink": "Woodcrafting#Picnic_Decor_Set"
@@ -8479,7 +8507,7 @@ var objTabs =
                             "picnic_sunflower_vase_yellow"
                         ]
                     },
-                    "42": {
+                    "43": {
                         "info": {
                             "name": "Ruins Set",
                             "wikilink": "Woodcrafting#Ruins_Set"
@@ -8509,7 +8537,7 @@ var objTabs =
                             "ruins_window_v3"
                         ]
                     },
-                    "43": {
+                    "44": {
                         "info": {
                             "name": "Rustic Cabin Set",
                             "wikilink": "Woodcrafting#Rustic_Cabin_Set"
@@ -8558,7 +8586,7 @@ var objTabs =
                             "cabin_wall_window_walnut"
                         ]
                     },
-                    "44": {
+                    "45": {
                         "info": {
                             "name": "Shooting Star Set",
                             "wikilink": "Woodcrafting#Shooting_Star_Set"
@@ -8581,7 +8609,7 @@ var objTabs =
                             "star_viewing_blanket_yellow"
                         ]
                     },
-                    "45": {
+                    "46": {
                         "info": {
                             "name": "Spring Set",
                             "wikilink": "Woodcrafting#Spring_Set"
@@ -8613,7 +8641,7 @@ var objTabs =
                             "spring_wallpaper_purple"
                         ]
                     },
-                    "46": {
+                    "47": {
                         "info": {
                             "name": "Starter Farm Set",
                             "wikilink": "Woodcrafting#Starter_Farm_Set"
@@ -8644,7 +8672,7 @@ var objTabs =
                             "starter_wood_fence"
                         ]
                     },
-                    "47": {
+                    "48": {
                         "info": {
                             "name": "Stone Garden Set",
                             "wikilink": "Woodcrafting#Stone_Garden_Set"
@@ -8667,7 +8695,7 @@ var objTabs =
                             "stone_table_v3"
                         ]
                     },
-                    "48": {
+                    "49": {
                         "info": {
                             "name": "Summer Set",
                             "wikilink": "Woodcrafting#Summer_Set"
@@ -8691,7 +8719,7 @@ var objTabs =
                             "summer_wallpaper_yellow"
                         ]
                     },
-                    "49": {
+                    "50": {
                         "info": {
                             "name": "Tabletop Clutter Set",
                             "wikilink": "Woodcrafting#Tabletop_Clutter_Set"
@@ -8735,7 +8763,7 @@ var objTabs =
                             "wine_glass_white"
                         ]
                     },
-                    "50": {
+                    "51": {
                         "info": {
                             "name": "Tide Set",
                             "wikilink": "Woodcrafting#Tide_Set"
@@ -8757,7 +8785,7 @@ var objTabs =
                             "tide_touched_cavern_wall"
                         ]
                     },
-                    "51": {
+                    "52": {
                         "info": {
                             "name": "Training Dummy Set",
                             "wikilink": "Woodcrafting#Training_Dummy_Set"
@@ -8768,7 +8796,7 @@ var objTabs =
                             "training_dummy_sapling"
                         ]
                     },
-                    "52": {
+                    "53": {
                         "info": {
                             "name": "Void Set",
                             "wikilink": "Woodcrafting#Void_Set"
@@ -8796,7 +8824,7 @@ var objTabs =
                             "void_window_v2"
                         ]
                     },
-                    "53": {
+                    "54": {
                         "info": {
                             "name": "Witch Queen Set",
                             "wikilink": "Woodcrafting#Witch_Queen_Set"
@@ -8830,7 +8858,7 @@ var objTabs =
                             "witch_queen_wallpaper_v2"
                         ]
                     },
-                    "54": {
+                    "55": {
                         "info": {
                             "name": "Worn Set",
                             "wikilink": "Woodcrafting#Worn_Set"

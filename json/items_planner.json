@@ -76,6 +76,12 @@
             "black"
         ]
     },
+    "large_barn_gold": {
+        "name": "Large Gold Barn",
+        "colors": [
+            "gold"
+        ]
+    },
     "small_coop": {
         "name": "Small Coop",
         "colors": [
@@ -95,6 +101,12 @@
         "colors": [
             "red",
             "black"
+        ]
+    },
+    "large_coop_gold": {
+        "name": "Large Gold Coop",
+        "colors": [
+            "gold"
         ]
     },
     "small_greenhouse": {
