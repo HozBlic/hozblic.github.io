@@ -18,6 +18,9 @@
     height: 100%;
     width: 100%;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .dropdown-item.hide_search {
@@ -183,9 +186,12 @@
 }
 
 #canvas_wrapper {
-    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
     width: 100%;
     position: relative;
+    overflow: hidden;
 }
 
 #canvas_wrapper.loading:before {
@@ -538,4 +544,38 @@
 #section_controls.has_section .button_item.section_button,
 #section_controls.has_item .button_item.item_button {
     display: flex;
+}
+
+#planner_error_alert {
+    flex: none;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+#planner_error_alert .info {
+    flex: 1;
+    user-select: text;
+    word-break: break-word;
+}
+
+#planner_error_alert .planner_error_message {
+    font-family: Consolas, "Courier New", monospace;
+}
+#planner_error_alert .planner_error_close {
+    margin: 0 10px 0 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-txt);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 2px;
+}
+
+.mode_dark #planner_error_alert a {
+    color: #a2d2ff;
+}
+
+.mode_dark #planner_error_alert a:visited {
+    color: #cdb4db;
 }

@@ -3476,8 +3476,40 @@ function sectionActions(strAction) {
     }
 }
 
+function showPlannerErrorAlert(error) {
+    const $canvas = $('#canvas_wrapper');
+    if (!$canvas.length || $('#planner_error_alert').length) return;
+
+    const message = error && error.message ? error.message : 'The planner failed to load.';
+    const $alert = $(`
+        <div id="planner_error_alert" class="alert show">
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <div class="info">
+                <span><b>Something went wrong.</b> Please copy the error message and send it to me on 
+                <a href="https://www.reddit.com/r/FieldsOfMistriaGame/comments/1rjqnvu/progress_tracker_v0151/">Reddit</a> or 
+                create an issue on <a href="https://github.com/HozBlic/hozblic.github.io/issues">GitHub</a></span>
+                <br>
+                <br>
+                <span class="planner_error_message"></span>
+            </div>
+            <button type="button" class="planner_error_close" aria-label="Dismiss">×</button>
+        </div>
+    `);
+
+    $alert.find('.planner_error_message').text(message);
+    $alert.find('.planner_error_close').on('click', () => $alert.remove());
+    $canvas.before($alert);
+}
+
 $(function () {
     (async () => {
+        try {
         objKeyItemDict = await (await fetch('../json/dict.json?v=5')).json();
         objItemKeyDict = await (await fetch('../json/dict_reverse.json?v=5')).json();
 
@@ -3887,5 +3919,10 @@ $(function () {
         setTimeout(() => {
             handleResize();
         }, 150);
+
+        } catch (error) {
+            console.error(error);
+            showPlannerErrorAlert(error);
+        }
     })();
 });
