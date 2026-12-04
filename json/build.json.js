@@ -2,30 +2,30 @@ var objBuild =
 {
     "version": "1.0.8",
     "spent_time": {
-        "labels": ["2026/03/09 - 2026/03/15", "2026/03/16 - 2026/03/22", "2026/03/23 - 2026/03/29", "2026/03/30 - 2026/04/05", "2026/04/06 - 2026/04/12", "2026/04/13 - 2026/04/19", "2026/04/20 - 2026/04/26", "2026/04/27 - 2026/05/03", "2026/05/04 - 2026/05/10", "2026/05/11 - 2026/05/17", "2026/05/18 - 2026/05/24", "2026/05/25 - 2026/05/31", "2026/06/01 - 2026/06/07", "2026/06/08 - 2026/06/14", "2026/06/15 - 2026/06/21", "2026/06/22 - 2026/06/28", "2026/06/29 - 2026/07/05", "2026/07/06 - 2026/07/12", "2026/07/13 - 2026/07/19", "2026/07/20 - 2026/07/26", "2026/07/27 - 2026/08/02", "2026/08/03 - 2026/08/09", "2026/08/10 - 2026/08/16", "2026/08/17 - 2026/08/23", "2026/08/24 - 2026/08/30", "2026/08/31 - 2026/09/06", "2026/09/07 - 2026/09/13", "2026/09/14 - 2026/09/20", "2026/09/21 - 2026/09/27", "2026/09/28 - 2026/10/04", "2026/10/05 - 2026/10/11", "2026/10/12 - 2026/10/18", "2026/10/19 - 2026/10/25", "2026/10/26 - 2026/11/01", "2026/11/02 - 2026/11/08"],
+        "labels": ["2026/03", "2026/04", "2026/05", "2026/06", "2026/07", "2026/08", "2026/09", "2026/10", "2026/11"],
         "datasets": [
             {
                 "label": "mistria.app",
-                "data": [97, 6, 227, 13, 0, 4, 3, 0, 29, 378, 350, 38, 33, 43, 101, 641, 165, 185, 0, 49, 254, 90, 143, 0, 0, 0, 0, 43, 0, 0, 0, 0, 2, 0, 0]
+                "data": [343, 7, 795, 983, 488, 273, 515, 240, 1064]
             },
             {
                 "label": "Layout planner (v0.1)",
-                "data": [766, 1784, 986, 1140, 319, 488, 186, 565, 1176, 1385]
+                "data": [4676, 1558, 2561, 0, 0, 0, 0, 0, 0]
             },
             {
                 "label": "Python scripts",
-                "data": [12, 69, 348, 28, 119, 14, 1, 0, 274, 219, 36, 0, 159, 140, 386, 749, 550, 105, 0, 12, 0, 257, 138, 0, 0, 0, 0, 47, 0, 60, 0, 0, 7, 0, 0]
+                "data": [457, 134, 529, 1984, 117, 395, 107, 7, 160]
             },
             {
                 "label": "Total",
-                "data": [875, 1859, 1561, 1181, 438, 506, 190, 565, 1479, 1982, 386, 38, 192, 183, 487, 1390, 715, 290, 0, 61, 254, 347, 281, 0, 0, 0, 0, 90, 0, 60, 0, 0, 9, 0, 0],
+                "data": [5476, 1699, 3885, 2967, 605, 668, 622, 247, 1224],
                 "type": "bar"
             }
         ]
     },
-    "spent_time_total": 15419,
+    "spent_time_total": 17393,
     "maxSkillLevel": 60,
-    "tabsOrder": ["gifts", "museum", "almanac", "animals", "scrolls", "customization", "perks", "perks_disabled"],
+    "tabsOrder": ["gifts", "museum", "almanac", "animals", "scrolls", "customization", "perks", "dates", "perks_disabled"],
     "objMistriaDataDefault": {
         "gifts": [],
         "museum": [],
@@ -33,6 +33,7 @@ var objBuild =
         "animals": [],
         "scrolls": [],
         "perks": [],
+        "dates": [],
         "perks_disabled": [],
         "customization": ["back_gear_basic_backpack", "back_gear_basic_cape", "beard_basic", "beard_thick", "facial_hair_handlebar_moustache", "facial_hair_moustache", "facial_hair_short_beard", "facial_hair_soul_patch", "facial_hair_stubble", "dress_modest", "dress_sleeveless_basic", "face_gear_blush", "face_gear_glasses", "hair_afro", "hair_blown_out_twist", "hair_braided_bun_fade", "hair_braided_pigtails", "hair_buzzcut", "hair_cowlick", "hair_curly_high_top", "hair_curly_medium", "hair_curly_medium_fringe", "hair_curly_shaved_side", "hair_curly_short", "hair_curly_shorter", "hair_curly_updo", "hair_dreadlocks_bun", "hair_dreadlocks_long", "hair_fade", "hair_medium_boyish", "hair_messy_short_fringed", "hair_mohawk", "hair_mushroom", "hair_parted_mushroom", "hair_pixie", "hair_straight_long", "hair_straight_long_fringed", "hair_straight_long_tucked", "hair_straight_medium", "hair_straight_medium_ponytail", "hair_straight_medium_ponytail_fluffy_bangs", "hair_straight_shaved_side", "hair_straight_short_fringed", "hair_textured_buzzcut", "hair_wavy_long", "hair_wavy_long_fringed", "hair_wavy_medium", "hair_wavy_medium_fringed", "head_aviator_goggles", "head_bandana", "head_baseball_cap", "head_beret", "head_cowboy_hat_basic", "head_fighter_headband", "head_hijab", "head_rain_hat", "head_ribbons_basic", "head_short_bow", "head_sunhat_straw", "head_witch_hat", "overalls_basic", "overalls_skirt", "pants_basic", "shoes_boots", "shoes_boots_short_basic", "shorts_basic", "skirt_long_basic", "skirt_short_basic", "top_cami", "top_jacket_and_tee_basic", "top_long_sleeve_baseball", "top_long_sleeve_basic", "top_long_sleeve_basic_cropped", "top_tanktop", "top_tee_basic", "underwear_bottoms_polkadot", "underwear_bra", "underwear_bra_small", "underwear_briefs", "underwear_shorts", "underwear_tank", "head_cloth_helmet", "pants_cloth_armor", "shoes_boots_cloth_armor", "top_cloth_armor"],
         "options": ["mode_dark"]
@@ -40,16 +41,28 @@ var objBuild =
     "objVariants": {
         "small_barn": ["red", "black"],
         "medium_barn": ["red", "black"],
-        "large_barn": ["red", "black", "gold"],
+        "large_barn": ["red", "black"],
         "small_coop": ["red", "black"],
         "medium_coop": ["red", "black"],
-        "large_coop": ["red", "black", "gold"],
+        "large_coop": ["red", "black"],
         "small_greenhouse": ["white", "wood"],
         "large_greenhouse": ["white", "wood"]
     },
     "objMistriaDataPlannerDefault": {
+        "schema_version": 2,
+        "activeLocation": "farm",
         "season": "spring",
         "house_upgrade": 0,
+        "farmhouse_design": "stone_cottage",
+        "locations": {
+            "farm": {
+                "offsetCanvas": {
+                    "x": 0,
+                    "y": 0
+                },
+                "multiplier": null
+            }
+        },
         "offsetCanvas": {
             "x": 0,
             "y": 0

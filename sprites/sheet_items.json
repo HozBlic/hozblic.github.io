@@ -92862,204 +92862,6 @@
                 16
             ]
         },
-        "spr_fruit_acorn_produce": {
-            "frame": {
-                "x": 1530,
-                "y": 2044,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_apple_produce": {
-            "frame": {
-                "x": 1556,
-                "y": 2044,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_cherry_produce": {
-            "frame": {
-                "x": 1488,
-                "y": 1978,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_lemon_produce": {
-            "frame": {
-                "x": 1374,
-                "y": 2328,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_peach_produce": {
-            "frame": {
-                "x": 1400,
-                "y": 2328,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_pear_produce": {
-            "frame": {
-                "x": 1250,
-                "y": 2114,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_pinecone_produce": {
-            "frame": {
-                "x": 1276,
-                "y": 2114,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_plum_blossom_produce": {
-            "frame": {
-                "x": 1134,
-                "y": 2080,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
-        "spr_fruit_pomegranate_produce": {
-            "frame": {
-                "x": 1192,
-                "y": 2646,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                8
-            ]
-        },
         "spr_furniture_basic_flower_pot_v1_spring": {
             "frame": {
                 "x": 2608,
@@ -93194,8 +92996,8 @@
         },
         "spr_furniture_dingy_chipped_cup_v1_main_east": {
             "frame": {
-                "x": 1118,
-                "y": 2350,
+                "x": 1530,
+                "y": 2044,
                 "w": 24,
                 "h": 24
             },
@@ -93216,8 +93018,8 @@
         },
         "spr_furniture_dingy_chipped_cup_v2_main_east": {
             "frame": {
-                "x": 1060,
-                "y": 2678,
+                "x": 1556,
+                "y": 2044,
                 "w": 24,
                 "h": 24
             },
@@ -93326,8 +93128,8 @@
         },
         "spr_furniture_haunted_attic_candle_3_dark_spring_off": {
             "frame": {
-                "x": 1476,
-                "y": 822,
+                "x": 1488,
+                "y": 1978,
                 "w": 24,
                 "h": 24
             },
@@ -93348,8 +93150,8 @@
         },
         "spr_furniture_haunted_attic_candle_3_dark_spring_on": {
             "frame": {
-                "x": 1402,
-                "y": 740,
+                "x": 1374,
+                "y": 2328,
                 "w": 24,
                 "h": 24
             },
@@ -93370,8 +93172,8 @@
         },
         "spr_furniture_haunted_attic_candle_3_spring_off": {
             "frame": {
-                "x": 1428,
-                "y": 740,
+                "x": 1400,
+                "y": 2328,
                 "w": 24,
                 "h": 24
             },
@@ -93392,8 +93194,8 @@
         },
         "spr_furniture_haunted_attic_candle_3_spring_on": {
             "frame": {
-                "x": 1034,
-                "y": 1834,
+                "x": 1250,
+                "y": 2114,
                 "w": 24,
                 "h": 24
             },
@@ -93546,8 +93348,8 @@
         },
         "spr_furniture_stone_table_spring_v1": {
             "frame": {
-                "x": 1060,
-                "y": 1834,
+                "x": 1276,
+                "y": 2114,
                 "w": 24,
                 "h": 24
             },
@@ -93568,8 +93370,8 @@
         },
         "spr_furniture_stone_table_spring_v2": {
             "frame": {
-                "x": 1000,
-                "y": 1752,
+                "x": 1134,
+                "y": 2080,
                 "w": 24,
                 "h": 24
             },
@@ -93590,8 +93392,8 @@
         },
         "spr_furniture_stone_table_spring_v3": {
             "frame": {
-                "x": 1326,
-                "y": 576,
+                "x": 1192,
+                "y": 2646,
                 "w": 24,
                 "h": 24
             },
@@ -93634,6 +93436,204 @@
         },
         "spr_ui_bark_icon_apiary_small": {
             "frame": {
+                "x": 1118,
+                "y": 2350,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_cooking": {
+            "frame": {
+                "x": 1060,
+                "y": 2678,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_cooking_small": {
+            "frame": {
+                "x": 1476,
+                "y": 822,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_crafting": {
+            "frame": {
+                "x": 1402,
+                "y": 740,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_crafting_small": {
+            "frame": {
+                "x": 1428,
+                "y": 740,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_mill": {
+            "frame": {
+                "x": 1034,
+                "y": 1834,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_mill_small": {
+            "frame": {
+                "x": 1060,
+                "y": 1834,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_terrarium": {
+            "frame": {
+                "x": 1000,
+                "y": 1752,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_terrarium_small": {
+            "frame": {
+                "x": 1326,
+                "y": 576,
+                "w": 24,
+                "h": 24
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 24,
+                "h": 24
+            },
+            "sourceSize": {
+                "w": 24,
+                "h": 24
+            },
+            "offset": [
+                12,
+                12
+            ]
+        },
+        "spr_ui_bark_icon_woodcrafting": {
+            "frame": {
                 "x": 1352,
                 "y": 576,
                 "w": 24,
@@ -93654,7 +93654,7 @@
                 12
             ]
         },
-        "spr_ui_bark_icon_cooking": {
+        "spr_ui_bark_icon_woodcrafting_small": {
             "frame": {
                 "x": 540,
                 "y": 2072,
@@ -93676,205 +93676,7 @@
                 12
             ]
         },
-        "spr_ui_bark_icon_cooking_small": {
-            "frame": {
-                "x": 566,
-                "y": 2072,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_crafting": {
-            "frame": {
-                "x": 592,
-                "y": 2072,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_crafting_small": {
-            "frame": {
-                "x": 900,
-                "y": 608,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_mill": {
-            "frame": {
-                "x": 800,
-                "y": 802,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_mill_small": {
-            "frame": {
-                "x": 604,
-                "y": 1420,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_terrarium": {
-            "frame": {
-                "x": 630,
-                "y": 1420,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_terrarium_small": {
-            "frame": {
-                "x": 572,
-                "y": 3280,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_woodcrafting": {
-            "frame": {
-                "x": 598,
-                "y": 3280,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_bark_icon_woodcrafting_small": {
-            "frame": {
-                "x": 3256,
-                "y": 722,
-                "w": 24,
-                "h": 24
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 24,
-                "h": 24
-            },
-            "sourceSize": {
-                "w": 24,
-                "h": 24
-            },
-            "offset": [
-                12,
-                12
-            ]
-        },
-        "spr_ui_item_aldarian_gauntlet": {
+        "spr_ui_item_acorn": {
             "frame": {
                 "x": 1570,
                 "y": 2604,
@@ -93896,7 +93698,7 @@
                 9
             ]
         },
-        "spr_ui_item_aldarian_sword": {
+        "spr_ui_item_aldarian_gauntlet": {
             "frame": {
                 "x": 2994,
                 "y": 2300,
@@ -93918,7 +93720,7 @@
                 9
             ]
         },
-        "spr_ui_item_aldarian_war_banner": {
+        "spr_ui_item_aldarian_sword": {
             "frame": {
                 "x": 2548,
                 "y": 2806,
@@ -93940,7 +93742,7 @@
                 9
             ]
         },
-        "spr_ui_item_alda_bronze_sword": {
+        "spr_ui_item_aldarian_war_banner": {
             "frame": {
                 "x": 2518,
                 "y": 3578,
@@ -93962,7 +93764,7 @@
                 9
             ]
         },
-        "spr_ui_item_alda_clay_pot": {
+        "spr_ui_item_alda_bronze_sword": {
             "frame": {
                 "x": 2288,
                 "y": 4074,
@@ -93984,7 +93786,7 @@
                 9
             ]
         },
-        "spr_ui_item_alda_feather_pendant": {
+        "spr_ui_item_alda_clay_pot": {
             "frame": {
                 "x": 2308,
                 "y": 4074,
@@ -94006,7 +93808,7 @@
                 9
             ]
         },
-        "spr_ui_item_alda_gem_bracelet": {
+        "spr_ui_item_alda_feather_pendant": {
             "frame": {
                 "x": 2328,
                 "y": 4074,
@@ -94028,7 +93830,7 @@
                 9
             ]
         },
-        "spr_ui_item_alda_mural_tablet": {
+        "spr_ui_item_alda_gem_bracelet": {
             "frame": {
                 "x": 2348,
                 "y": 4074,
@@ -94050,7 +93852,7 @@
                 9
             ]
         },
-        "spr_ui_item_amber_trapped_insect": {
+        "spr_ui_item_alda_mural_tablet": {
             "frame": {
                 "x": 2498,
                 "y": 2706,
@@ -94072,7 +93874,7 @@
                 9
             ]
         },
-        "spr_ui_item_ancient_crystal_goblet": {
+        "spr_ui_item_amber_trapped_insect": {
             "frame": {
                 "x": 2522,
                 "y": 4006,
@@ -94094,7 +93896,7 @@
                 9
             ]
         },
-        "spr_ui_item_ancient_gold_coin": {
+        "spr_ui_item_ancient_crystal_goblet": {
             "frame": {
                 "x": 2542,
                 "y": 4006,
@@ -94116,7 +93918,7 @@
                 9
             ]
         },
-        "spr_ui_item_ancient_horn_circlet": {
+        "spr_ui_item_ancient_gold_coin": {
             "frame": {
                 "x": 2480,
                 "y": 3956,
@@ -94138,7 +93940,7 @@
                 9
             ]
         },
-        "spr_ui_item_ancient_royal_scepter": {
+        "spr_ui_item_ancient_horn_circlet": {
             "frame": {
                 "x": 2500,
                 "y": 3956,
@@ -94160,7 +93962,7 @@
                 9
             ]
         },
-        "spr_ui_item_ancient_stone_lantern": {
+        "spr_ui_item_ancient_royal_scepter": {
             "frame": {
                 "x": 2436,
                 "y": 2556,
@@ -94182,7 +93984,7 @@
                 9
             ]
         },
-        "spr_ui_item_black_tablet": {
+        "spr_ui_item_ancient_stone_lantern": {
             "frame": {
                 "x": 2410,
                 "y": 2506,
@@ -94204,7 +94006,7 @@
                 9
             ]
         },
-        "spr_ui_item_caldosian_breastplate": {
+        "spr_ui_item_apple": {
             "frame": {
                 "x": 2370,
                 "y": 2456,
@@ -94226,7 +94028,7 @@
                 9
             ]
         },
-        "spr_ui_item_caldosian_drinking_horn": {
+        "spr_ui_item_black_tablet": {
             "frame": {
                 "x": 2390,
                 "y": 2456,
@@ -94248,7 +94050,7 @@
                 9
             ]
         },
-        "spr_ui_item_caldosian_emperor_bust": {
+        "spr_ui_item_caldosian_breastplate": {
             "frame": {
                 "x": 2328,
                 "y": 2306,
@@ -94270,7 +94072,7 @@
                 9
             ]
         },
-        "spr_ui_item_caldosian_sword": {
+        "spr_ui_item_caldosian_drinking_horn": {
             "frame": {
                 "x": 2290,
                 "y": 2256,
@@ -94292,7 +94094,7 @@
                 9
             ]
         },
-        "spr_ui_item_clay_amphora": {
+        "spr_ui_item_caldosian_emperor_bust": {
             "frame": {
                 "x": 2246,
                 "y": 2206,
@@ -94314,7 +94116,7 @@
                 9
             ]
         },
-        "spr_ui_item_coin_lump": {
+        "spr_ui_item_caldosian_sword": {
             "frame": {
                 "x": 2266,
                 "y": 2206,
@@ -94336,7 +94138,7 @@
                 9
             ]
         },
-        "spr_ui_item_completely_wrong_map": {
+        "spr_ui_item_cherry": {
             "frame": {
                 "x": 2220,
                 "y": 2106,
@@ -94358,7 +94160,7 @@
                 9
             ]
         },
-        "spr_ui_item_crab_statue": {
+        "spr_ui_item_clay_amphora": {
             "frame": {
                 "x": 2324,
                 "y": 482,
@@ -94380,7 +94182,7 @@
                 9
             ]
         },
-        "spr_ui_item_criminal_confession": {
+        "spr_ui_item_coconut": {
             "frame": {
                 "x": 2194,
                 "y": 2056,
@@ -94402,7 +94204,7 @@
                 9
             ]
         },
-        "spr_ui_item_crystal_apple": {
+        "spr_ui_item_coin_lump": {
             "frame": {
                 "x": 2120,
                 "y": 1948,
@@ -94424,7 +94226,7 @@
                 9
             ]
         },
-        "spr_ui_item_dense_water": {
+        "spr_ui_item_completely_wrong_map": {
             "frame": {
                 "x": 2080,
                 "y": 1074,
@@ -94446,7 +94248,7 @@
                 9
             ]
         },
-        "spr_ui_item_diamond_backed_mirror": {
+        "spr_ui_item_crab_statue": {
             "frame": {
                 "x": 586,
                 "y": 3900,
@@ -94468,7 +94270,7 @@
                 9
             ]
         },
-        "spr_ui_item_dragon_claw": {
+        "spr_ui_item_criminal_confession": {
             "frame": {
                 "x": 1684,
                 "y": 2934,
@@ -94490,7 +94292,7 @@
                 9
             ]
         },
-        "spr_ui_item_dragon_forged_bracelet": {
+        "spr_ui_item_crystal_apple": {
             "frame": {
                 "x": 1704,
                 "y": 2934,
@@ -94512,7 +94314,7 @@
                 9
             ]
         },
-        "spr_ui_item_dragon_pact_tablet": {
+        "spr_ui_item_dense_water": {
             "frame": {
                 "x": 1526,
                 "y": 3538,
@@ -94534,51 +94336,7 @@
                 9
             ]
         },
-        "spr_ui_item_dragon_scale": {
-            "frame": {
-                "x": 656,
-                "y": 1420,
-                "w": 18,
-                "h": 18
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 18,
-                "h": 18
-            },
-            "sourceSize": {
-                "w": 18,
-                "h": 18
-            },
-            "offset": [
-                9,
-                9
-            ]
-        },
-        "spr_ui_item_earth_infused_stone": {
-            "frame": {
-                "x": 926,
-                "y": 608,
-                "w": 18,
-                "h": 18
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 18,
-                "h": 18
-            },
-            "sourceSize": {
-                "w": 18,
-                "h": 18
-            },
-            "offset": [
-                9,
-                9
-            ]
-        },
-        "spr_ui_item_faceted_rock_gem": {
+        "spr_ui_item_diamond_backed_mirror": {
             "frame": {
                 "x": 1086,
                 "y": 1834,
@@ -94600,7 +94358,7 @@
                 9
             ]
         },
-        "spr_ui_item_family_crest_pendant": {
+        "spr_ui_item_dragon_claw": {
             "frame": {
                 "x": 1454,
                 "y": 740,
@@ -94622,7 +94380,7 @@
                 9
             ]
         },
-        "spr_ui_item_fire_crystal": {
+        "spr_ui_item_dragon_forged_bracelet": {
             "frame": {
                 "x": 1086,
                 "y": 2678,
@@ -94644,7 +94402,7 @@
                 9
             ]
         },
-        "spr_ui_item_flint_arrowhead": {
+        "spr_ui_item_dragon_pact_tablet": {
             "frame": {
                 "x": 1218,
                 "y": 2646,
@@ -94666,7 +94424,7 @@
                 9
             ]
         },
-        "spr_ui_item_fossilized_egg": {
+        "spr_ui_item_dragon_scale": {
             "frame": {
                 "x": 2128,
                 "y": 2564,
@@ -94688,7 +94446,7 @@
                 9
             ]
         },
-        "spr_ui_item_fossilized_mandrake_root": {
+        "spr_ui_item_earth_infused_stone": {
             "frame": {
                 "x": 2488,
                 "y": 368,
@@ -94710,7 +94468,7 @@
                 9
             ]
         },
-        "spr_ui_item_gathering_basket": {
+        "spr_ui_item_faceted_rock_gem": {
             "frame": {
                 "x": 1330,
                 "y": 2764,
@@ -94732,7 +94490,7 @@
                 9
             ]
         },
-        "spr_ui_item_giant_fish_scale": {
+        "spr_ui_item_family_crest_pendant": {
             "frame": {
                 "x": 1658,
                 "y": 1136,
@@ -94754,7 +94512,7 @@
                 9
             ]
         },
-        "spr_ui_item_hardened_essence": {
+        "spr_ui_item_fire_crystal": {
             "frame": {
                 "x": 3208,
                 "y": 1704,
@@ -94776,7 +94534,7 @@
                 9
             ]
         },
-        "spr_ui_item_lost_crown_of_aldaria": {
+        "spr_ui_item_flint_arrowhead": {
             "frame": {
                 "x": 3254,
                 "y": 2594,
@@ -94798,7 +94556,7 @@
                 9
             ]
         },
-        "spr_ui_item_mermaids_comb": {
+        "spr_ui_item_fossilized_egg": {
             "frame": {
                 "x": 3218,
                 "y": 2526,
@@ -94820,7 +94578,7 @@
                 9
             ]
         },
-        "spr_ui_item_message_in_a_bottle": {
+        "spr_ui_item_fossilized_mandrake_root": {
             "frame": {
                 "x": 3176,
                 "y": 2424,
@@ -94842,7 +94600,7 @@
                 9
             ]
         },
-        "spr_ui_item_metal_leaf": {
+        "spr_ui_item_gathering_basket": {
             "frame": {
                 "x": 3130,
                 "y": 2254,
@@ -94864,7 +94622,7 @@
                 9
             ]
         },
-        "spr_ui_item_meteorite": {
+        "spr_ui_item_giant_fish_scale": {
             "frame": {
                 "x": 3072,
                 "y": 2084,
@@ -94886,7 +94644,7 @@
                 9
             ]
         },
-        "spr_ui_item_miners_helmet": {
+        "spr_ui_item_hardened_essence": {
             "frame": {
                 "x": 3044,
                 "y": 2050,
@@ -94908,7 +94666,7 @@
                 9
             ]
         },
-        "spr_ui_item_miners_pickaxe": {
+        "spr_ui_item_lemon": {
             "frame": {
                 "x": 598,
                 "y": 916,
@@ -94930,7 +94688,7 @@
                 9
             ]
         },
-        "spr_ui_item_miners_rucksack": {
+        "spr_ui_item_lost_crown_of_aldaria": {
             "frame": {
                 "x": 3002,
                 "y": 1914,
@@ -94952,7 +94710,7 @@
                 9
             ]
         },
-        "spr_ui_item_miners_slab": {
+        "spr_ui_item_mermaids_comb": {
             "frame": {
                 "x": 2974,
                 "y": 1812,
@@ -94974,7 +94732,7 @@
                 9
             ]
         },
-        "spr_ui_item_misty_black_mirror": {
+        "spr_ui_item_message_in_a_bottle": {
             "frame": {
                 "x": 2952,
                 "y": 1778,
@@ -94996,7 +94754,7 @@
                 9
             ]
         },
-        "spr_ui_item_misty_feather_quill": {
+        "spr_ui_item_metal_leaf": {
             "frame": {
                 "x": 2936,
                 "y": 2130,
@@ -95018,7 +94776,7 @@
                 9
             ]
         },
-        "spr_ui_item_mist_crystal": {
+        "spr_ui_item_meteorite": {
             "frame": {
                 "x": 3160,
                 "y": 2990,
@@ -95040,7 +94798,7 @@
                 9
             ]
         },
-        "spr_ui_item_mist_flute": {
+        "spr_ui_item_miners_helmet": {
             "frame": {
                 "x": 3180,
                 "y": 2990,
@@ -95062,7 +94820,7 @@
                 9
             ]
         },
-        "spr_ui_item_mist_scroll": {
+        "spr_ui_item_miners_pickaxe": {
             "frame": {
                 "x": 1788,
                 "y": 2458,
@@ -95084,7 +94842,7 @@
                 9
             ]
         },
-        "spr_ui_item_muttering_cube": {
+        "spr_ui_item_miners_rucksack": {
             "frame": {
                 "x": 2622,
                 "y": 2910,
@@ -95106,7 +94864,7 @@
                 9
             ]
         },
-        "spr_ui_item_obsidian_blade": {
+        "spr_ui_item_miners_slab": {
             "frame": {
                 "x": 2590,
                 "y": 2784,
@@ -95128,7 +94886,7 @@
                 9
             ]
         },
-        "spr_ui_item_orange": {
+        "spr_ui_item_misty_black_mirror": {
             "frame": {
                 "x": 2776,
                 "y": 1834,
@@ -95150,7 +94908,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_copper_ore": {
+        "spr_ui_item_misty_feather_quill": {
             "frame": {
                 "x": 2414,
                 "y": 2974,
@@ -95172,7 +94930,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_diamond": {
+        "spr_ui_item_mist_crystal": {
             "frame": {
                 "x": 2702,
                 "y": 1532,
@@ -95194,7 +94952,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_emerald": {
+        "spr_ui_item_mist_flute": {
             "frame": {
                 "x": 2272,
                 "y": 3046,
@@ -95216,7 +94974,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_gold_ore": {
+        "spr_ui_item_mist_scroll": {
             "frame": {
                 "x": 2060,
                 "y": 2596,
@@ -95238,7 +94996,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_iron_ore": {
+        "spr_ui_item_muttering_cube": {
             "frame": {
                 "x": 2080,
                 "y": 2596,
@@ -95260,7 +95018,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_mistril_ore": {
+        "spr_ui_item_obsidian_blade": {
             "frame": {
                 "x": 1994,
                 "y": 2422,
@@ -95282,7 +95040,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_pink_diamond": {
+        "spr_ui_item_orange": {
             "frame": {
                 "x": 1964,
                 "y": 2364,
@@ -95304,7 +95062,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_ruby": {
+        "spr_ui_item_peach": {
             "frame": {
                 "x": 1938,
                 "y": 2306,
@@ -95326,7 +95084,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_sapphire": {
+        "spr_ui_item_pear": {
             "frame": {
                 "x": 1896,
                 "y": 2190,
@@ -95348,7 +95106,7 @@
                 9
             ]
         },
-        "spr_ui_item_perfect_silver_ore": {
+        "spr_ui_item_perfect_copper_ore": {
             "frame": {
                 "x": 1862,
                 "y": 2132,
@@ -95370,7 +95128,7 @@
                 9
             ]
         },
-        "spr_ui_item_petrified_wood": {
+        "spr_ui_item_perfect_diamond": {
             "frame": {
                 "x": 1838,
                 "y": 2074,
@@ -95392,7 +95150,7 @@
                 9
             ]
         },
-        "spr_ui_item_porcelain_figurine": {
+        "spr_ui_item_perfect_emerald": {
             "frame": {
                 "x": 1720,
                 "y": 2400,
@@ -95414,7 +95172,7 @@
                 9
             ]
         },
-        "spr_ui_item_rainbow_geode": {
+        "spr_ui_item_perfect_gold_ore": {
             "frame": {
                 "x": 778,
                 "y": 1612,
@@ -95436,7 +95194,7 @@
                 9
             ]
         },
-        "spr_ui_item_rainbow_seaweed": {
+        "spr_ui_item_perfect_iron_ore": {
             "frame": {
                 "x": 1420,
                 "y": 3314,
@@ -95458,7 +95216,7 @@
                 9
             ]
         },
-        "spr_ui_item_really_round_rock": {
+        "spr_ui_item_perfect_mistril_ore": {
             "frame": {
                 "x": 1248,
                 "y": 1870,
@@ -95480,7 +95238,7 @@
                 9
             ]
         },
-        "spr_ui_item_red_obsidian": {
+        "spr_ui_item_perfect_pink_diamond": {
             "frame": {
                 "x": 1468,
                 "y": 3862,
@@ -95502,7 +95260,7 @@
                 9
             ]
         },
-        "spr_ui_item_ritual_beads": {
+        "spr_ui_item_perfect_ruby": {
             "frame": {
                 "x": 1370,
                 "y": 3640,
@@ -95524,7 +95282,7 @@
                 9
             ]
         },
-        "spr_ui_item_ritual_chalice": {
+        "spr_ui_item_perfect_sapphire": {
             "frame": {
                 "x": 1230,
                 "y": 3344,
@@ -95546,7 +95304,7 @@
                 9
             ]
         },
-        "spr_ui_item_ritual_incense_burner": {
+        "spr_ui_item_perfect_silver_ore": {
             "frame": {
                 "x": 1144,
                 "y": 2350,
@@ -95568,7 +95326,7 @@
                 9
             ]
         },
-        "spr_ui_item_ritual_scepter": {
+        "spr_ui_item_petrified_wood": {
             "frame": {
                 "x": 1700,
                 "y": 1004,
@@ -95590,7 +95348,7 @@
                 9
             ]
         },
-        "spr_ui_item_ritual_tablet": {
+        "spr_ui_item_pinecone": {
             "frame": {
                 "x": 2088,
                 "y": 3978,
@@ -95612,7 +95370,7 @@
                 9
             ]
         },
-        "spr_ui_item_rock_statue": {
+        "spr_ui_item_plum_blossom": {
             "frame": {
                 "x": 3362,
                 "y": 2282,
@@ -95634,7 +95392,7 @@
                 9
             ]
         },
-        "spr_ui_item_rock_with_a_hole": {
+        "spr_ui_item_pomegranate": {
             "frame": {
                 "x": 3334,
                 "y": 2180,
@@ -95656,7 +95414,7 @@
                 9
             ]
         },
-        "spr_ui_item_rubber_fish": {
+        "spr_ui_item_porcelain_figurine": {
             "frame": {
                 "x": 3276,
                 "y": 2010,
@@ -95678,7 +95436,7 @@
                 9
             ]
         },
-        "spr_ui_item_rusted_shield": {
+        "spr_ui_item_rainbow_geode": {
             "frame": {
                 "x": 3248,
                 "y": 1976,
@@ -95700,7 +95458,7 @@
                 9
             ]
         },
-        "spr_ui_item_rusted_treasure_chest": {
+        "spr_ui_item_rainbow_seaweed": {
             "frame": {
                 "x": 3210,
                 "y": 2802,
@@ -95722,7 +95480,7 @@
                 9
             ]
         },
-        "spr_ui_item_sea_glass": {
+        "spr_ui_item_really_round_rock": {
             "frame": {
                 "x": 3184,
                 "y": 2700,
@@ -95744,7 +95502,7 @@
                 9
             ]
         },
-        "spr_ui_item_seriously_square_rock": {
+        "spr_ui_item_red_obsidian": {
             "frame": {
                 "x": 1350,
                 "y": 2084,
@@ -95766,7 +95524,7 @@
                 9
             ]
         },
-        "spr_ui_item_shortcut_scroll": {
+        "spr_ui_item_ritual_beads": {
             "frame": {
                 "x": 1024,
                 "y": 3336,
@@ -95788,7 +95546,7 @@
                 9
             ]
         },
-        "spr_ui_item_starlight_coral": {
+        "spr_ui_item_ritual_chalice": {
             "frame": {
                 "x": 2918,
                 "y": 4004,
@@ -95810,7 +95568,7 @@
                 9
             ]
         },
-        "spr_ui_item_statuette_of_caldarus": {
+        "spr_ui_item_ritual_incense_burner": {
             "frame": {
                 "x": 2938,
                 "y": 4004,
@@ -95832,7 +95590,7 @@
                 9
             ]
         },
-        "spr_ui_item_stone_horse": {
+        "spr_ui_item_ritual_scepter": {
             "frame": {
                 "x": 2918,
                 "y": 4070,
@@ -95854,7 +95612,7 @@
                 9
             ]
         },
-        "spr_ui_item_stone_shell": {
+        "spr_ui_item_ritual_tablet": {
             "frame": {
                 "x": 2938,
                 "y": 4070,
@@ -95876,7 +95634,7 @@
                 9
             ]
         },
-        "spr_ui_item_tidestone": {
+        "spr_ui_item_rock_statue": {
             "frame": {
                 "x": 2884,
                 "y": 4070,
@@ -95898,7 +95656,7 @@
                 9
             ]
         },
-        "spr_ui_item_tiny_dinosaur_skeleton": {
+        "spr_ui_item_rock_with_a_hole": {
             "frame": {
                 "x": 3006,
                 "y": 2488,
@@ -95920,7 +95678,7 @@
                 9
             ]
         },
-        "spr_ui_item_tiny_volcano": {
+        "spr_ui_item_rubber_fish": {
             "frame": {
                 "x": 2972,
                 "y": 2518,
@@ -95942,7 +95700,7 @@
                 9
             ]
         },
-        "spr_ui_item_tin_lunchbox": {
+        "spr_ui_item_rusted_shield": {
             "frame": {
                 "x": 2934,
                 "y": 2236,
@@ -95964,7 +95722,7 @@
                 9
             ]
         },
-        "spr_ui_item_trilobite_fossil": {
+        "spr_ui_item_rusted_treasure_chest": {
             "frame": {
                 "x": 2820,
                 "y": 2764,
@@ -95986,7 +95744,7 @@
                 9
             ]
         },
-        "spr_ui_item_unknown_dragon_statuette": {
+        "spr_ui_item_sea_glass": {
             "frame": {
                 "x": 2892,
                 "y": 2266,
@@ -96008,7 +95766,7 @@
                 9
             ]
         },
-        "spr_ui_item_vintage_bell": {
+        "spr_ui_item_seriously_square_rock": {
             "frame": {
                 "x": 2760,
                 "y": 2596,
@@ -96030,7 +95788,7 @@
                 9
             ]
         },
-        "spr_ui_item_vintage_brush": {
+        "spr_ui_item_shortcut_scroll": {
             "frame": {
                 "x": 2786,
                 "y": 2796,
@@ -96052,7 +95810,7 @@
                 9
             ]
         },
-        "spr_ui_item_vintage_hammer": {
+        "spr_ui_item_starlight_coral": {
             "frame": {
                 "x": 2726,
                 "y": 2628,
@@ -96074,7 +95832,7 @@
                 9
             ]
         },
-        "spr_ui_item_vintage_sickle": {
+        "spr_ui_item_statuette_of_caldarus": {
             "frame": {
                 "x": 3108,
                 "y": 928,
@@ -96096,7 +95854,7 @@
                 9
             ]
         },
-        "spr_ui_item_vintage_watering_can": {
+        "spr_ui_item_stone_horse": {
             "frame": {
                 "x": 2836,
                 "y": 1434,
@@ -96118,7 +95876,7 @@
                 9
             ]
         },
-        "spr_ui_item_warm_rock": {
+        "spr_ui_item_stone_shell": {
             "frame": {
                 "x": 2856,
                 "y": 1434,
@@ -96140,7 +95898,7 @@
                 9
             ]
         },
-        "spr_ui_item_water_sphere": {
+        "spr_ui_item_tidestone": {
             "frame": {
                 "x": 2758,
                 "y": 1558,
@@ -96162,7 +95920,7 @@
                 9
             ]
         },
-        "spr_ui_item_weightless_stone": {
+        "spr_ui_item_tiny_dinosaur_skeleton": {
             "frame": {
                 "x": 2664,
                 "y": 2194,
@@ -96184,10 +95942,274 @@
                 9
             ]
         },
-        "spr_ui_item_worn_pendant": {
+        "spr_ui_item_tiny_volcano": {
             "frame": {
                 "x": 2626,
                 "y": 2144,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_tin_lunchbox": {
+            "frame": {
+                "x": 2564,
+                "y": 3932,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_trilobite_fossil": {
+            "frame": {
+                "x": 2584,
+                "y": 3932,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_unknown_dragon_statuette": {
+            "frame": {
+                "x": 2590,
+                "y": 2094,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_vintage_bell": {
+            "frame": {
+                "x": 2422,
+                "y": 2734,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_vintage_brush": {
+            "frame": {
+                "x": 2380,
+                "y": 2874,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_vintage_hammer": {
+            "frame": {
+                "x": 2392,
+                "y": 3646,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_vintage_sickle": {
+            "frame": {
+                "x": 2676,
+                "y": 1432,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_vintage_watering_can": {
+            "frame": {
+                "x": 2598,
+                "y": 1870,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_warm_rock": {
+            "frame": {
+                "x": 2624,
+                "y": 1332,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_water_sphere": {
+            "frame": {
+                "x": 2644,
+                "y": 1332,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_weightless_stone": {
+            "frame": {
+                "x": 2554,
+                "y": 1820,
+                "w": 18,
+                "h": 18
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 18,
+                "h": 18
+            },
+            "sourceSize": {
+                "w": 18,
+                "h": 18
+            },
+            "offset": [
+                9,
+                9
+            ]
+        },
+        "spr_ui_item_worn_pendant": {
+            "frame": {
+                "x": 2574,
+                "y": 1820,
                 "w": 18,
                 "h": 18
             },
@@ -96758,6 +96780,28 @@
         },
         "spr_part_easternroad_marsh_grass_c1_autumn": {
             "frame": {
+                "x": 2392,
+                "y": 3666,
+                "w": 13,
+                "h": 8
+            },
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 13,
+                "h": 8
+            },
+            "sourceSize": {
+                "w": 13,
+                "h": 8
+            },
+            "offset": [
+                6,
+                4
+            ]
+        },
+        "spr_part_easternroad_marsh_grass_c1_spring": {
+            "frame": {
                 "x": 2934,
                 "y": 2256,
                 "w": 13,
@@ -96778,7 +96822,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c1_spring": {
+        "spr_part_easternroad_marsh_grass_c1_summer": {
             "frame": {
                 "x": 3006,
                 "y": 2508,
@@ -96800,7 +96844,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c1_summer": {
+        "spr_part_easternroad_marsh_grass_c1_winter": {
             "frame": {
                 "x": 1024,
                 "y": 3356,
@@ -96822,7 +96866,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c1_winter": {
+        "spr_part_easternroad_marsh_grass_c2_autumn": {
             "frame": {
                 "x": 1350,
                 "y": 2104,
@@ -96844,7 +96888,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c2_autumn": {
+        "spr_part_easternroad_marsh_grass_c2_spring": {
             "frame": {
                 "x": 2272,
                 "y": 3066,
@@ -96866,7 +96910,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c2_spring": {
+        "spr_part_easternroad_marsh_grass_c2_summer": {
             "frame": {
                 "x": 1788,
                 "y": 2478,
@@ -96888,7 +96932,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c2_summer": {
+        "spr_part_easternroad_marsh_grass_c2_winter": {
             "frame": {
                 "x": 598,
                 "y": 936,
@@ -96910,7 +96954,7 @@
                 4
             ]
         },
-        "spr_part_easternroad_marsh_grass_c2_winter": {
+        "spr_part_weed_small_autumn_1": {
             "frame": {
                 "x": 3152,
                 "y": 2912,
@@ -96932,7 +96976,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_autumn_1": {
+        "spr_part_weed_small_autumn_2": {
             "frame": {
                 "x": 1476,
                 "y": 4084,
@@ -96954,7 +96998,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_autumn_2": {
+        "spr_part_weed_small_spring_1": {
             "frame": {
                 "x": 1491,
                 "y": 4084,
@@ -96976,7 +97020,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_spring_1": {
+        "spr_part_weed_small_spring_2": {
             "frame": {
                 "x": 1506,
                 "y": 4084,
@@ -96998,7 +97042,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_spring_2": {
+        "spr_part_weed_small_summer_1": {
             "frame": {
                 "x": 1521,
                 "y": 4084,
@@ -97020,7 +97064,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_summer_1": {
+        "spr_part_weed_small_summer_2": {
             "frame": {
                 "x": 1536,
                 "y": 4084,
@@ -97042,7 +97086,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_summer_2": {
+        "spr_part_weed_small_winter_1": {
             "frame": {
                 "x": 1768,
                 "y": 3208,
@@ -97064,7 +97108,7 @@
                 4
             ]
         },
-        "spr_part_weed_small_winter_1": {
+        "spr_part_weed_small_winter_2": {
             "frame": {
                 "x": 1783,
                 "y": 3208,
@@ -97086,32 +97130,10 @@
                 4
             ]
         },
-        "spr_part_weed_small_winter_2": {
-            "frame": {
-                "x": 2456,
-                "y": 2556,
-                "w": 13,
-                "h": 8
-            },
-            "spriteSourceSize": {
-                "x": 0,
-                "y": 0,
-                "w": 13,
-                "h": 8
-            },
-            "sourceSize": {
-                "w": 13,
-                "h": 8
-            },
-            "offset": [
-                6,
-                4
-            ]
-        },
         "spr_part_wilted_plant": {
             "frame": {
-                "x": 2456,
-                "y": 2566,
+                "x": 2610,
+                "y": 2094,
                 "w": 13,
                 "h": 8
             },
@@ -97132,8 +97154,8 @@
         },
         "spr_part_farm_stump_small": {
             "frame": {
-                "x": 2778,
-                "y": 1558,
+                "x": 2422,
+                "y": 2754,
                 "w": 10,
                 "h": 10
             },
@@ -97528,8 +97550,8 @@
         },
         "spr_part_farm_tree_leaf_c6_autumn": {
             "frame": {
-                "x": 670,
-                "y": 1404,
+                "x": 3014,
+                "y": 2300,
                 "w": 6,
                 "h": 7
             },
@@ -97551,7 +97573,7 @@
         "spr_part_fruit_tree_plum_autumn": {
             "frame": {
                 "x": 3014,
-                "y": 2300,
+                "y": 2309,
                 "w": 6,
                 "h": 7
             },
@@ -97572,8 +97594,8 @@
         },
         "spr_part_fruit_tree_plum_spring": {
             "frame": {
-                "x": 3014,
-                "y": 2309,
+                "x": 1026,
+                "y": 1752,
                 "w": 6,
                 "h": 7
             },
@@ -97595,7 +97617,7 @@
         "spr_part_fruit_tree_plum_winter": {
             "frame": {
                 "x": 1026,
-                "y": 1752,
+                "y": 1761,
                 "w": 6,
                 "h": 7
             },

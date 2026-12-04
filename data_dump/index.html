@@ -6,13 +6,13 @@
     <meta charset="UTF-8">
     <base target="_blank">
     <meta name="theme-color" content="#4a4e69">
-    <title>Fields of Mistria Data Dump</title>
+    <title>Fields of Mistria Stored Data</title>
     <meta name="description"
         content="Shows all data saved in localStorage." />
     <meta name="keywords" content="Fields of Mistria, herb, seeds, tutorial, save file, edit, modification, modding">
 
     <!-- Google / Search Engine Tags -->
-    <meta itemprop="name" content="Fields of Mistria Data Dump" />
+    <meta itemprop="name" content="Fields of Mistria Stored Data" />
     <meta itemprop="description"
         content="Shows all data saved in localStorage" />
     <meta itemprop="image" content="https://mistria.app/images/greenhouse/meta.png" /> <!-- Facebook Meta Tags -->
@@ -20,14 +20,14 @@
     <!-- Facebook Meta Tags -->
     <meta property="og:url" content="https://mistria.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Fields of Mistria Data Dump" />
+    <meta property="og:title" content="Fields of Mistria Stored Data" />
     <meta property="og:description"
         content="Shows all data saved in localStorage" />
     <meta property="og:image" content="https://mistria.app/images/greenhouse/meta.png" />
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fields of Mistria Data Dump" />
+    <meta name="twitter:title" content="Fields of Mistria Stored Data" />
     <meta name="twitter:description"
         content="Shows all data saved in localStorage" />
     <meta name="twitter:image" content="https://mistria.app/images/greenhouse/meta.png" />
@@ -40,8 +40,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/favicon-180px.png" />
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96px.png">
 
-    <link rel="stylesheet" href="../css/style.css?v=54">
-    <link rel="stylesheet" href="../css/popups.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=55">
+    <link rel="stylesheet" href="../css/popups.css?v=8">
     <style>
         #dump.dump_show {
             display: flex;
@@ -71,6 +71,7 @@
         .dump_panel .button_set {
             display: flex;
             justify-content: flex-end;
+            gap: 8px;
         }
 
         .dump_panel .button_item {
@@ -78,16 +79,13 @@
         }
     </style>
 
-    <script type="text/javascript" src="../json/build.json.js?v=28"></script>
-    <script type="text/javascript" src="../json/changelog.json.js?v=12"></script>
+    <script type="text/javascript" src="../json/build.json.js?v=29"></script>
+    <script type="text/javascript" src="../json/changelog.json.js?v=13"></script>
 
     <script type="text/javascript" src="../js/jquery.min.js"></script>
     <script type="text/javascript" src="../js/popper.min.js"></script>
     <script type="text/javascript" src="../js/tippy-bundle.umd.min.js?v=2"></script>
-    <script type="text/javascript" src="../js/chart.js"></script>
-    <script type="text/javascript" src="../js/chartjs-plugin-colorschemes.min.js"></script>
-
-    <script type="text/javascript" src="../js/script.js?v=62"></script>
+    <script type="text/javascript" src="../js/script.js?v=63"></script>
     <script type="text/javascript" src="../js/greenhouse.js?v=5"></script>
 </head>
 
@@ -205,6 +203,21 @@
                                     </div>
                                     Source code
                                 </a>
+                                <div class="dropdown-item delete" onclick="deleteData()">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="feather feather-trash-2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                            </path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </div>
+                                    Delete data
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -290,7 +303,7 @@
         <div id="content">
             <div id="dump" class="tab_content dump_show">
                 <div class="dump_panel">
-                    <textarea id="localstorage_dump" spellcheck="false"></textarea>
+                    <textarea id="localstorage_dump" spellcheck="false" readonly></textarea>
                     <div class="button_set">
                         <div class="button_item" onclick="saveLocalStorageDump()">
                             <div class="icon">
@@ -301,12 +314,39 @@
                                         transform="translate(-4968.999 7271.996)" fill="#242424" />
                                 </svg>
                             </div>
-                            <div class="text">Save as JSON</div>
+                            <div class="text">Save backup</div>
+                        </div>
+                        <label for="dump_json_input" class="button_item">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22.499" height="24.004" stroke="none"
+                                    viewBox="0 0 22.499 24.004">
+                                    <path id="upload"
+                                        d="M4974.038-7248a5.05,5.05,0,0,1-5.037-5.037v-4.214a1.252,1.252,0,0,1,1.25-1.25,1.251,1.251,0,0,1,1.248,1.25v4.214a2.546,2.546,0,0,0,2.539,2.537h12.425a2.544,2.544,0,0,0,2.537-2.537v-4.214a1.253,1.253,0,0,1,1.25-1.25,1.252,1.252,0,0,1,1.25,1.25v4.214a5.049,5.049,0,0,1-5.037,5.037Zm5.022-7.539v-12.173l-5.415,5.469a1.247,1.247,0,0,1-1.767.011,1.253,1.253,0,0,1-.011-1.767l7.552-7.634s0,0,0,0,0,0,.005,0a.028.028,0,0,1,.009-.009,1.258,1.258,0,0,1,.319-.228l.013-.005a.246.246,0,0,1,.035-.015l.024-.011c.007,0,.017-.006.023-.009l.037-.015.015-.005.046-.015a.007.007,0,0,0,.005,0h0a.4.4,0,0,0,.051-.015h.005s0,0,0,0l.053-.011h0l.009,0a.385.385,0,0,0,.047-.009h0a.034.034,0,0,0,.015,0,.332.332,0,0,1,.043,0h0a.1.1,0,0,1,.024,0,.2.2,0,0,1,.035,0h.06c.02,0,.042,0,.061,0h0l.027,0,.033,0h0a.17.17,0,0,1,.031,0l.027,0h0v0a.1.1,0,0,1,.033.005l.029,0,.031.007a.152.152,0,0,0,.027.007.211.211,0,0,1,.033.009l.025.005a.213.213,0,0,0,.033.011.078.078,0,0,0,.022.007l0,0,.033.013.018.007.005,0c.013.005.024.011.037.015s.007,0,.013.007.006,0,.007,0l.035.017.022.013a.211.211,0,0,1,.027.015l.027.017.02.011a.352.352,0,0,1,.033.024.014.014,0,0,1,.007,0,1.347,1.347,0,0,1,.186.153l7.548,7.634a1.248,1.248,0,0,1-.011,1.767,1.247,1.247,0,0,1-1.767-.011l-5.411-5.469v12.173a1.248,1.248,0,0,1-1.252,1.247A1.248,1.248,0,0,1,4979.06-7255.535Z"
+                                        transform="translate(-4969 7272)" fill="#242424" />
+                                </svg>
+                            </div>
+                            <div class="text">Import backup</div>
+                        </label>
+                        <input type="file" id="dump_json_input" accept=".json,application/json" style="display: none;" />
+                        <div class="button_item delete" onclick="deleteData()">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="feather feather-trash-2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
+                            </div>
+                            <div class="text">Delete data</div>
                         </div>
                     </div>
                 </div>
                 <script>
-                    function getLocalStorageDump() {
+                    function getLocalStorageDumpObject() {
                         const data = {};
                         for (let i = 0; i < localStorage.length; i++) {
                             const key = localStorage.key(i);
@@ -317,21 +357,83 @@
                                 data[key] = value;
                             }
                         }
-                        return JSON.stringify(data, null, 4);
+                        return data;
+                    }
+
+                    function getLocalStorageDump() {
+                        return JSON.stringify(getLocalStorageDumpObject(), null, 4);
                     }
 
                     function saveLocalStorageDump() {
-
-                        var element = document.createElement('a');
+                        const now = new Date();
+                        const dd = String(now.getDate()).padStart(2, '0');
+                        const mm = String(now.getMonth() + 1).padStart(2, '0');
+                        const yyyy = String(now.getFullYear());
+                        const element = document.createElement('a');
                         element.setAttribute('href', 'data:text/json;charset=utf-8,' + encodeURIComponent($('#localstorage_dump').val()));
-                        element.setAttribute('download', `localstorage_dump.json`);
+                        element.setAttribute('download', `mistia_app_backup_${dd}${mm}${yyyy}.json`);
                         element.style.display = 'none';
                         document.body.appendChild(element);
                         element.click();
                         document.body.removeChild(element);
                     }
 
+                    function writeLocalStorageEntry(key, value) {
+                        if (typeof value === 'undefined') return;
+                        if (value === null) {
+                            localStorage.removeItem(key);
+                            return;
+                        }
+                        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+                    }
+
+                    function getImportPayload(obj) {
+                        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+                        if (obj.format === 'mistria_site_backup' && obj.data && typeof obj.data === 'object') {
+                            return obj.data;
+                        }
+                        return obj;
+                    }
+
+                    function importLocalStorageDump(event) {
+                        const file = event?.target?.files?.[0];
+                        if (!file) return;
+
+                        const reader = new FileReader();
+                        reader.onload = function () {
+                            try {
+                                const objParsed = JSON.parse(String(reader.result || ''));
+                                const data = getImportPayload(objParsed);
+                                if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.keys(data).length) {
+                                    alert('Unrecognized JSON backup');
+                                    event.target.value = '';
+                                    return;
+                                }
+                                Object.entries(data).forEach(([key, value]) => writeLocalStorageEntry(key, value));
+                                window.location.reload();
+                            } catch (e) {
+                                alert('JSON file is invalid');
+                                event.target.value = '';
+                            }
+                        };
+                        reader.onerror = function () {
+                            alert('Could not read JSON file');
+                            event.target.value = '';
+                        };
+                        reader.readAsText(file);
+                    }
+
+                    function deleteData() {
+                        $('#accept_delete_data').show();
+
+                        $('#popup-delete-data').off('click').on('click', function () {
+                            localStorage.clear();
+                            window.location.reload();
+                        });
+                    }
+
                     $('#localstorage_dump').val(getLocalStorageDump());
+                    $('#dump_json_input').on('change', importLocalStorageDump);
                 </script>
             </div>
         </div>
@@ -504,6 +606,41 @@
 
                     <div class="button_set">
                         <div onclick="$('#popup_changelog').hide();" class="button_item no_icon">Close</div>
+                    </div>
+                </div>
+            </div>
+            <div class="popup_close" onclick="$(this).parent().hide();"></div>
+        </div>
+
+        <div id="accept_delete_data" class="popup_wrapper">
+            <div class="popup_inner">
+                <div class="popup_header">
+                    <div class="popup_header_text">
+                        Confirm data deletion
+                    </div>
+                    <div class="popup_header_desc">
+                        After deletion page will be reloaded
+                    </div>
+                    <div class="alert"></div>
+                </div>
+                <div class="popup_content">
+                    <div class="button_set">
+                        <div onclick="$('#accept_delete_data').hide();" class="button_item no_icon">Cancel</div>
+                        <div id="popup-delete-data" class="button_item delete">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="feather feather-trash-2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                    </path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
+                            </div>
+                            <div class="text">Delete data</div>
+                        </div>
                     </div>
                 </div>
             </div>

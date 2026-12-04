@@ -232,8 +232,21 @@ $('.item').each(function () {
 });
 
 var objDataWrapped = JSON.parse(localStorage.getItem('mistria_wrapped'));
-if (objDataWrapped === null) {
-    objDataWrapped = objDataWrappedDummy;
+let promiseWrappedData = null;
+
+function loadWrappedData() {
+    if (objDataWrapped !== null) {
+        return Promise.resolve();
+    }
+    promiseWrappedData ??= loadScript('json/wrapped_dummy.json.js?v=1')
+        .then(() => {
+            objDataWrapped = objDataWrappedDummy;
+        })
+        .catch((err) => {
+            promiseWrappedData = null;
+            throw err;
+        });
+    return promiseWrappedData;
 }
 
 function changeLayout(objElem) {
@@ -309,12 +322,21 @@ function disableTippy() {
     });
 }
 
+const elTextTemplate = document.createElement('template');
+function htmlToText(strHtml) {
+    if (typeof strHtml !== 'string' || !strHtml) {
+        return '';
+    }
+    elTextTemplate.innerHTML = strHtml;
+    return elTextTemplate.content.textContent;
+}
+
 function loadScrapedTab(strTab) {
     let arrAllItems = [];
 
     let objCategories = objTabs[strTab].categories;
 
-    let strImagePath = `images/${strTab}/`;
+    let strImagePath = `images/${objTabs[strTab].info.img_path ?? `${strTab}/`}`;
     let strImageMiniPath = `images/${strTab}_mini/`;
     if ('img_mini_path' in objTabs[strTab].info) {
         strImageMiniPath = `images/${objTabs[strTab].info.img_mini_path}`;
@@ -399,9 +421,7 @@ function loadScrapedTab(strTab) {
             `)
         }
 
-        $('#scraped').append($divCategory);
-
-        tippy(`#category_${strCatgoryKey} .favorite_cbx_wrap`, {
+        tippy($divCategory.find('.favorite_cbx_wrap').get(), {
             content: objMistriaData.favorites.has(`${strCatgoryKey}`) ? 'Remove from pinned' : 'Pin to top',
             interactive: true,
             maxWidth: 370,
@@ -416,17 +436,17 @@ function loadScrapedTab(strTab) {
         });
 
         if ('tip' in objCategory.info) {
-            let strTipHTML = $(`
+            let $tip = $(`
             <div id="tip_category_${strCatgoryKey}" class="tip_wrap">
                 <div class="tip">
                     <div class="tip_info">${objCategory.info.tip}</div>
                 </div>
             </div>`);
 
-            $divCategory.append(strTipHTML);
-            const template = $(`#tip_category_${strCatgoryKey}`)[0];
+            $divCategory.append($tip);
+            const template = $tip[0];
             template.style.display = 'block';
-            tippy(`#category_${strCatgoryKey} .category_name`, {
+            tippy($divCategory.find('.category_name').get(), {
                 content: template,
                 interactive: true,
                 maxWidth: 370,
@@ -493,15 +513,15 @@ function loadScrapedTab(strTab) {
 
             objSubcategory['items'].forEach((strItemKey) => {
                 let strLocalstorageKey = strItemKey;
-                if (strTab === 'gifts') {
+                if (strTab === 'gifts' || strTab === 'dates') {
                     strLocalstorageKey = `${strCatgoryKey}_${strItemKey}`;
                 }
                 arrAllItems.push(strLocalstorageKey);
 
                 let strCbxID = `${strCatgoryKey}_${strSubcategoryKey}_${strItemKey}`;
-                let strDataCbx = $($.parseHTML(objItems[strItemKey]['tip'])).text().replace(/["'&<>]/g, '').trim();
+                let strDataCbx = htmlToText(objItems[strItemKey]['tip']).replace(/["'&<>]/g, '').trim();
                 if ("tip_extra" in objItems[strItemKey] && "recipe_source" in objItems[strItemKey]["tip_extra"]) {
-                    strDataCbx += ' ' + $($.parseHTML(objItems[strItemKey]["tip_extra"]["recipe_source"])).text().replace(/["'&<>]/g, '').trim();
+                    strDataCbx += ' ' + htmlToText(objItems[strItemKey]["tip_extra"]["recipe_source"]).replace(/["'&<>]/g, '').trim();
                 }
 
                 let bolAdditionalSpoiler = false;
@@ -518,6 +538,7 @@ function loadScrapedTab(strTab) {
                         ${(objItems[strItemKey]['lategame'] && !objSubcategory.info.lategame && !objCategory.info.lategame) ? strLateGameDiv : ''}
                     </div>
                 `);
+                const elLabel = $divItems[0].lastElementChild.querySelector('label');
 
                 if (strTab === 'scrolls' || strTab === 'almanac') {
                     if (objItems[strItemKey]['spoiler'] || objItems[strItemKey]['no_data'] || bolAdditionalSpoiler) {
@@ -526,10 +547,10 @@ function loadScrapedTab(strTab) {
                 }
 
                 if (!(strTab === 'animals' && (objSubcategory.info.name.includes('Tier ') || objSubcategory.info.name.includes('Giant ')))) {
-                    $divItems.append(`${createTip(`${strCbxID}`, strItemKey, strTab, (strTab === 'buffs' && 'buff' in objItems[strItemKey] ? objItems[strItemKey]['buff'] : false))}`);
-                    const template = $(`#tip_${strCbxID}`)[0];
+                    $divItems.append(createTip(strCbxID, strItemKey, strTab, (strTab === 'buffs' && 'buff' in objItems[strItemKey] ? objItems[strItemKey]['buff'] : false)));
+                    const template = $divItems[0].lastElementChild;
                     template.style.display = 'block';
-                    tippy(`#label_${strCbxID}`, {
+                    tippy(elLabel, {
                         content: template,
                         appendTo: () => document.body,
                         interactive: true,
@@ -539,6 +560,8 @@ function loadScrapedTab(strTab) {
                 }
             });
         });
+
+        $('#scraped').append($divCategory);
     });
 
     disableTippy();
@@ -2812,15 +2835,6 @@ function loadWrappedTab() {
     }
 }
 
-function base64ToArrayBuffer(base64) {
-    var binaryString = atob(base64);
-    var bytes = new Uint8Array(binaryString.length);
-    for (var i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-    }
-    return bytes.buffer;
-}
-
 function getMiniBlock(intValue, strTitle, bolSmaller = false, intSize = 2, bolAllData = false) {
     var $divInfoBlockWrap2 = getBlock(intSize, intSize, true);
     var $divInfoBlock = $('<div>', { 'class': 'info' });
@@ -3875,12 +3889,6 @@ function loadMenuItems() {
     $(`.dropdown-item.sort[data-value="${objMistriaData.sort ? objMistriaData.sort : 'default'}"]`).addClass('selected');
 
 
-    //backup popup - hide alerts on json change
-    $('#settings_json').on('input change', function () {
-        $('#json_alert').removeClass('show').removeClass('green').removeClass('yellow');
-        $('#extracting_alert').removeClass('show').removeClass('green').removeClass('yellow');
-    });
-
     //checkbox functionality
     $('input.obtain_cbx').change(function () {
         $('.hide_checkbox').removeClass('hide_checkbox');
@@ -3967,7 +3975,7 @@ function loadMenuItems() {
         $('#search_items').trigger('keyup');
     });
 
-    var arrModes = ['mode_dark', 'mode_stars', 'mode_name', 'mode_gift', 'mode_collapse', 'mode_chbexpand', 'mode_spoilers', 'mode_lategame', 'mode_mini', 'mode_disable_tooltip', 'mode_mini_tooltip'];
+    var arrModes = ['mode_dark', 'mode_name', 'mode_gift', 'mode_collapse', 'mode_chbexpand', 'mode_spoilers', 'mode_lategame', 'mode_mini', 'mode_disable_tooltip', 'mode_mini_tooltip'];
     arrModes.forEach(function (strMode) {
         $(`#${strMode}`).prop('checked', false);
         $(`#${strMode}`).change(function () {
@@ -4029,6 +4037,7 @@ function loadMenuItems() {
         $(`#${key}`).prop('checked', true);
         $('#page').addClass(key);
     })
+    syncAtmosphereDropdown();
 
     if (objMistriaData.options.has('mode_lategame')) {
         $('.switch_wrap_lategame').addClass('secondary');
@@ -4036,9 +4045,6 @@ function loadMenuItems() {
 
     tippy('#older_browsers', {
         content: 'Does not work in older browsers',
-    });
-    tippy('#sparkle', {
-        content: 'Serves no purpose, just thought it was cute',
     });
     tippy('#unreleased_content', {
         content: `<p class="save_file">Content obtained via datamining, has not been implemented in the game yet</p>
@@ -4089,11 +4095,9 @@ $(function () {
     });
     resizeObserver.observe(document.getElementById("wrapped"));
 
-
-    // if (!localStorage.getItem('new_planner')) {
-    //     localStorage.setItem('new_planner', 1);
-    //     $('#popup_planner').show();
-    // }
+    if (!localStorage.getItem('planner_farm')) {
+        $('#popup_planner').show();
+    }
 });
 
 function throttle(fn, time) {
@@ -4143,7 +4147,11 @@ function loadTab(strTabKey) {
     setTimeout(() => {
         switch (strTabKey) {
             case 'wrapped':
-                loadWrappedTab();
+                loadWrappedData().then(() => {
+                    if ($('#page').hasClass('wrapped')) {
+                        loadWrappedTab();
+                    }
+                }, console.error);
                 break;
             default:
                 loadScrapedTab(strTabKey);

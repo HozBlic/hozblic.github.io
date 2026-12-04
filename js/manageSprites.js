@@ -24,11 +24,13 @@ const fruits = [
     'acorn',
     'apple',
     'cherry',
+    'coconut',
     'lemon',
-    // 'orange',
+    'orange',
     'peach',
     'pear',
     'pinecone',
+    'plum_blossom',
     'pomegranate',
 ]
 const buildingColors = ['black', 'red', 'white', 'wood', 'gold']
@@ -59,6 +61,7 @@ class SpriteStore {
     textureSheet
     textures
     singleObjectData = {}
+    variantCounts = {}
     spriteSheetData
     spriteMapping
     spriteSheetMeta
@@ -77,7 +80,6 @@ class SpriteStore {
         await instance.loadTextures()
         return instance 
     }
-
     setSingleObjectData(objectData) {
         const {
             name, texture, sheet: sheetKey, h, w, x, y, targetX = 0, targetY = 0, originX = 0, originY = 0, children, isBuilding, isChild, parent, isTile, ...meta
@@ -212,8 +214,49 @@ class SpriteStore {
         return variations
     }
 
-    #mapSingleGeneric(variations, objectKey, objectData, defaults) {
+    #findOutlineSprite(objectData, variationKey, variation) {
+        const outlines = objectData.outline_sprites
+        if (!outlines) return undefined
+
+        const season = seasons.find(name => variationKey.endsWith(`_${name}`))
+        const seasonOutlines = season && outlines[season]
+        if (!Array.isArray(seasonOutlines)) return undefined
+
+        return seasonOutlines[Array.isArray(variation) ? variation.length - 1 : 0]
+    }
+
+    #withVariantIndexes(variations, objectKey) {
+        const indexed = { ...variations }
         Object.entries(variations).forEach(([variationKey, variation]) => {
+            if (!Array.isArray(variation) || variation.length < 2) return
+
+            const season = seasons.find(name => variationKey.endsWith(name))
+            this.variantCounts[season ? `${objectKey}_${season}` : objectKey] = variation.length
+            variation.forEach((_, index) => {
+                indexed[`i${index}_south${season ? `_${season}` : ''}`] = variation.slice(0, index + 1)
+            })
+        })
+        return indexed
+    }
+
+    variantCount(textureKey, season) {
+        return this.variantCounts[`${textureKey}_${season}`] ?? this.variantCounts[textureKey] ?? 0
+    }
+
+    #variantColor(textureKey, season, color) {
+        const count = this.variantCount(textureKey, season)
+        if (!count) return undefined
+        return `i${Math.min(count - 1, Math.floor(count * Number(color.slice(1)) / 100))}`
+    }
+
+    hasSpriteVariants(textureKey) {
+        return Object.hasOwn(this.variantCounts, textureKey)
+            || seasons.some(season => Object.hasOwn(this.variantCounts, `${textureKey}_${season}`))
+    }
+
+    #mapSingleGeneric(variations, objectKey, objectData, defaults, hasVariants = false) {
+        const allVariations = hasVariants ? this.#withVariantIndexes(variations, objectKey) : variations
+        Object.entries(allVariations).forEach(([variationKey, variation]) => {
             const variationName = `${objectKey}_${variationKey}`
             const texture = this.textures[variation.sprite ? variation.sprite : lastSprite(variation)]
             let topSprite
@@ -234,7 +277,9 @@ class SpriteStore {
                     }
 
                     const offsetLookup = childOffsetKey[category]
-                    const zIndex = childZIndexes[category]
+                    const zIndex = category === 'top_sprite'
+                        ? Number(variation.top_sprite_depth_offset || 0)
+                        : childZIndexes[category]
 
                     if (offsetLookup && objectData[offsetLookup]) {
                         childOffset = objectData[offsetLookup]
@@ -254,6 +299,17 @@ class SpriteStore {
                     children.push(child)
                 }
             })
+
+            const outlineSprite = this.#findOutlineSprite(objectData, variationKey, variation)
+            if (outlineSprite && this.textures[outlineSprite]) {
+                children.push({
+                    name: `${variationName}_outline`,
+                    sprite: outlineSprite,
+                    offset: [0, 0],
+                    zIndex: -1,
+                    outline: true
+                })
+            }
 
             const variationData = typeof variation === "string" ? {} : variation
             
@@ -280,11 +336,11 @@ class SpriteStore {
         })
     }
 
-    #mapGeneric({default: defaults, ...genericObjects}) {
+    #mapGeneric({default: defaults, ...genericObjects}, hasVariants = false) {
         Object.entries(genericObjects).forEach(([genericObjectsKey, genericObjectsData]) => {
             const variations = this.#findVariations(genericObjectsData)
 
-            this.#mapSingleGeneric(variations, genericObjectsKey, genericObjectsData, defaults)
+            this.#mapSingleGeneric(variations, genericObjectsKey, genericObjectsData, defaults, hasVariants)
         })
     }
 
@@ -293,15 +349,15 @@ class SpriteStore {
     }
 
     #mapRocks() {
-        this.#mapGeneric(this.objectData.rock)
+        this.#mapGeneric(this.objectData.rock, true)
     }
 
     #mapStumps() {
-        this.#mapGeneric(this.objectData.stump)
+        this.#mapGeneric(this.objectData.stump, true)
     }
 
     #mapBreakables() {
-        this.#mapGeneric(this.objectData.breakable)
+        this.#mapGeneric(this.objectData.breakable, true)
     }
 
     #mapCrops() {
@@ -309,29 +365,49 @@ class SpriteStore {
     }
 
     #mapGrass() {
-        this.#mapGeneric(this.objectData.grass)
+        this.#mapGeneric(this.objectData.grass, true)
     }
 
-    #mapTrees() {
+    async #mapTrees() {
         const {default: defaults, ...trees} = this.objectData.tree
         Object.entries(trees).forEach(([treeKey, treeData]) => {
             const variations = seasons.reduce((acc, season) => ({...acc, [season]: treeData.sprites.stage5[season]}), {})
 
-            this.#mapSingleGeneric(variations, treeKey, {...treeData, offset: [8, 9]}, defaults)
+            this.#mapSingleGeneric(variations, treeKey, {...treeData, offset: [8, 9]}, defaults, true)
         })
 
-        fruits.forEach(fruit => { // adding produce sprites manually
-            this.setSingleObjectData({name: `${fruit}_produce`, texture: this.textures[`spr_fruit_${fruit}_produce`]})
-        })
-        this.setSingleObjectData({name: 'orange_produce', texture: this.textures['spr_ui_item_orange']})
+        for (const fruit of fruits) {
+            let texture = this.textures[`spr_ui_item_${fruit}`]
+            if (!texture) {
+                try {
+                    texture = await PIXI.Assets.load(`../images/items/${fruit}.png`)
+                    texture.source.scaleMode = PIXI.SCALE_MODES.NEAREST
+                } catch (err) {
+                    this.#logBroken(`Tree fruit icon missing: ${fruit}`)
+                    continue
+                }
+            }
+            this.setSingleObjectData({ name: `${fruit}_produce`, texture })
+            this.singleObjectData[`${fruit}_produce`].pivot = {
+                x: texture.width / 2,
+                y: texture.height / 2,
+            }
+        }
     }
 
     #mapBuildings() {
         const {default: defaults, ...buildings} = this.objectData.building
 
         Object.entries(buildings).forEach(([buildingKey, buildingData]) => {
-            const matchedColors = buildingColors.filter(color => buildingData.sprites.spring.find(sprite => sprite.includes(`_${color}_`)))
             const variations = this.#findVariations(buildingData)
+            Object.keys(variations).forEach((variationKey) => {
+                const bakedColor = buildingColors.find((color) => (
+                    buildingKey.endsWith(`_${color}`) && variationKey.startsWith(`${color}_`)
+                ));
+                if (!bakedColor) return;
+                variations[variationKey.slice(bakedColor.length + 1)] = variations[variationKey];
+                delete variations[variationKey];
+            });
 
             this.#mapSingleGeneric(variations, buildingKey, {...buildingData, isBuilding: true}, defaults)
         })
@@ -398,12 +474,15 @@ class SpriteStore {
 
     async loadTextures() {
         this.#logStage('LOADING DATA')
-        this.spriteMapping = (await (await fetch('../sprites/sheet_items.json?v=4')).json()).frames
-        this.objectData = await (await fetch('../sprites/fiddle_sprites.json?v=4')).json()
+        const fetchJson = (url) => fetch(url).then((response) => response.json())
         // this.spriteSheetMeta = await (await fetch('../json/sheet_sprites.json')).json()
-        this.tileSpriteMeta = await (await fetch('../sprites/sheet_exterior.json?v=2')).json()
+        ;[this.textureSheet, this.objectData, this.tileSpriteMeta] = await Promise.all([
+            PIXI.Assets.load('../sprites/sheet_items.json?v=5'),
+            fetchJson('../sprites/fiddle_sprites.json?v=4'),
+            fetchJson('../sprites/sheet_exterior.json?v=2'),
+        ])
+        this.spriteMapping = this.textureSheet.data.frames
         this.tileSheetData.meta = this.tileSpriteMeta.meta
-        this.textureSheet = (await PIXI.Assets.load('../sprites/sheet_items.json?v=4'));
         this.textureSheet.textureSource.scaleMode = PIXI.SCALE_MODES.NEAREST
         this.textures = this.textureSheet.textures;
 
@@ -417,7 +496,7 @@ class SpriteStore {
         this.#mapCrops()
         this.#mapFurniture()
         this.#mapGrass()
-        this.#mapTrees()
+        await this.#mapTrees()
         this.#mapDigSites()
         this.#mapRocks()
         this.#mapStumps()
@@ -428,7 +507,7 @@ class SpriteStore {
 
         this.#mapTiles()
 
-        const tileSheet = await PIXI.Assets.load('../sprites/sheet_exterior.png?v=4')
+        const tileSheet = await PIXI.Assets.load('../sprites/sheet_exterior.png?v=5')
         tileSheet.source.scaleMode = PIXI.SCALE_MODES.NEAREST
         const sheet = new PIXI.Spritesheet(tileSheet, this.tileSheetData)
         await sheet.parse()
@@ -510,9 +589,13 @@ class SpriteStore {
 
         return this.get(`${fenceType}_${fenceOrd}`, {season, direction: "south"})}
 
-    getCrop(textureKey) {
+    getCrop(textureKey, season = objMistriaDataPlanner.season, allowOffseason = false) {
         const crop = this.get(textureKey)
-        if (!objMistriaDataPlanner.options.has('mode_offseason') && !crop.meta.seasons.includes(objMistriaDataPlanner.season)) {
+        if (
+            !allowOffseason
+            && !objMistriaDataPlanner.options.has('mode_offseason')
+            && !crop.meta.seasons.includes(season)
+        ) {
             return this.get('wilted_plant')
         }
 
@@ -521,10 +604,13 @@ class SpriteStore {
 
     get(textureKey, {direction, season, color} = {}) {
         if (textureKey.includes('exteriors')) {return this.#getTile(textureKey)}
+        if (/^v\d+$/.test(color)) color = this.#variantColor(textureKey, season, color)
+
         // Build possible keys from most specific to least
         let possibleKeys = []
 
         if (color && season) possibleKeys.push(`${textureKey}_${color}_south_${season}`)
+        if (color) possibleKeys.push(`${textureKey}_${color}_south`)
         if (color) possibleKeys.push(...seasons.map(testSeason => `${textureKey}_${color}_south_${testSeason}`))
         if (direction && season) possibleKeys.push(`${textureKey}_${direction}_${season}`)
         if (direction === "west" && season) possibleKeys.push(`${textureKey}_east_${season}`)
@@ -561,7 +647,10 @@ class SpriteStore {
 
         if (meta) {
             if (direction === "west" && meta.mirror_west && foundKey.includes('east')) {
-                baseSprite.anchor.x = 1
+                const fiddleX = meta.offset?.[0] || 0
+                const fiddleY = meta.offset?.[1] || 0
+                baseSprite.pivot.set((pivot?.x || 0) + fiddleX, (pivot?.y || 0) + fiddleY)
+                baseSprite.position.set(fiddleX, fiddleY)
                 baseSprite.scale.x *= -1
             }
 
@@ -579,10 +668,13 @@ class SpriteStore {
                 container.addChild(stumpSprite)
             }
 
-            if (meta.fruit_data?.harvest && objMistriaDataPlanner.options.has('mode_treefruit') && (objMistriaDataPlanner.options.has('mode_offseason') || meta.fruit_data.seasons.includes(objMistriaDataPlanner.season))) {
+            const selectedSeason = season || objMistriaDataPlanner.season;
+            if (meta.fruit_data?.harvest && objMistriaDataPlanner.options.has('mode_treefruit') && (objMistriaDataPlanner.options.has('mode_offseason') || meta.fruit_data.seasons.includes(selectedSeason))) {
+                const originX = meta.offset?.[0] ?? 8
+                const originY = meta.offset?.[1] ?? 9
                 meta.fruit_data.positions.forEach(([x, y]) => {
                     const fruit = this.get(`${meta.fruit_data.harvest}_produce`)
-                    fruit.pivot.set(x - 8, -y - 8)
+                    fruit.position.set(originX + x, originY + y)
 
                     container.addChild(fruit)
                 })
@@ -594,13 +686,32 @@ class SpriteStore {
         if (children) {
             children.forEach(child => {
                 const childSprite = this.get(child.name)
-                childSprite.zIndex = child.zIndex || 1
+                childSprite.zIndex = child.zIndex ?? 0
+
+                if (child.outline) container.outlineSprite = childSprite
 
                 container.addChild(childSprite)
             })
         }
 
         return container
+    }
+
+    getRaw(textureKey, season = 'spring') {
+        const selectedSeason = season === 'fall' ? 'autumn' : season
+        const seasonalKey = textureKey.replace(
+            /_(spring|summer|fall|autumn|winter)(?=_|$)/,
+            `_${selectedSeason}`
+        )
+        const fallKey = seasonalKey.replace('_autumn', '_fall')
+        const texture = this.textures[seasonalKey]
+            || this.textures[fallKey]
+            || this.textures[textureKey]
+        if (!texture) {
+            this.#logBroken(`Raw sprite not found: ${seasonalKey}`)
+            return null
+        }
+        return new PIXI.Sprite(texture)
     }
 
     #initializeSheetData(spriteSheetMeta) {

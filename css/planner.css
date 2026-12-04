@@ -27,6 +27,116 @@
     display: none;
 }
 
+.dropdown-item.location-hidden {
+    display: none !important;
+}
+
+.location_picker {
+    margin-bottom: 15px;
+}
+
+#farmhouse_design .divider {
+    border-bottom: 1px solid var(--color-txt);
+    margin: 5px auto;
+    width: 80%;
+    pointer-events: none;
+}
+
+
+#greenhouse_surface_controls,
+#farmhouse_design_controls {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+#greenhouse_surface_controls label {
+    display: flex;
+    flex: 1 1 130px;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+}
+
+#greenhouse_surface_controls select {
+    min-width: 0;
+    padding: 6px;
+    color: var(--color-txt);
+    background: var(--color-bg-darker);
+    border: 1px solid var(--color-bg-darkest);
+    border-radius: 4px;
+}
+
+#house_upgrade_menu {
+    left: auto;
+    right: 0;
+}
+
+#page.location-greenhouse #greenhouse_surface_controls {
+    display: flex;
+}
+
+#page:not(.location-house):not(.location-overview) .surface_tab {
+    display: none;
+}
+
+#surface_cursor_icon {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+#page.location-house .location_picker,
+#page.location-overview .location_picker {
+    margin-bottom: 0;
+}
+
+#page.location-overview #greenhouse_surface_controls {
+    display: none;
+}
+
+#farmhouse_design_controls {
+    margin-top: 0;
+}
+
+#farmhouse_design_controls .dropdown_wrap {
+    width: 100%;
+}
+
+#farmhouse_design_controls .dropdown_button .text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+#farmhouse_design_controls .icon img {
+    width: auto;
+    height: 24px;
+    max-width: 22px;
+}
+
+#farmhouse_design_controls .dropdown_wrap.open .dropdown {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+#page.location-farm.house-upgrade-max #farmhouse_design_controls {
+    display: flex;
+}
+
+#page:not(.location-farm) .farm-only,
+#page:not(.location-overview) .overview-only {
+    display: none !important;
+}
+
 #tabs .dropdown_wrap .dropdown_button {
     min-height: 40px;
 }
@@ -144,6 +254,15 @@
     display: none;
 }
 
+#page.location-overview #tab_dropdown_crops,
+#page.location-overview #tab_dropdown_building,
+#page.location-overview #tab_dropdown_misc,
+#page.location-overview #search_items_wrapper [data-tab-dropdown="crops"],
+#page.location-overview #search_items_wrapper [data-tab-dropdown="building"],
+#page.location-overview #search_items_wrapper [data-tab-dropdown="misc"] {
+    display: none !important;
+}
+
 .dropdown-section-items {
     display: flex;
     max-height: 0;
@@ -220,6 +339,32 @@
     position: relative;
 }
 
+#hover_coordinates {
+    display: none;
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2;
+    pointer-events: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--color-bg);
+    color: var(--color-txt);
+    font-size: 13px;
+    line-height: 1.2;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+#page.mode_coordinates #hover_coordinates:not([hidden]) {
+    display: block;
+}
+
+@media only screen and (max-width: 549px) {
+    #hover_coordinates {
+        bottom: 57px;
+    }
+}
+
 .button_item.disabled {
     opacity: 0.4;
     cursor: auto;
@@ -247,7 +392,7 @@
 
 #minimap {
     background-repeat: no-repeat;
-    background-size: contain;
+    background-size: 100% 100%;
     image-rendering: pixelated;
     cursor: pointer;
 }
@@ -369,6 +514,10 @@
     opacity: 1;
 }
 
+#drawn_elements_checklist {
+    position: relative;
+}
+
 .drawn_element_container {
     border: 1px dashed var(--color-btn2);
     border-radius: 5px;
@@ -396,6 +545,60 @@
     align-items: center;
 }
 
+#drawn_elements_recent {
+    position: relative;
+    margin-bottom: 6px;
+}
+
+#drawn_elements_recent .clear_button {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    padding: 5px 0;
+    width: unset;
+    --button-height: 24px;
+    --button-font-size: 10px;
+}
+
+#drawn_elements_recent .clear_button span {
+    display: none;
+    font-size: var(--button-font-size);
+}
+
+#drawn_elements_recent .clear_button .icon {
+    --icon-wrapper-size: 24px;
+}
+
+#drawn_elements_recent .clear_button .icon svg {
+    --icon-size: 10px;
+}
+
+#drawn_elements_recent .clear_button:hover {
+    padding: 5px 10px 5px 0;
+}
+
+#drawn_elements_recent .clear_button:hover .hover {
+    display: inline;
+}
+
+#drawn_elements_recent .drawn_elements_list {
+    max-height: 130px;
+}
+
+#drawn_elements_recent .drawn_elements_item {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 1px 2px;
+}
+
+#drawn_elements_recent .drawn_elements_item:hover {
+    background: rgba(var(--color-btn-rgb), 0.35);
+}
+
+#drawn_elements_recent .drawn_elements_item.active {
+    background: rgba(var(--color-btn-rgb), 0.55);
+}
+
 .drawn_elements_item .icon {
     --icon-wrapper-size: 15px;
 }
@@ -407,33 +610,33 @@
     font-weight: bold;
 }
 
-#drawn_elements .copy_button {
+#drawn_elements_checklist .copy_button {
     position: absolute;
     right: 4px;
-    top: calc(var(--margin-top) + 4px);
+    top: 4px;
     padding: 5px 0;
     width: unset;
     --button-height: 24px;
     --button-font-size: 10px;
 }
 
-#drawn_elements .copy_button span {
+#drawn_elements_checklist .copy_button span {
     font-size: var(--button-font-size);
 }
 
-#drawn_elements .copy_button .icon {
+#drawn_elements_checklist .copy_button .icon {
     --icon-wrapper-size: 24px;
 }
 
-#drawn_elements .copy_button .icon svg {
+#drawn_elements_checklist .copy_button .icon svg {
     --icon-size: 10px;
 }
 
-#drawn_elements .copy_button .copied {
+#drawn_elements_checklist .copy_button .copied {
     padding: 5px 10px 5px 0;
 }
 
-#drawn_elements .copy_button:not(.copied):hover {
+#drawn_elements_checklist .copy_button:not(.copied):hover {
     padding: 5px 10px 5px 0;
 
     .hover {
@@ -487,6 +690,27 @@
 
 .direction_icon:hover {
     background-color: #4a4e69;
+}
+
+.variant_icons {
+    flex-wrap: wrap;
+}
+
+.variant_icon {
+    width: 40px;
+    height: 48px;
+}
+
+.variant_icon.selected {
+    background-color: #4a4e69;
+}
+
+.variant_icon img {
+    width: 36px;
+    height: 44px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
 }
 
 .direction_icon[data-direction="south"] {

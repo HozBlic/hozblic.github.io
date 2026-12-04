@@ -1,8 +1,7 @@
 var objMistriaData;
-var objWakatimeCharts = {
-    'donate': {},
-    'changelog': {},
-};
+var bolWakatimeInfoReady = false;
+const SCRIPT_DIR = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : 'js/';
+let promiseChartJs = null;
 
 var objMistriaDataDefault = objBuild.objMistriaDataDefault;
 // close menu on mobile by default
@@ -33,7 +32,13 @@ const minutesToTime = (minutes, bolOnlyH = false) => {
 };
 
 const formatDate = (dateStr) => {
-    const [year, month, day] = dateStr.split('/');
+    const parts = dateStr.split('/');
+    if (parts.length === 2) {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const monthIdx = parseInt(parts[1], 10) - 1;
+        return `${months[monthIdx] || parts[1]} ${parts[0].slice(2)}`;
+    }
+    const [year, month, day] = parts;
     return `${day.padStart(2, '0')}/${month.padStart(2, '0')}`;
 };
 
@@ -85,16 +90,17 @@ const verticalLinePlugin = {
         const endX = this.getLinePosition(chart, endIndex);
 
         const middleX = (startX + endX) / 2;
+        const lines = text.split('<br>');
+        const lineHeight = 11;
 
         ctx.save();
 
-        // line
         ctx.beginPath();
         ctx.setLineDash([2, 2]);
         ctx.lineWidth = 1;
         ctx.strokeStyle = '#b6b6b6';
 
-        ctx.moveTo(middleX, yScale.top);
+        ctx.moveTo(middleX, yScale.top + (lines.length - 1) * lineHeight);
         ctx.lineTo(middleX, yScale.bottom);
 
         ctx.stroke();
@@ -106,8 +112,6 @@ const verticalLinePlugin = {
         ctx.textBaseline = 'bottom';
 
         const offsetY = 5;
-        const lines = text.split('<br>');
-        const lineHeight = 11;
 
         lines.forEach((line, i) => {
             ctx.fillText(
@@ -137,35 +141,48 @@ const verticalLinePlugin = {
 };
 
 function createChartConfig(objData) {
-    // const lastDate = objData.labels.at(-1).split(" - ")[0];
-    // const arrWeeks = getMondaysSince(lastDate);
-    // const intWeeks = arrWeeks.length
-    // if (intWeeks) {
-    //     objData.labels = objData.labels.concat(arrWeeks);
-
-    //     objData.datasets.forEach(function (objData) {
-    //         objData.data = objData.data.concat(Array(intWeeks).fill(0));
-    //     });
-    // }
-
+    const currentMonth = `${new Date().getFullYear()}/${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+    const labels = objData.labels.slice();
+    const datasets = objData.datasets.map((dataset) => ({ ...dataset, data: dataset.data.slice() }));
+    if (labels.length && !labels.includes(currentMonth)) {
+        let [year, month] = labels.at(-1).split('/').map(Number);
+        for (let guard = 0; guard < 24 && `${year}/${String(month).padStart(2, '0')}` !== currentMonth; guard++) {
+            month += 1;
+            if (month > 12) {
+                month = 1;
+                year += 1;
+            }
+            labels.push(`${year}/${String(month).padStart(2, '0')}`);
+            datasets.forEach((dataset) => dataset.data.push(0));
+        }
+    }
+    objData = { labels, datasets };
 
     let arrLineBetweenIndexes = [];
 
-    let index = objData.labels.findIndex(str => str.startsWith('2026/05/11'));
+    let index = objData.labels.findIndex(str => str.startsWith('2026/05'));
     if (index !== -1) {
         arrLineBetweenIndexes.push({
             start: index,
             end: index,
-            text: 'Planner v1'
+            text: 'Farm <br> planner'
         },)
     }
 
-    index = objData.labels.findIndex(str => str.startsWith('2026/07/06'));
+    index = objData.labels.findIndex(str => str.startsWith('2026/07'));
     if (index !== -1) {
         arrLineBetweenIndexes.push({
             start: index,
             end: index,
             text: 'New engine <br> support'
+        },)
+    }
+    index = objData.labels.findIndex(str => str.startsWith('2026/12'));
+    if (index !== -1) {
+        arrLineBetweenIndexes.push({
+            start: index,
+            end: index,
+            text: 'Room <br> planner'
         },)
     }
 
@@ -347,11 +364,7 @@ function createTip(strID, strItemKey, strTab, strBuff = false) {
                 ${strTableHTML}
             </div>
         </div>`;
-    strTipHTML = strTipHTML.replaceAll('src="images/', 'src="../images/')
-
-    let $objTip = $(strTipHTML);
-
-    return $objTip.prop('outerHTML');
+    return strTipHTML.replaceAll('src="images/', 'src="../images/').trim();
 }
 
 function loadData() {
@@ -360,8 +373,6 @@ function loadData() {
     if (objMistriaData === null) {
         objMistriaData = JSON.parse(JSON.stringify(objMistriaDataDefault));
     }
-
-    $('#settings_json').val(JSON.stringify(objMistriaData, undefined, 4));
 
     // convert arrays to sets for to remove duplicates 
     arrTabs.forEach(function (strTab) {
@@ -374,21 +385,28 @@ function loadData() {
     objMistriaData.options = ('options' in objMistriaData ? new Set(objMistriaData.options) : new Set(objMistriaDataDefault.options));
     objMistriaData.favorites = ('favorites' in objMistriaData ? new Set(objMistriaData.favorites) : new Set());
 
+    const legacyWeather = localStorage.getItem('mistria_weather');
+    if (legacyWeather === 'rain' || legacyWeather === 'snow') {
+        objMistriaData.options.add(legacyWeather === 'rain' ? 'mode_rain' : 'mode_snow');
+        localStorage.removeItem('mistria_weather');
+    }
+    if (objMistriaData.options.has('mode_rain')) {
+        objMistriaData.options.delete('mode_snow');
+        objMistriaData.options.delete('mode_stars');
+    } else if (objMistriaData.options.has('mode_snow')) {
+        objMistriaData.options.delete('mode_stars');
+    }
 
     // for backward compatibility with old data structure
     if (objMistriaData.tab === 'gift') {
         objMistriaData.tab = 'gifts';
     }
 
-    const existingChart = Chart.getChart('spent_time_chart_donate');
-    if ($('.spent_time_total').length && !existingChart) {
-        objWakatimeCharts.donate = new Chart(
-            document.getElementById('spent_time_chart_donate').getContext('2d'),
-            createChartConfig(objBuild.spent_time));
-        objWakatimeCharts.changelog = new Chart(
-            document.getElementById('spent_time_chart_changelog').getContext('2d'),
-            createChartConfig(objBuild.spent_time));
+    applyWeatherSpeed(objMistriaData.weatherSpeed);
+    applyWeatherCount(objMistriaData.weatherCount);
 
+    if ($('.spent_time_total').length && !bolWakatimeInfoReady) {
+        bolWakatimeInfoReady = true;
         $('.spent_time_total span').html(`${minutesToTime((objBuild.spent_time_total + 120 * 60), true)}`);
 
         const strBirthdayIcon = `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="48" height="44" viewBox="0 0 48 44">
@@ -423,22 +441,81 @@ function loadData() {
     }
 }
 
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = src;
+        el.onload = resolve;
+        el.onerror = () => reject(new Error(`Could not load ${src}`));
+        document.head.appendChild(el);
+    });
+}
+
+function loadChartJs() {
+    if (typeof Chart !== 'undefined') return Promise.resolve();
+    promiseChartJs ??= loadScript(SCRIPT_DIR + 'chart.js')
+        .then(() => loadScript(SCRIPT_DIR + 'chartjs-plugin-colorschemes.min.js'))
+        .catch((err) => {
+            promiseChartJs = null;
+            throw err;
+        });
+    return promiseChartJs;
+}
+
+function showWakatimeChart(strKey) {
+    loadChartJs().then(() => {
+        const strCanvasID = `spent_time_chart_${strKey}`;
+        const chart = Chart.getChart(strCanvasID)
+            || new Chart(document.getElementById(strCanvasID).getContext('2d'), createChartConfig(objBuild.spent_time));
+
+        setTimeout(function () {
+            chart.config.options.animation = true;
+            chart.update();
+        }, 1000);
+    }).catch((err) => console.log(err));
+}
+
 function openDonatePopup() {
     $('#popup_donate').show();
-
-    setTimeout(function () {
-        objWakatimeCharts.donate.config.options.animation = true;
-        objWakatimeCharts.donate.update()
-    }, 1000);
+    showWakatimeChart('donate');
 }
 
 function openChangelogPopup() {
     $('#popup_changelog').show();
+    showWakatimeChart('changelog');
+}
 
-    setTimeout(function () {
-        objWakatimeCharts.changelog.config.options.animation = true;
-        objWakatimeCharts.changelog.update()
-    }, 1000);
+function getAtmosphereMode() {
+    if (objMistriaData.options.has('mode_rain')) return 'mode_rain';
+    if (objMistriaData.options.has('mode_snow')) return 'mode_snow';
+    if (objMistriaData.options.has('mode_stars')) return 'mode_stars';
+    return 'none';
+}
+
+function syncAtmosphereDropdown() {
+    const value = getAtmosphereMode();
+    $('.dropdown-item.atmosphere').removeClass('selected');
+    $(`.dropdown-item.atmosphere[data-value="${value}"]`).addClass('selected');
+    $('#atmosphere_menu').toggleClass('stars', value === 'mode_stars').toggleClass('none', value === 'none');
+    syncWeatherParticles();
+}
+
+function changeAtmosphere(objElem) {
+    if ($(objElem).hasClass('selected')) return;
+
+    const value = $(objElem).attr('data-value');
+    ['mode_stars', 'mode_rain', 'mode_snow'].forEach((mode) => {
+        objMistriaData.options.delete(mode);
+        $('#page').removeClass(mode);
+    });
+
+    if (value && value !== 'none') {
+        objMistriaData.options.add(value);
+        $('#page').addClass(value);
+    }
+
+    saveData();
+    syncAtmosphereDropdown();
 }
 
 function saveData() {
@@ -533,9 +610,146 @@ function loadChangelogTab(strTabKey) {
     $('#changelog_content').addClass(strTabKey);
 }
 
+function randRange(min, max) {
+    return min + Math.random() * (max - min);
+}
+
+const WEATHER_RAIN_BASE = 90;
+const WEATHER_SNOW_BASE = 90;
+let weatherRainCount = WEATHER_RAIN_BASE;
+let weatherSnowCount = WEATHER_SNOW_BASE;
+
+function clampWeatherFactor(value) {
+    const factor = Math.round(Number(value) * 10) / 10;
+    if (!Number.isFinite(factor)) return 1;
+    return Math.min(2, Math.max(0.5, factor));
+}
+
+function applyWeatherSpeed(speed) {
+    const value = clampWeatherFactor(speed);
+    document.documentElement.style.setProperty('--weather-speed', String(value));
+    const input = document.getElementById('weather_speed');
+    if (input && document.activeElement !== input) input.value = value.toFixed(1);
+    const label = document.querySelector('.weather_speed_value');
+    if (label) label.textContent = `${value.toFixed(1)}x`;
+    $('.weather_slider_reset[data-target="weather_speed"]').prop('disabled', value === 1);
+    return value;
+}
+
+function applyWeatherCount(count) {
+    const value = clampWeatherFactor(count);
+    weatherRainCount = Math.round(WEATHER_RAIN_BASE * value);
+    weatherSnowCount = Math.round(WEATHER_SNOW_BASE * value);
+    const input = document.getElementById('weather_count');
+    if (input && document.activeElement !== input) input.value = value.toFixed(1);
+    $('.weather_slider_reset[data-target="weather_count"]').prop('disabled', value === 1);
+    syncWeatherParticles();
+    return value;
+}
+
+function resetWeatherSlider(objButton) {
+    const input = document.getElementById(objButton.dataset.target);
+    if (!input) return;
+    input.value = '1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+let bolWeatherSpeedDrag = false;
+document.addEventListener('pointerdown', (e) => {
+    bolWeatherSpeedDrag = !!e.target.closest?.('.weather_slider');
+}, true);
+document.addEventListener('click', (e) => {
+    if (bolWeatherSpeedDrag && !e.target.closest?.('.weather_slider')) {
+        e.stopPropagation();
+    }
+}, true);
+$(function () {
+    $('.weather_slider').on('click', (e) => e.stopPropagation());
+});
+document.addEventListener('pointerup', () => {
+    setTimeout(() => { bolWeatherSpeedDrag = false; }, 0);
+}, true);
+
+const WEATHER_TYPES = {
+    mode_rain: { cls: 'rain', frames: [0, -9, -18], speed: () => 3 + Math.floor(Math.random() * 4) },
+    mode_snow: { cls: 'snow', frames: [0, -8], speed: () => randRange(0.1, 0.3) },
+};
+const WEATHER_VH_PER_SECOND = 60 / 270 * 100;
+
+function createWeatherParticle(type) {
+    const el = document.createElement('span');
+    const angle = randRange(300, 320) * Math.PI / 180;
+    const speed = type.speed() * WEATHER_VH_PER_SECOND;
+    el.className = `weather_particle ${type.cls}`;
+    el.style.setProperty('--weather-vx', (speed * Math.cos(angle)).toFixed(3));
+    el.style.setProperty('--weather-vy', (-speed * Math.sin(angle)).toFixed(3));
+    el.style.setProperty('--weather-px', Math.random().toFixed(4));
+    el.style.setProperty('--weather-py', Math.random().toFixed(4));
+    el.style.backgroundPosition = `${type.frames[Math.floor(Math.random() * type.frames.length)]}px 0`;
+    return el;
+}
+
+function syncWeatherAspect() {
+    document.getElementById('weather_overlay')?.style.setProperty('--weather-aspect', (window.innerWidth / window.innerHeight).toFixed(3));
+}
+window.addEventListener('resize', syncWeatherAspect);
+
+function syncWeatherParticles() {
+    const overlay = document.getElementById('weather_overlay');
+    const host = overlay?.querySelector('.weather_particles');
+    if (!host || !objMistriaData) return;
+
+    const mode = getAtmosphereMode();
+    const type = WEATHER_TYPES[mode];
+    const count = mode === 'mode_snow' ? weatherSnowCount : weatherRainCount;
+
+    overlay.classList.toggle('rain', mode === 'mode_rain');
+    overlay.classList.toggle('snow', mode === 'mode_snow');
+    const label = document.querySelector('.weather_count_value');
+    if (label) label.textContent = String(count);
+
+    if (!type) {
+        host.replaceChildren();
+        return;
+    }
+    if (host.firstElementChild && !host.firstElementChild.classList.contains(type.cls)) {
+        host.replaceChildren();
+    }
+
+    const current = host.childElementCount;
+    if (current > count) {
+        for (let i = current; i > count; i--) host.lastElementChild.remove();
+    } else if (current < count) {
+        const frag = document.createDocumentFragment();
+        for (let i = current; i < count; i++) frag.appendChild(createWeatherParticle(type));
+        syncWeatherAspect();
+        host.appendChild(frag);
+    }
+}
+
 $(function () {
     loadData();
     loadChangelog();
+
+    $(document).on('input', '#weather_speed', function () {
+        applyWeatherSpeed(this.value);
+    });
+    $(document).on('input', '#weather_count', function () {
+        applyWeatherCount(this.value);
+    });
+    $(document).on('change', '#weather_speed', function () {
+        objMistriaData.weatherSpeed = applyWeatherSpeed(this.value);
+        saveData();
+    });
+    $(document).on('change', '#weather_count', function () {
+        objMistriaData.weatherCount = applyWeatherCount(this.value);
+        saveData();
+    });
+
+    tippy('#weather_help', {
+        content: 'Just an ambience element. Can cause lagginess on slower devices',
+    });
 
     tippy('#triangle img', {
         content: 'Red bull, please?',

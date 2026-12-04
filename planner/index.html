@@ -36,14 +36,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/favicon-180px.png" />
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96px.png">
 
-    <link rel="stylesheet" href="../css/style.css?v=54">
-    <link rel="stylesheet" href="../css/popups.css?v=7">
-    <link rel="stylesheet" href="../css/planner.css?v=6">
+    <link rel="stylesheet" href="../css/style.css?v=55">
+    <link rel="stylesheet" href="../css/popups.css?v=8">
+    <link rel="stylesheet" href="../css/planner.css?v=7">
+    <link rel="stylesheet" href="../css/weather.css?v=1">
 
-    <script type="text/javascript" src="../json/build.json.js?v=28"></script>
-    <script type="text/javascript" src="../json/changelog.json.js?v=12"></script>
-    <script type="text/javascript" src="../json/items.json.js?v=46"></script>
-
+    <script type="text/javascript" src="../json/build.json.js?v=29"></script>
+    <script type="text/javascript" src="../json/changelog.json.js?v=13"></script>
     <script type="text/javascript" src="../js/pixi.min.js"></script>
     <script type="text/javascript" src="../js/pixi-filters.js"></script>
     <script type="text/javascript" src="../js/jquery.min.js"></script>
@@ -51,13 +50,10 @@
     <script type="text/javascript" src="../js/tippy-bundle.umd.min.js?v=2"></script>
     <script type="text/javascript" src="../js/jquery.highlight-5.js?v=1"></script>
     <script type="text/javascript" src="../js/pako.min.js"></script>
-    <script type="text/javascript" src="../js/chart.js"></script>
-    <script type="text/javascript" src="../js/chartjs-plugin-colorschemes.min.js"></script>
-
-    <script type="text/javascript" src="../js/script.js?v=61"></script>
-    <script type="text/javascript" src="../js/planner.js?v=13"></script>
-    <script type="text/javascript" src="../js/manageSprites.js?v=5"></script>
-    <script type="text/javascript" src="../js/save_file.js?v=33"></script>
+    <script type="text/javascript" src="../js/script.js?v=63"></script>
+    <script type="text/javascript" src="../js/planner.js?v=14"></script>
+    <script type="text/javascript" src="../js/manageSprites.js?v=6"></script>
+    <script type="text/javascript" src="../js/save_file.js?v=34"></script>
 </head>
 
 <body>
@@ -161,7 +157,19 @@
                     </div>
                 </div>
 
-                <div class="dropdowns row">
+                <div class="dropdowns">
+                    <div class="button_item location_picker" id="location_switch" onclick="switchPlannerLocation()">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" id="Arrow-Left-Right--Streamline-Lucide" height="24" width="24">
+                                <path d="M8 3 4 7l4 4" stroke-width="2"></path>
+                                <path d="M4 7h16" stroke-width="2"></path>
+                                <path d="m16 21 4 -4 -4 -4" stroke-width="2"></path>
+                                <path d="M20 17H4" stroke-width="2"></path>
+                              </svg>
+                        </div>
+                        <div class="text" id="location_label">Switch to room planner</div>
+                    </div>
+                    <div class="dropdowns row farm-only">
                     <div class="dropdown_wrap">
                         <div class="button_item dropdown_button">
                             <div class="icon">
@@ -196,7 +204,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="dropdown_wrap">
+                    <div class="dropdown_wrap farm-only">
                         <div class="button_item dropdown_button">
                             <div class="icon">
                                 <svg style="--icon-size: 15px;" viewBox="-0.5 -0.5 16 16" fill="none"
@@ -212,31 +220,111 @@
                                         stroke-width="1"></path>
                                 </svg>
                             </div>
-                            <div class="text">Home</div>
+                            <div class="text">Upgrade</div>
                         </div>
-                        <div class="dropdown">
+                        <div class="dropdown" id="house_upgrade_menu">
                             <div class="dropdown-item house_upgrade" data-value="0" onclick="changeHouseUpgrade(this)">
-                                <div class="icon"></div>
-                                Upgrade 0
-                            </div>
-                            <div class="dropdown-item house_upgrade" data-value="1" onclick="changeHouseUpgrade(this)">
                                 <div class="icon"></div>
                                 Upgrade 1
                             </div>
-                            <div class="dropdown-item house_upgrade" data-value="2" onclick="changeHouseUpgrade(this)">
+                            <div class="dropdown-item house_upgrade" data-value="1" onclick="changeHouseUpgrade(this)">
                                 <div class="icon"></div>
                                 Upgrade 2
                             </div>
-                            <div class="dropdown-item house_upgrade" data-value="3" onclick="changeHouseUpgrade(this)">
+                            <div class="dropdown-item house_upgrade" data-value="2" onclick="changeHouseUpgrade(this)">
                                 <div class="icon"></div>
                                 Upgrade 3
                             </div>
-                            <div class="dropdown-item house_upgrade" data-value="4" onclick="changeHouseUpgrade(this)">
+                            <div class="dropdown-item house_upgrade" data-value="3" onclick="changeHouseUpgrade(this)">
                                 <div class="icon"></div>
                                 Upgrade 4
                             </div>
+                            <div class="dropdown-item house_upgrade" data-value="4" onclick="changeHouseUpgrade(this)">
+                                <div class="icon"></div>
+                                Upgrade 5
+                            </div>
                         </div>
                     </div>
+                    </div>
+
+                <div id="farmhouse_design_controls" class="farm-only">
+                    <div class="dropdown_wrap">
+                        <div class="button_item dropdown_button">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" id="Brick-Wall--Streamline-Lucide" height="24" width="24">
+
+                                    <path d="M5 3h14s2 0 2 2v14s0 2 -2 2H5s-2 0 -2 -2V5s0 -2 2 -2" stroke-width="2"></path>
+                                    <path d="M12 9v6" stroke-width="2"></path>
+                                    <path d="M16 15v6" stroke-width="2"></path>
+                                    <path d="M16 3v6" stroke-width="2"></path>
+                                    <path d="M3 15h18" stroke-width="2"></path>
+                                    <path d="M3 9h18" stroke-width="2"></path>
+                                    <path d="M8 15v6" stroke-width="2"></path>
+                                    <path d="M8 3v6" stroke-width="2"></path>
+                                  </svg>
+                            </div>
+                            <div class="text">Farmhouse design</div>
+                        </div>
+                        <div class="dropdown" id="farmhouse_design">
+                            <div class="dropdown-item farmhouse_design selected" data-value="stone_cottage" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_5_preview.png" alt=""></div>
+                                Stone Cottage
+                            </div>
+                            <div class="divider"></div>
+                            <div class="dropdown-item farmhouse_design" data-value="adobe_one" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_adobe_home_1_preview.png" alt=""></div>
+                                Adobe Home 1
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="adobe_two" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_adobe_home_2_preview.png" alt=""></div>
+                                Adobe Home 2
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="adobe_three" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_adobe_home_3_preview.png" alt=""></div>
+                                Adobe Home 3
+                            </div>
+                            <div class="divider"></div>
+                            <div class="dropdown-item farmhouse_design" data-value="leafy_cottage_one" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_leafy_cottage_1_preview.png" alt=""></div>
+                                Leafy Cottage 1
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="leafy_cottage_two" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_leafy_cottage_2_preview.png" alt=""></div>
+                                Leafy Cottage 2
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="leafy_cottage_three" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_leafy_cottage_3_preview.png" alt=""></div>
+                                Leafy Cottage 3
+                            </div>
+                            <div class="divider"></div>
+                            <div class="dropdown-item farmhouse_design" data-value="timbered_one" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_timbered_home_1_preview.png" alt=""></div>
+                                Timbered Home 1
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="timbered_two" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_timbered_home_2_preview.png" alt=""></div>
+                                Timbered Home 2
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="timbered_three" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_timbered_home_3_preview.png" alt=""></div>
+                                Timbered Home 3
+                            </div>
+                            <div class="divider"></div>
+                            <div class="dropdown-item farmhouse_design" data-value="victorian_one" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_victorian_home_1_preview.png" alt=""></div>
+                                Victorian Home 1
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="victorian_two" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_victorian_home_2_preview.png" alt=""></div>
+                                Victorian Home 2
+                            </div>
+                            <div class="dropdown-item farmhouse_design" data-value="victorian_three" onclick="changeFarmhouseDesign(this)">
+                                <div class="icon"><img src="../images/house_designs/spr_ui_player_house_victorian_home_3_preview.png" alt=""></div>
+                                Victorian Home 3
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 </div>
 
                 <input type='checkbox' class="styled" id="mode_chbexpand_switches"></input>
@@ -257,6 +345,45 @@
                         </label>
                         Show collision
                     </div>
+                    <div class="switch_wrap overview-only">
+                        <label class="switch mode_show_floor_labels">
+                            <input type='checkbox' id="mode_show_floor_labels" checked></input>
+                            <div class='toggler'>
+                            </div>
+                        </label>
+                        Show labels
+                    </div>
+                    <div class="switch_wrap secondary">
+                        <label class="switch mode_coordinates">
+                            <input type='checkbox' id="mode_coordinates"></input>
+                            <div class='toggler'>
+                            </div>
+                        </label>
+                        Show coordinates
+                    </div>
+                    <div class="switch_wrap farm-only secondary">
+                        <label class="switch mode_sprinkler">
+                            <input type='checkbox' id="mode_sprinkler"></input>
+                            <div class='toggler'>
+                            </div>
+                        </label>
+                        Show water sprite radius
+                        <svg id="sprinkler_radius" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-help-circle">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="switch_wrap farm-only secondary">
+                        <label class="switch mode_repaired_statue">
+                            <input type='checkbox' id="mode_repaired_statue"></input>
+                            <div class='toggler'>
+                            </div>
+                        </label>
+                        Show repaired statue
+                    </div>
                     <div class="switch_wrap switch_wrap_dark secondary">
                         <label class="switch mode_dark">
                             <input type='checkbox' id="mode_dark"></input>
@@ -268,6 +395,14 @@
                         Dark mode
                     </div>
                     <div class="switch_wrap secondary">
+                        <label class="switch mode_night">
+                            <input type='checkbox' id="mode_night"></input>
+                            <div class='toggler'>
+                            </div>
+                        </label>
+                        Night lighting
+                    </div>
+                    <div class="switch_wrap secondary farm-only">
                         <label class="switch mode_wet">
                             <input type='checkbox' id="mode_wet"></input>
                             <div class='toggler'>
@@ -282,7 +417,7 @@
                             <line x1="12" y1="17" x2="12.01" y2="17"></line>
                         </svg>
                     </div>
-                    <div class="switch_wrap secondary">
+                    <div class="switch_wrap secondary farm-only">
                         <label class="switch mode_offseason">
                             <input type='checkbox' id="mode_offseason"></input>
                             <div class='toggler'>
@@ -297,7 +432,7 @@
                             <line x1="12" y1="17" x2="12.01" y2="17"></line>
                         </svg>
                     </div>
-                    <div class="switch_wrap secondary">
+                    <div class="switch_wrap secondary farm-only">
                         <label class="switch mode_treefruit">
                             <input type='checkbox' id="mode_treefruit"></input>
                             <div class='toggler'>
@@ -327,21 +462,6 @@
                             <line x1="12" y1="17" x2="12.01" y2="17"></line>
                         </svg>
                     </div>
-                    <div class="switch_wrap switch_wrap_stars secondary">
-                        <label class="switch mode_stars">
-                            <input type='checkbox' id="mode_stars"></input>
-                            <div class='toggler'>
-                                <div class='moon-icon'></div>
-                            </div>
-                        </label>
-                        Background stars
-                        <svg id="sparkle" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                            height="24" width="24">
-                            <path id="Union"
-                                d="M6.5 13.5c0.37877 0 0.72514 0.214 0.89453 0.5527l0.85059 1.7012 1.70215 0.8516c0.33873 0.1694 0.55273 0.5157 0.55273 0.8945s-0.214 0.7251 -0.55273 0.8945l-1.70215 0.8506 -0.85059 1.7022c-0.16939 0.3387 -0.51576 0.5527 -0.89453 0.5527s-0.72514 -0.214 -0.89453 -0.5527l-0.85156 -1.7022 -1.70118 -0.8506C2.71395 18.2251 2.5 17.8788 2.5 17.5s0.21395 -0.7251 0.55273 -0.8945l1.70118 -0.8516 0.85156 -1.7012 0.07129 -0.1211c0.18493 -0.2679 0.49178 -0.4316 0.82324 -0.4316M16 6c0.3788 0 0.7251 0.21395 0.8945 0.55273l1.3506 2.70118 2.7022 1.35159c0.3387 0.1694 0.5527 0.5157 0.5527 0.8945s-0.214 0.7251 -0.5527 0.8945l-2.7022 1.3506 -1.3506 2.7022C16.7251 16.786 16.3788 17 16 17s-0.7251 -0.214 -0.8945 -0.5527l-1.3516 -2.7022 -2.7012 -1.3506c-0.3387 -0.1694 -0.5527 -0.5157 -0.5527 -0.8945s0.214 -0.7251 0.5527 -0.8945l2.7012 -1.35159 1.3516 -2.70118 0.0713 -0.12109C15.3617 6.16367 15.6685 6 16 6m-0.6055 4.4473c-0.0967 0.1935 -0.2537 0.3505 -0.4472 0.4472l-1.211 0.6055 1.211 0.6055 0.1377 0.084c0.1302 0.094 0.237 0.2181 0.3095 0.3632L16 13.7637l0.6055 -1.211c0.0967 -0.1935 0.2537 -0.3505 0.4472 -0.4472l1.211 -0.6055 -1.211 -0.6055c-0.1935 -0.0967 -0.3505 -0.2537 -0.4472 -0.4472L16 9.23633zM6.5 2.5c0.37877 0 0.72514 0.21395 0.89453 0.55273l0.85059 1.70118 1.70215 0.85156c0.33873 0.16939 0.55273 0.51576 0.55273 0.89453s-0.214 0.72514 -0.55273 0.89453l-1.70215 0.85059 -0.85059 1.70215C7.22514 10.286 6.87877 10.5 6.5 10.5s-0.72514 -0.214 -0.89453 -0.55273l-0.85156 -1.70215 -1.70118 -0.85059C2.71395 7.22514 2.5 6.87877 2.5 6.5s0.21395 -0.72514 0.55273 -0.89453l1.70118 -0.85156 0.85156 -1.70118 0.07129 -0.12109C5.86169 2.66367 6.16854 2.5 6.5 2.5"
-                                stroke-width="1"></path>
-                        </svg>
-                    </div>
                     <label for="mode_chbexpand_switches">
                         <div id="dropdowns_show">Show more
                             <svg fill="none" height="15" viewBox="0 0 15 15" width="15"
@@ -364,33 +484,57 @@
 
                 <div class="bottom_info">
                     <div id="drawn_elements">
-                        <div class="button_item copy_button" onclick="copyChecklist(this)">
-                            <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20.278" height="24"
-                                    viewBox="0 0 20.278 24" stroke="none">
-                                    <path
-                                        d="M4972.909-7248a3.914,3.914,0,0,1-3.909-3.91v-12.458a3.914,3.914,0,0,1,3.909-3.91h8.779a3.914,3.914,0,0,1,3.91,3.91v12.458a3.914,3.914,0,0,1-3.91,3.91Zm-1.61-16.368v12.458a1.612,1.612,0,0,0,1.61,1.612h8.779a1.614,1.614,0,0,0,1.612-1.612v-12.458a1.61,1.61,0,0,0-1.612-1.606h-8.779A1.609,1.609,0,0,0,4971.3-7264.369Zm15.677,10.163v-13.885a1.612,1.612,0,0,0-1.608-1.612h-10.207a1.151,1.151,0,0,1-1.15-1.148,1.151,1.151,0,0,1,1.15-1.15h10.207a3.915,3.915,0,0,1,3.91,3.91v13.885a1.153,1.153,0,0,1-1.153,1.148A1.15,1.15,0,0,1,4986.977-7254.206Z"
-                                        transform="translate(-4969 7272.001)" fill="#FFFFFF" />
-                                </svg>
+                        <div class="drawn_element_container" id="drawn_elements_recent" style="display: none;">
+                            <div class="button_item clear_button" onclick="clearRecentItems()">
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="feather feather-trash-2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="text">
+                                    <span class="hover">Clear</span>
+                                </div>
                             </div>
-                            <div class="text">
-                                <span class="default"></span>
-                                <span class="hover">Copy</span>
-                                <span class="copied">Copied</span>
-                            </div>
-                        </div>
-                        <div class="drawn_element_container" id="drawn_elements_all">
                             <div class="drawn_elements_title">
-                                Elements on map
+                                Recently used
                             </div>
                             <div class="drawn_elements_list">
                             </div>
                         </div>
-                        <div class="drawn_element_container" id="drawn_elements_selected" style="display: none;">
-                            <div class="drawn_elements_title">
-                                Selected elements
+                        <div id="drawn_elements_checklist">
+                            <div class="button_item copy_button" onclick="copyChecklist(this)">
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20.278" height="24"
+                                        viewBox="0 0 20.278 24" stroke="none">
+                                        <path
+                                            d="M4972.909-7248a3.914,3.914,0,0,1-3.909-3.91v-12.458a3.914,3.914,0,0,1,3.909-3.91h8.779a3.914,3.914,0,0,1,3.91,3.91v12.458a3.914,3.914,0,0,1-3.91,3.91Zm-1.61-16.368v12.458a1.612,1.612,0,0,0,1.61,1.612h8.779a1.614,1.614,0,0,0,1.612-1.612v-12.458a1.61,1.61,0,0,0-1.612-1.606h-8.779A1.609,1.609,0,0,0,4971.3-7264.369Zm15.677,10.163v-13.885a1.612,1.612,0,0,0-1.608-1.612h-10.207a1.151,1.151,0,0,1-1.15-1.148,1.151,1.151,0,0,1,1.15-1.15h10.207a3.915,3.915,0,0,1,3.91,3.91v13.885a1.153,1.153,0,0,1-1.153,1.148A1.15,1.15,0,0,1,4986.977-7254.206Z"
+                                            transform="translate(-4969 7272.001)" fill="#FFFFFF" />
+                                    </svg>
+                                </div>
+                                <div class="text">
+                                    <span class="default"></span>
+                                    <span class="hover">Copy</span>
+                                    <span class="copied">Copied</span>
+                                </div>
                             </div>
-                            <div class="drawn_elements_list">
+                            <div class="drawn_element_container" id="drawn_elements_all">
+                                <div class="drawn_elements_title">
+                                    Elements on map
+                                </div>
+                                <div class="drawn_elements_list">
+                                </div>
+                            </div>
+                            <div class="drawn_element_container" id="drawn_elements_selected" style="display: none;">
+                                <div class="drawn_elements_title">
+                                    Selected elements
+                                </div>
+                                <div class="drawn_elements_list">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -421,19 +565,86 @@
                             <div class="text">Controls help</div>
                         </div>
 
-                        <div id="changelog_button" class="button_item" onclick="openChangelogPopup();">
-                            <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000000"
-                                    stroke-linecap="round" stroke-linejoin="round"
-                                    id="Clipboard-Check--Streamline-Lucide" height="24" width="24">
-                                    <path d="M9 2h6s1 0 1 1v2s0 1 -1 1H9S8 6 8 5V3s0 -1 1 -1" stroke-width="2"></path>
-                                    <path
-                                        d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H6a2 2 0 0 1 -2 -2V6a2 2 0 0 1 2 -2h2"
-                                        stroke-width="2"></path>
-                                    <path d="m9 14 2 2 4 -4" stroke-width="2"></path>
-                                </svg>
+                        <div class="dropdown_wrap top" id="atmosphere_dropdown">
+                            <div class="button_item dropdown_button">
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" height="24" width="24">
+                                        <path d="M6.5 13.5c0.37877 0 0.72514 0.214 0.89453 0.5527l0.85059 1.7012 1.70215 0.8516c0.33873 0.1694 0.55273 0.5157 0.55273 0.8945s-0.214 0.7251 -0.55273 0.8945l-1.70215 0.8506 -0.85059 1.7022c-0.16939 0.3387 -0.51576 0.5527 -0.89453 0.5527s-0.72514 -0.214 -0.89453 -0.5527l-0.85156 -1.7022 -1.70118 -0.8506C2.71395 18.2251 2.5 17.8788 2.5 17.5s0.21395 -0.7251 0.55273 -0.8945l1.70118 -0.8516 0.85156 -1.7012 0.07129 -0.1211c0.18493 -0.2679 0.49178 -0.4316 0.82324 -0.4316M16 6c0.3788 0 0.7251 0.21395 0.8945 0.55273l1.3506 2.70118 2.7022 1.35159c0.3387 0.1694 0.5527 0.5157 0.5527 0.8945s-0.214 0.7251 -0.5527 0.8945l-2.7022 1.3506 -1.3506 2.7022C16.7251 16.786 16.3788 17 16 17s-0.7251 -0.214 -0.8945 -0.5527l-1.3516 -2.7022 -2.7012 -1.3506c-0.3387 -0.1694 -0.5527 -0.5157 -0.5527 -0.8945s0.214 -0.7251 0.5527 -0.8945l2.7012 -1.35159 1.3516 -2.70118 0.0713 -0.12109C15.3617 6.16367 15.6685 6 16 6m-0.6055 4.4473c-0.0967 0.1935 -0.2537 0.3505 -0.4472 0.4472l-1.211 0.6055 1.211 0.6055 0.1377 0.084c0.1302 0.094 0.237 0.2181 0.3095 0.3632L16 13.7637l0.6055 -1.211c0.0967 -0.1935 0.2537 -0.3505 0.4472 -0.4472l1.211 -0.6055 -1.211 -0.6055c-0.1935 -0.0967 -0.3505 -0.2537 -0.4472 -0.4472L16 9.23633zM6.5 2.5c0.37877 0 0.72514 0.21395 0.89453 0.55273l0.85059 1.70118 1.70215 0.85156c0.33873 0.16939 0.55273 0.51576 0.55273 0.89453s-0.214 0.72514 -0.55273 0.89453l-1.70215 0.85059 -0.85059 1.70215C7.22514 10.286 6.87877 10.5 6.5 10.5s-0.72514 -0.214 -0.89453 -0.55273l-0.85156 -1.70215 -1.70118 -0.85059C2.71395 7.22514 2.5 6.87877 2.5 6.5s0.21395 -0.72514 0.55273 -0.89453l1.70118 -0.85156 0.85156 -1.70118 0.07129 -0.12109C5.86169 2.66367 6.16854 2.5 6.5 2.5" stroke-width="1"></path>
+                                    </svg>
+                                </div>
+                                <div class="text">Weather
+                                    <svg id="weather_help" class="feather feather-alert-triangle" fill="none" height="24"
+                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                        <line x1="12" x2="12" y1="9" y2="13" />
+                                        <line x1="12" x2="12.01" y1="17" y2="17" />
+                                    </svg>
+                                </div>
                             </div>
-                            <div class="text">Changelog and plans</div>
+                            <div class="dropdown" id="atmosphere_menu">
+                                <div class="dropdown-item atmosphere selected" data-value="none" onclick="changeAtmosphere(this)">
+                                    <div class="icon"></div>
+                                    None
+                                </div>
+                                <div class="dropdown-item atmosphere" data-value="mode_stars" onclick="changeAtmosphere(this)">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" height="24" width="24">
+                                            <path d="M6.5 13.5c0.37877 0 0.72514 0.214 0.89453 0.5527l0.85059 1.7012 1.70215 0.8516c0.33873 0.1694 0.55273 0.5157 0.55273 0.8945s-0.214 0.7251 -0.55273 0.8945l-1.70215 0.8506 -0.85059 1.7022c-0.16939 0.3387 -0.51576 0.5527 -0.89453 0.5527s-0.72514 -0.214 -0.89453 -0.5527l-0.85156 -1.7022 -1.70118 -0.8506C2.71395 18.2251 2.5 17.8788 2.5 17.5s0.21395 -0.7251 0.55273 -0.8945l1.70118 -0.8516 0.85156 -1.7012 0.07129 -0.1211c0.18493 -0.2679 0.49178 -0.4316 0.82324 -0.4316M16 6c0.3788 0 0.7251 0.21395 0.8945 0.55273l1.3506 2.70118 2.7022 1.35159c0.3387 0.1694 0.5527 0.5157 0.5527 0.8945s-0.214 0.7251 -0.5527 0.8945l-2.7022 1.3506 -1.3506 2.7022C16.7251 16.786 16.3788 17 16 17s-0.7251 -0.214 -0.8945 -0.5527l-1.3516 -2.7022 -2.7012 -1.3506c-0.3387 -0.1694 -0.5527 -0.5157 -0.5527 -0.8945s0.214 -0.7251 0.5527 -0.8945l2.7012 -1.35159 1.3516 -2.70118 0.0713 -0.12109C15.3617 6.16367 15.6685 6 16 6m-0.6055 4.4473c-0.0967 0.1935 -0.2537 0.3505 -0.4472 0.4472l-1.211 0.6055 1.211 0.6055 0.1377 0.084c0.1302 0.094 0.237 0.2181 0.3095 0.3632L16 13.7637l0.6055 -1.211c0.0967 -0.1935 0.2537 -0.3505 0.4472 -0.4472l1.211 -0.6055 -1.211 -0.6055c-0.1935 -0.0967 -0.3505 -0.2537 -0.4472 -0.4472L16 9.23633zM6.5 2.5c0.37877 0 0.72514 0.21395 0.89453 0.55273l0.85059 1.70118 1.70215 0.85156c0.33873 0.16939 0.55273 0.51576 0.55273 0.89453s-0.214 0.72514 -0.55273 0.89453l-1.70215 0.85059 -0.85059 1.70215C7.22514 10.286 6.87877 10.5 6.5 10.5s-0.72514 -0.214 -0.89453 -0.55273l-0.85156 -1.70215 -1.70118 -0.85059C2.71395 7.22514 2.5 6.87877 2.5 6.5s0.21395 -0.72514 0.55273 -0.89453l1.70118 -0.85156 0.85156 -1.70118 0.07129 -0.12109C5.86169 2.66367 6.16854 2.5 6.5 2.5" stroke-width="1"></path>
+                                        </svg>
+                                    </div>
+                                    Background stars
+                                </div>
+                                <div class="dropdown-item atmosphere" data-value="mode_rain" onclick="changeAtmosphere(this)">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-umbrella">
+                                            <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"></path>
+                                        </svg>
+                                    </div>
+                                    Rain
+                                </div>
+                                <div class="dropdown-item atmosphere" data-value="mode_snow" onclick="changeAtmosphere(this)">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" id="Snowflake--Streamline-Lucide" height="24" width="24">
+                                            <path d="m10 20 -1.25 -2.5L6 18" stroke-width="2"></path>
+                                            <path d="M10 4 8.75 6.5 6 6" stroke-width="2"></path>
+                                            <path d="m14 20 1.25 -2.5L18 18" stroke-width="2"></path>
+                                            <path d="m14 4 1.25 2.5L18 6" stroke-width="2"></path>
+                                            <path d="m17 21 -3 -6h-4" stroke-width="2"></path>
+                                            <path d="m17 3 -3 6 1.5 3" stroke-width="2"></path>
+                                            <path d="M2 12h6.5L10 9" stroke-width="2"></path>
+                                            <path d="m20 10 -1.5 2 1.5 2" stroke-width="2"></path>
+                                            <path d="M22 12h-6.5L14 15" stroke-width="2"></path>
+                                            <path d="m4 10 1.5 2L4 14" stroke-width="2"></path>
+                                            <path d="m7 21 3 -6 -1.5 -3" stroke-width="2"></path>
+                                            <path d="m7 3 3 6h4" stroke-width="2"></path>
+                                        </svg>
+                                    </div>
+                                    Snow
+                                </div>
+                                <div class="weather_slider">
+                                    <span>Speed</span>
+                                    <input type="range" id="weather_speed" min="0.5" max="2" step="0.1" value="1" aria-label="Weather speed">
+                                    <span class="weather_slider_value weather_speed_value">1.0x</span>
+                                    <button type="button" class="weather_slider_reset" data-target="weather_speed" onclick="resetWeatherSlider(this)" aria-label="Reset speed" disabled>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rotate-ccw">
+                                            <polyline points="1 4 1 10 7 10"></polyline>
+                                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="weather_slider weather_count">
+                                    <span>Count</span>
+                                    <input type="range" id="weather_count" min="0.5" max="2" step="0.1" value="1" aria-label="Particle count">
+                                    <span class="weather_slider_value weather_count_value">90</span>
+                                    <button type="button" class="weather_slider_reset" data-target="weather_count" onclick="resetWeatherSlider(this)" aria-label="Reset count" disabled>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rotate-ccw">
+                                            <polyline points="1 4 1 10 7 10"></polyline>
+                                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="dropdown_wrap top">
@@ -481,6 +692,18 @@
                                     </div>
                                     Save file editing (herb greenhouse)
                                 </a>
+                                <a class="dropdown-item" target="_self" href="/data_dump">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-database">
+                                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                        </svg>
+                                    </div>
+                                    Stored data
+                                </a>
                                 <a class="dropdown-item" href="https://github.com/HozBlic/hozblic.github.io">
                                     <div class="icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -492,6 +715,46 @@
                                     </div>
                                     Source code
                                 </a>
+                                <div class="dropdown-item" id="changelog_button" onclick="openChangelogPopup()">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            id="Clipboard-Check--Streamline-Lucide" height="24" width="24">
+                                            <path d="M9 2h6s1 0 1 1v2s0 1 -1 1H9S8 6 8 5V3s0 -1 1 -1" stroke-width="2"></path>
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H6a2 2 0 0 1 -2 -2V6a2 2 0 0 1 2 -2h2"
+                                                stroke-width="2"></path>
+                                            <path d="m9 14 2 2 4 -4" stroke-width="2"></path>
+                                        </svg>
+                                    </div>
+                                    Changelog and plans
+                                </div>
+                                <div class="dropdown-item" onclick="openJsonPopup()">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="19.421" height="24.002" stroke="none"
+                                            viewBox="0 0 19.421 24.002">
+                                            <path
+                                                d="M4970.245-7247.994a1.245,1.245,0,0,1-1.247-1.247,1.245,1.245,0,0,1,1.247-1.243h16.928a1.245,1.245,0,0,1,1.247,1.243,1.245,1.245,0,0,1-1.247,1.247Zm8.584-6.367h-.125a.1.1,0,0,1-.033,0h-.025a.2.2,0,0,1-.043-.007h-.015a.331.331,0,0,0-.048-.007s-.008,0-.012,0l-.054-.011h0a.235.235,0,0,0-.056-.015s0,0-.007,0-.029-.011-.043-.015-.012,0-.015,0a.162.162,0,0,0-.037-.015l-.022-.011-.025-.012a.1.1,0,0,1-.033-.015s-.011,0-.015,0a1.221,1.221,0,0,1-.315-.227l-.012-.011h0s0,0,0,0l-7.522-7.606a1.248,1.248,0,0,1,.012-1.76,1.245,1.245,0,0,1,1.759.011l5.392,5.45v-12.122a1.244,1.244,0,0,1,1.243-1.243,1.245,1.245,0,0,1,1.247,1.243v12.119l5.389-5.447a1.245,1.245,0,0,1,1.759-.011,1.245,1.245,0,0,1,.011,1.76l-7.519,7.606a1.442,1.442,0,0,1-.187.149l0,0a.106.106,0,0,1-.036.022s-.012.007-.015.015a.063.063,0,0,0-.03.015.2.2,0,0,0-.025.015l-.025.011a.34.34,0,0,1-.033.018s0,0-.008,0-.007,0-.015.007a.192.192,0,0,0-.033.015h-.007a.029.029,0,0,1-.018.008l-.033.015h0c-.007,0-.015,0-.021.008l-.033.011a.131.131,0,0,1-.026.007c-.007,0-.021,0-.033.008a.245.245,0,0,1-.025.007c-.011,0-.022,0-.033.008a.059.059,0,0,1-.025,0c-.012,0-.022,0-.033.007h0a.063.063,0,0,0-.025,0c-.012,0-.022,0-.033,0a.091.091,0,0,0-.033,0Z"
+                                                transform="translate(-4968.999 7271.996)" fill="currentColor" />
+                                        </svg>
+                                    </div>
+                                    Backup
+                                </div>
+                                <div class="dropdown-item delete" onclick="deleteData()">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="feather feather-trash-2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                            </path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </div>
+                                    Delete data
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -673,7 +936,9 @@
                         </div>
                     </div>
                 </div>
-                <div id="canvas_wrapper" class="loading" oncontextmenu="return false;"></div>
+                <div id="canvas_wrapper" class="loading" oncontextmenu="return false;">
+                    <div id="hover_coordinates" hidden></div>
+                </div>
             </div>
         </div>
         <div id="header">
@@ -1199,8 +1464,7 @@
                                                 </li>
                                                 <li class="control-desc"><code class="shortcut">CTRL + Y</code>,<code
                                                         class="shortcut">CTRL + SHIFT + Z</code> - redo</li>
-                                                <li class="control-desc"><code class="shortcut">ESC</code> - same as
-                                                    right click</li>
+                                                <li class="control-desc"><code class="shortcut">ESC</code> - deselect</li>
                                             </ul>
                                         </li>
                                         <li style="list-style: circle;">
@@ -1351,18 +1615,6 @@
                         Import / Export data
                     </div>
 
-                    <div class="button_item accent" onclick="saveJson()">
-                        <div class="icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="14.738" stroke="none"
-                                viewBox="0 0 20 14.738">
-                                <path
-                                    d="M4974.754-7257.7l-5.321-5.341a1.5,1.5,0,0,1,0-2.108,1.477,1.477,0,0,1,1.053-.436,1.474,1.474,0,0,1,1.051.436l4.27,4.285,10.653-10.7a1.481,1.481,0,0,1,1.051-.437,1.482,1.482,0,0,1,1.053.438,1.5,1.5,0,0,1,0,2.108l-11.7,11.752a1.482,1.482,0,0,1-1.054.44A1.473,1.473,0,0,1,4974.754-7257.7Z"
-                                    transform="translate(-4968.999 7272)" fill="#FFFFFF" />
-                            </svg>
-                        </div>
-                        <div class="text">Save</div>
-                    </div>
-
                     <div class="alerts">
                         <div id="json_alert" class="alert">
                             <div class="icon">
@@ -1419,19 +1671,6 @@
                                     <path
                                         d="M-1990-7434a12,12,0,0,1,12-12,12,12,0,0,1,12,12,12,12,0,0,1-12,12A12,12,0,0,1-1990-7434Zm2.5,0a9.51,9.51,0,0,0,9.5,9.5,9.51,9.51,0,0,0,9.5-9.5,9.511,9.511,0,0,0-9.5-9.5A9.511,9.511,0,0,0-1987.5-7434Zm8.181,4.414A1.3,1.3,0,0,1-1978-7430.9a1.325,1.325,0,0,1,1.3,1.315,1.342,1.342,0,0,1-1.3,1.315A1.317,1.317,0,0,1-1979.319-7429.585Zm.269-3c0-.938-.056-2.1-.11-3.223s-.11-2.293-.11-3.233a1.106,1.106,0,0,1,1.252-1.063,1.109,1.109,0,0,1,1.235,1.063c0,.942-.056,2.106-.11,3.233s-.11,2.285-.11,3.223c0,.578-.622.792-1.015.792C-1978.656-7431.792-1979.05-7432.1-1979.05-7432.585Z"
                                         transform="translate(1990.001 7446)" fill="#242424" />
-                                </svg>
-                            </div>
-                            <div class="info"></div>
-                        </div>
-
-                        <div id="parsing_alert" class="alert">
-                            <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="feather feather-alert-circle">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
                                 </svg>
                             </div>
                             <div class="info"></div>
@@ -1560,7 +1799,6 @@
                             </div>
                         </div>
 
-                        <pre id="output" style="display: none"></pre>
                         <div class="button_set">
                             <label for="save_input" class="button_item">
                                 <div class="icon">
@@ -1579,21 +1817,14 @@
                     </div>
 
                     <div class="inner_divider">
-                        <div class="popup_subtitle">Edit saved data</div>
+                        <div class="popup_subtitle">Backup</div>
                         <div class="popup_subdesc">
-                            <p>All of your settings - created layouts, customization choices, etc. - are saved
-                                locally in your browser.</p>
-                            <p>If you decide to clear your browser storage or use a different device or browser, you can
-                                restore your settings by pasting your saved JSON here.</p>
-                        </div>
-
-                        <div class="input-label">
-                            <label for="settings_json">JSON code</label>
-                            <textarea id="settings_json"></textarea>
+                            <p>All of your settings are saved locally in your browser.</p>
+                            <p>You can import or export your backup file for mistria.app here. It will contain all saved data, including tracker progress and planner layouts.</p>
                         </div>
 
                         <div class="button_set">
-                            <div class="button_item" id="save_file" onclick="saveAsJsonFile('settings_json')">
+                            <div class="button_item" id="save_file" onclick="saveAsJsonFile()">
                                 <div class="icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="19.421" height="24.002" stroke="none"
                                         viewBox="0 0 19.421 24.002">
@@ -1602,23 +1833,21 @@
                                             transform="translate(-4968.999 7271.996)" fill="#242424" />
                                     </svg>
                                 </div>
-                                <div class="text">Save as JSON file</div>
+                                <div class="text">Save backup</div>
                             </div>
 
-                            <div class="button_item copy_button" id="copy_json" onclick="copyClipboardJSON(this)">
+                            <label for="settings_json_input" class="button_item" id="import_json_file">
                                 <div class="icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20.278" height="24"
-                                        viewBox="0 0 20.278 24" stroke="none">
-                                        <path
-                                            d="M4972.909-7248a3.914,3.914,0,0,1-3.909-3.91v-12.458a3.914,3.914,0,0,1,3.909-3.91h8.779a3.914,3.914,0,0,1,3.91,3.91v12.458a3.914,3.914,0,0,1-3.91,3.91Zm-1.61-16.368v12.458a1.612,1.612,0,0,0,1.61,1.612h8.779a1.614,1.614,0,0,0,1.612-1.612v-12.458a1.61,1.61,0,0,0-1.612-1.606h-8.779A1.609,1.609,0,0,0,4971.3-7264.369Zm15.677,10.163v-13.885a1.612,1.612,0,0,0-1.608-1.612h-10.207a1.151,1.151,0,0,1-1.15-1.148,1.151,1.151,0,0,1,1.15-1.15h10.207a3.915,3.915,0,0,1,3.91,3.91v13.885a1.153,1.153,0,0,1-1.153,1.148A1.15,1.15,0,0,1,4986.977-7254.206Z"
-                                            transform="translate(-4969 7272.001)" fill="#FFFFFF" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22.499" height="24.004" stroke="none"
+                                        viewBox="0 0 22.499 24.004">
+                                        <path id="upload"
+                                            d="M4974.038-7248a5.05,5.05,0,0,1-5.037-5.037v-4.214a1.252,1.252,0,0,1,1.25-1.25,1.251,1.251,0,0,1,1.248,1.25v4.214a2.546,2.546,0,0,0,2.539,2.537h12.425a2.544,2.544,0,0,0,2.537-2.537v-4.214a1.253,1.253,0,0,1,1.25-1.25,1.252,1.252,0,0,1,1.25,1.25v4.214a5.049,5.049,0,0,1-5.037,5.037Zm5.022-7.539v-12.173l-5.415,5.469a1.247,1.247,0,0,1-1.767.011,1.253,1.253,0,0,1-.011-1.767l7.552-7.634s0,0,0,0,0,0,.005,0a.028.028,0,0,1,.009-.009,1.258,1.258,0,0,1,.319-.228l.013-.005a.246.246,0,0,1,.035-.015l.024-.011c.007,0,.017-.006.023-.009l.037-.015.015-.005.046-.015a.007.007,0,0,0,.005,0h0a.4.4,0,0,0,.051-.015h.005s0,0,0,0l.053-.011h0l.009,0a.385.385,0,0,0,.047-.009h0a.034.034,0,0,0,.015,0,.332.332,0,0,1,.043,0h0a.1.1,0,0,1,.024,0,.2.2,0,0,1,.035,0h.06c.02,0,.042,0,.061,0h0l.027,0,.033,0h0a.17.17,0,0,1,.031,0l.027,0h0v0a.1.1,0,0,1,.033.005l.029,0,.031.007a.152.152,0,0,0,.027.007.211.211,0,0,1,.033.009l.025.005a.213.213,0,0,0,.033.011.078.078,0,0,0,.022.007l0,0,.033.013.018.007.005,0c.013.005.024.011.037.015s.007,0,.013.007.006,0,.007,0l.035.017.022.013a.211.211,0,0,1,.027.015l.027.017.02.011a.352.352,0,0,1,.033.024.014.014,0,0,1,.007,0,1.347,1.347,0,0,1,.186.153l7.548,7.634a1.248,1.248,0,0,1-.011,1.767,1.247,1.247,0,0,1-1.767-.011l-5.411-5.469v12.173a1.248,1.248,0,0,1-1.252,1.247A1.248,1.248,0,0,1,4979.06-7255.535Z"
+                                            transform="translate(-4969 7272)" fill="#242424" />
                                     </svg>
                                 </div>
-                                <div class="text">
-                                    <span class="default">Copy to clipboard</span>
-                                    <span class="copied">Copied</span>
-                                </div>
-                            </div>
+                                <div class="text">Import backup</div>
+                            </label>
+                            <input type="file" id="settings_json_input" accept=".json,application/json" />
                         </div>
 
                     </div>
@@ -1725,6 +1954,11 @@
         </div>
 
     </div>
+<div id="weather_overlay" aria-hidden="true">
+    <div class="weather_wash weather_wash_rain"></div>
+    <div class="weather_wash weather_wash_snow"></div>
+    <div class="weather_particles"></div>
+</div>
 </body>
 
 </html>

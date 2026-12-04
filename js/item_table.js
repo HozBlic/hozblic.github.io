@@ -13,7 +13,7 @@ function loadMenuItems() {
 
     $('#side_menu #title .version').text(`v${objBuild.version}`);
 
-    var arrModes = ['mode_dark', 'mode_stars', 'mode_name', 'mode_gift', 'mode_collapse', 'mode_chbexpand', 'mode_spoilers', 'mode_lategame', 'mode_mini', 'mode_disable_tooltip', 'mode_mini_tooltip'];
+    var arrModes = ['mode_dark', 'mode_name', 'mode_gift', 'mode_collapse', 'mode_chbexpand', 'mode_spoilers', 'mode_lategame', 'mode_mini', 'mode_disable_tooltip', 'mode_mini_tooltip'];
     arrModes.forEach(function (strMode) {
         $(`#${strMode}`).prop('checked', false);
         $(`#${strMode}`).change(function () {
@@ -37,6 +37,7 @@ function loadMenuItems() {
         $(`#${key}`).prop('checked', true);
         $('#page').addClass(key);
     })
+    syncAtmosphereDropdown();
 
     //hide dropdowns on outside click
     $(document).on('click', function (e) {
@@ -198,15 +199,7 @@ function loadTable() {
     const table = objDataTable;
 
     $('#table table').on('page.dt', function () { $('.dt-scroll-body').animate({ scrollTop: 0 }, 300); });
-    // highlight columns
-    // $('#table table tbody').on('mouseenter', 'td', function () {
-    //     var colIdx = table.cell(this).index().column;
 
-    //     $(table.cells().nodes()).removeClass('highlight');
-    //     $(table.column(colIdx).nodes()).addClass('highlight');
-    // });
-
-    // Hide rows tagged as spoilers unless spoiler mode is on
     table.search.fixed('spoilers', function (strSearch, arrData, intDataIndex) {
         if (objMistriaData.options.has('mode_spoilers')) {
             return true;

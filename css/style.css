@@ -68,7 +68,7 @@
     image-rendering: pixelated;
     background-image: url('../images/background/spr_star_bkg_small.png'), url('../images/background/spr_star_bkg_medium.png'), url('../images/background/spr_star_bkg_large.png');
     background-size: calc(var(--bkg-w) * var(--bkg-multi)) calc(var(--bkg-h) *var(--bkg-multi));
-    animation: scrollDiagonal calc(60s*6) linear infinite;
+    animation: scrollDiagonal calc(360s / var(--weather-speed)) linear infinite;
 }
 
 #page.mode_dark.mode_stars::before {
@@ -133,6 +133,7 @@
 
 
 html {
+    --weather-speed: 1;
     overflow: hidden;
 }
 
@@ -609,6 +610,19 @@ textarea {
     opacity: 1;
 }
 
+#atmosphere_dropdown .button_item .text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#atmosphere_dropdown #weather_help {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    flex-shrink: 0;
+}
+
 
 /* END: Search items */
 
@@ -697,6 +711,26 @@ textarea {
 
 #page.mode_dark .dropdown-item:hover, #page.mode_dark .dropdown-item.selected {
     background-color: rgba(var(--color-btn-rgb), 0.4);
+}
+
+.dropdown-item.delete {
+    color: #9d0208;
+    fill: #9d0208;
+    stroke: #9d0208;
+}
+
+.dropdown-item.delete:hover {
+    background-color: #9d020833;
+}
+
+#page.mode_dark .dropdown-item.delete {
+    color: #ff6b6b;
+    fill: #ff6b6b;
+    stroke: #ff6b6b;
+}
+
+#page.mode_dark .dropdown-item.delete:hover {
+    background-color: #9d020866;
 }
 
 .dropdown-item .icon svg {

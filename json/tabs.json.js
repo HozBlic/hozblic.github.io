@@ -3667,6 +3667,461 @@ var objTabs =
             }
         }
     },
+    "dates": {
+        "info": {
+            "name": "Photos",
+            "icon": "date_inspiration.png",
+            "img_path": "gifts/",
+            "img_mini_path": "gifts_mini/",
+            "img_item_path": "items/",
+            "item_json": "items",
+            "photo_items": {
+                "inn_meal": "date_photo_inn",
+                "deep_woods_picnic": "date_photo_deep_woods",
+                "beach": "date_photo_beach",
+                "park": "date_photo_park",
+                "gem_cutting": "date_photo_gem_cutting",
+                "bathhouse": "date_photo_bath",
+                "shooting_star": "date_photo_shooting_star",
+                "wedding": "date_photo_wedding",
+                "harvest_dance": "date_photo_harvest"
+            }
+        },
+        "categories": {
+            "adeline": {
+                "info": {
+                    "name": "Adeline",
+                    "img": "Adeline",
+                    "img_mini": "Adeline",
+                    "wikilink": "Adeline",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "balor": {
+                "info": {
+                    "name": "Balor",
+                    "img": "Balor",
+                    "img_mini": "Balor",
+                    "wikilink": "Balor",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "caldarus": {
+                "info": {
+                    "name": "Caldarus",
+                    "img": "Caldarus",
+                    "img_mini": "Caldarus",
+                    "wikilink": "Caldarus",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "celine": {
+                "info": {
+                    "name": "Celine",
+                    "img": "Celine",
+                    "img_mini": "Celine",
+                    "wikilink": "Celine",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "eiland": {
+                "info": {
+                    "name": "Eiland",
+                    "img": "Eiland",
+                    "img_mini": "Eiland",
+                    "wikilink": "Eiland",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "hayden": {
+                "info": {
+                    "name": "Hayden",
+                    "img": "Hayden",
+                    "img_mini": "Hayden",
+                    "wikilink": "Hayden",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "juniper": {
+                "info": {
+                    "name": "Juniper",
+                    "img": "Juniper",
+                    "img_mini": "Juniper",
+                    "wikilink": "Juniper",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "march": {
+                "info": {
+                    "name": "March",
+                    "img": "March",
+                    "img_mini": "March",
+                    "wikilink": "March",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "reina": {
+                "info": {
+                    "name": "Reina",
+                    "img": "Reina",
+                    "img_mini": "Reina",
+                    "wikilink": "Reina",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "ryis": {
+                "info": {
+                    "name": "Ryis",
+                    "img": "Ryis",
+                    "img_mini": "Ryis",
+                    "wikilink": "Ryis",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "seridia": {
+                "info": {
+                    "name": "Seridia",
+                    "img": "Seridia",
+                    "img_mini": "Seridia",
+                    "wikilink": "Seridia",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            },
+            "valen": {
+                "info": {
+                    "name": "Valen",
+                    "img": "Valen",
+                    "img_mini": "Valen",
+                    "wikilink": "Valen",
+                    "lategame": 1
+                },
+                "subcategories": {
+                    "dates": {
+                        "info": {
+                            "name": "Dates",
+                            "wikilink": "Dates"
+                        },
+                        "items": [
+                            "date_photo_inn",
+                            "date_photo_deep_woods",
+                            "date_photo_beach",
+                            "date_photo_park",
+                            "date_photo_gem_cutting",
+                            "date_photo_bath"
+                        ]
+                    },
+                    "events": {
+                        "info": {
+                            "name": "Festivals and wedding",
+                            "wikilink": "Dates#Post_Date_Rewards"
+                        },
+                        "items": [
+                            "date_photo_shooting_star",
+                            "date_photo_wedding",
+                            "date_photo_harvest"
+                        ]
+                    }
+                }
+            }
+        }
+    },
     "gifts": {
         "info": {
             "name": "Gifts",

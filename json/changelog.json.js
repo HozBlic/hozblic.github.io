@@ -32,6 +32,10 @@ var objChangelog =
             ],
         },
         {
+            "date": "04/12/2026",
+            "info": ["improved save file importing performance, simplified popup", "tracker for photos"],
+        },
+        {
             "date": "05/08/2026",
             "info": ["added v1.0.0 content"],
         },
@@ -168,10 +172,29 @@ var objChangelog =
             "info": [
                 `new features
                 <ul>
-                    <li>room planning</li>
                     <li>multiple saved layout slots</li>
-                    <li>placing items on things (tables, counters..)</li>
                     <li>apply created layout to save file (so you can use it in game straight away as well)</li>
+                </ul>`,
+                `UI/UX
+                <ul>
+                    <li>mobile support</li>
+                    <li>pickup button</li>
+                </ul>`,
+                `optimization
+                <ul>
+                    <li>combine sprite sheets</li>
+                    <li>run manageScripts.js from Python</li>
+                </ul>`,
+            ],
+        },
+        {
+            "date": "04/12/2026",
+            "info": [
+                `new features
+                <ul>
+                    <li>room planning</li>
+                    <li>placing items on things (tables, counters..)</li>
+                    <li>recently used items</li>
                 </ul>`,
                 `bug fixes
                 <ul>
@@ -180,15 +203,12 @@ var objChangelog =
                 </ul>`,
                 `UI/UX
                 <ul>
-                    <li>mobile support</li>
+                    <li>improved save file importing performance, simplified popup</li>
                     <li>do not treat moving action as two separate ones (when you move an item, you have to click undo button two times to reverse that action)</li>
-                    <li>after trying to place an item in an illegal place, do not deselect </li>
                     <li>import soil and grass info (decode farm.bin)</li>
-                    <li>pickup button</li>
                     <li>dropdowns
                         <ul>
                             <li>filter out items that can not be placed on farm (autopetter, wall decorations..)</li>
-                            <li>recently used items</li>
                         </ul>
                     </li>
                     <li>visuals
@@ -197,11 +217,6 @@ var objChangelog =
                             <li>show Water Sprite Statue radius</li>
                         </ul>
                     </li>
-                </ul>`,
-                `optimization
-                <ul>
-                    <li>combine sprite sheets</li>
-                    <li>run manageScripts.js from Python</li>
                 </ul>`,
             ],
         },
@@ -221,6 +236,14 @@ var objChangelog =
             "info": [
                 `{{feedback}}outfit editor`,
             ],
-        }
+        },
+        {
+            "date": "04/12/2026",
+            "info": ["new background effects"],
+        },
+        {
+            "date": "14/11/2026",
+            "info": ["added data dump page"],
+        },
     ],
 }

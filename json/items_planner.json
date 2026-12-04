@@ -78,9 +78,7 @@
     },
     "large_barn_gold": {
         "name": "Large Gold Barn",
-        "colors": [
-            "gold"
-        ]
+        "img": "items/large_barn_gold_blueprint"
     },
     "small_coop": {
         "name": "Small Coop",
@@ -105,9 +103,7 @@
     },
     "large_coop_gold": {
         "name": "Large Gold Coop",
-        "colors": [
-            "gold"
-        ]
+        "img": "items/large_coop_gold_blueprint"
     },
     "small_greenhouse": {
         "name": "Small Greenhouse",
@@ -124,7 +120,8 @@
         ]
     },
     "mini_museum": {
-        "name": "Mini Museum"
+        "name": "Mini Museum",
+        "img": "items/mini_museum_blueprint"
     },
     "weed": {
         "name": "weed"

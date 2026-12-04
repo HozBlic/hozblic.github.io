@@ -1,5 +1,4 @@
-var objErrors = {};
-
+var objImportedSave = null;
 const SAVE_FARM_MARKER = 0;
 const SAVE_NAME_PATTERN = /^[A-Za-z0-9_-]+$/;
 const SAVE_U64_SIZE = 8;
@@ -153,89 +152,139 @@ function decodeSave(data) {
     return { records: records, farm: farm, checksums: checksums };
 }
 
-function showParsingError() {
-    if (Object.keys(objErrors).length) {
-        $('#parsing_alert').addClass('show');
-        $('#parsing_alert .info').append(`Failed to parse JSON:`);
+const FARM_TERRAIN_GROUND = 0;
+const FARM_TERRAIN_WATER = 1;
+const FARM_TERRAIN_LAVA = 2;
+const FARM_TERRAIN_NONE = 3;
+const FARM_GROUND_GRASS = 0;
+const FARM_GROUND_DIRT = 1;
+const FARM_GROUND_SOIL = 2;
+const FARM_GROUND_RIVER_BANK = 3;
 
-        Object.entries(objErrors).forEach(([strLabel, strError]) => {
-            $('#parsing_alert .info').append('</br>');
-            $('#parsing_alert .info').append('</br>');
-            $('#parsing_alert .info').append(`${strLabel}:`);
-            $('#parsing_alert .info').append('</br>');
-            $('#parsing_alert .info').append(strError);
-        });
+function decodeFarmTerrain(farmBytes, sizeX, sizeY) {
+    const dirt = [];
+    const soil = [];
+    const wetSoil = [];
+    if (!farmBytes || !sizeX || !sizeY) {
+        return { dirt, soil, wetSoil };
     }
+
+    let offset = 0;
+    let x = 0;
+    let y = -2;
+    while (offset < farmBytes.length) {
+        y += 2;
+        if (y >= sizeY) {
+            y = 0;
+            x += 2;
+        }
+        if (x >= sizeX) break;
+
+        const terrainKind = farmBytes[offset++];
+        if (terrainKind === FARM_TERRAIN_GROUND) {
+            if (offset + 3 > farmBytes.length) break;
+            const groundKind = farmBytes[offset++];
+            const watered = farmBytes[offset++] === 1;
+            offset++;
+            if (groundKind === FARM_GROUND_DIRT) {
+                dirt.push([x, y]);
+            } else if (groundKind === FARM_GROUND_SOIL) {
+                soil.push([x, y]);
+                if (watered) wetSoil.push([x, y]);
+            }
+        } else if (
+            terrainKind !== FARM_TERRAIN_WATER
+            && terrainKind !== FARM_TERRAIN_LAVA
+            && terrainKind !== FARM_TERRAIN_NONE
+        ) {
+            break;
+        }
+    }
+
+    return { dirt, soil, wetSoil };
 }
 
-// Recursively search for 'gifts_given' key in the object
-function objNPC(obj) {
+function pushUniqueLayoutCoords(layout, itemIndex, coords) {
+    if (!coords.length || itemIndex == null) return 0;
+    layout.none ??= {};
+    layout.none[itemIndex] ??= [];
+    const bucket = layout.none[itemIndex];
+    const seen = new Set(bucket.map(([x, y]) => x + "," + y));
+    let added = 0;
+    coords.forEach(function ([x, y]) {
+        const key = x + "," + y;
+        if (seen.has(key)) return;
+        seen.add(key);
+        bucket.push([x, y]);
+        added++;
+    });
+    return added;
+}
+
+function applyFarmTerrainToLayout(layout, farmBytes, farmRecord) {
+    const terrain = decodeFarmTerrain(farmBytes, farmRecord?.size_x, farmRecord?.size_y);
+    let added = 0;
+    added += pushUniqueLayoutCoords(layout, objSoilIndex.exterior, terrain.dirt);
+    added += pushUniqueLayoutCoords(layout, objSoilIndex.soil, terrain.soil);
+    added += pushUniqueLayoutCoords(layout, objSoilIndex.wetSoil, terrain.wetSoil);
+    return { added, dirt: terrain.dirt.length, soil: terrain.soil.length, wetSoil: terrain.wetSoil.length };
+}
+
+function findSaveObjectRecursive(obj, fnMatch) {
     if (obj && typeof obj === 'object') {
-        if ('adeline' in obj && typeof obj['adeline'] === 'object' && 'gifts_given' in obj['adeline']) {
+        if (fnMatch(obj)) {
             return obj;
         }
         for (const key in obj) {
-            if (objNPC(obj[key])) {
-                return obj[key];
+            const found = findSaveObjectRecursive(obj[key], fnMatch);
+            if (found) {
+                return found;
             }
         }
     }
     return false;
+}
+
+function getSaveRecord(value, strPath, jsonBlocks, fnMatch, fnPick = (found) => found) {
+    if (value) {
+        return value;
+    }
+
+    console.log(`Save file key not found directly: ${strPath}. Starting recursive search`);
+    const found = findSaveObjectRecursive(jsonBlocks, fnMatch);
+    if (found) {
+        console.log(`Recursive search found ${strPath}`);
+        return fnPick(found);
+    }
+
+    console.log(`Recursive search could not find ${strPath}`);
+    return false;
+}
+
+function objNPC(obj) {
+    return getSaveRecord(obj?.npcs, 'npcs', obj,
+        (o) => typeof o.adeline === 'object' && o.adeline !== null && 'gifts_given' in o.adeline);
 }
 
 function objMUSEUM(obj) {
-    if (obj && typeof obj === 'object') {
-        if ('museum_progress' in obj && typeof obj['museum_progress'] === 'object') {
-            return obj['museum_progress'];
-        }
-        for (const key in obj) {
-            if (objMUSEUM(obj[key])) {
-                return obj[key]['museum_progress'];
-            }
-        }
-    }
-    return false;
+    return getSaveRecord(obj?.gamedata?.museum_progress, 'gamedata.museum_progress', obj,
+        (o) => typeof o.museum_progress === 'object' && o.museum_progress !== null,
+        (o) => o.museum_progress);
 }
 
 function objPLAYER(obj) {
-    if (obj && typeof obj === 'object') {
-        if ('skill_xp' in obj && typeof obj['skill_xp'] === 'object') {
-            return obj;
-        }
-        for (const key in obj) {
-            if (objPLAYER(obj[key])) {
-                return obj[key];
-            }
-        }
-    }
-    return false;
+    return getSaveRecord(obj?.player, 'player', obj,
+        (o) => typeof o.skill_xp === 'object' && o.skill_xp !== null);
 }
-function objGAMEDATA(obj) {
 
-    if (obj && typeof obj === 'object') {
-        if ('t2_world_facts' in obj && typeof obj['t2_world_facts'] === 'object') {
-            return obj;
-        }
-        for (const key in obj) {
-            if (objGAMEDATA(obj[key])) {
-                return obj[key];
-            }
-        }
-    }
-    return false;
+function objGAMEDATA(obj) {
+    return getSaveRecord(obj?.gamedata, 'gamedata', obj,
+        (o) => typeof o.t2_world_facts === 'object' && o.t2_world_facts !== null);
 }
+
 function objGAMESTATS(obj) {
-    if (obj && typeof obj === 'object') {
-        if ('cosmetic_worn' in obj && typeof obj['cosmetic_worn'] === 'object') {
-            return obj;
-        }
-        for (const key in obj) {
-            if (objGAMESTATS(obj[key])) {
-                return obj[key];
-            }
-        }
-    }
-    return false;
+    return getSaveRecord(obj?.game_stats, 'game_stats', obj,
+        (o) => typeof o.cosmetic_worn === 'object' && o.cosmetic_worn !== null);
 }
 
 function cleanForWrapped(jsonBlocks) {
@@ -311,6 +360,14 @@ function extractGiftKeys(objNpcs) {
     }
 }
 
+function extractDatePhotoKeys(arrDateHistory) {
+    if (!Array.isArray(arrDateHistory)) return false;
+    const objPhotoItems = objTabs.dates.info.photo_items;
+    return arrDateHistory
+        .filter((objDate) => objDate?.npc in objTabs.dates.categories && objDate?.date in objPhotoItems)
+        .map((objDate) => `${objDate.npc}_${objPhotoItems[objDate.date]}`);
+}
+
 function extractAnimalData(objPlayerData) {
 
     const arrAnimalHouses = {
@@ -349,8 +406,6 @@ function extractAnimalData(objPlayerData) {
 
 function extractPerksData(objPlayerData, boolDisabled = false) {
     if (typeof objPlayerData === 'object') {
-        var arrPerksData = [];
-
         if (!boolDisabled) {
             return objPlayerData['perks'];
         } else {
@@ -362,18 +417,21 @@ function extractPerksData(objPlayerData, boolDisabled = false) {
     }
 }
 
+function isSaveLocation(obj, strLocationID) {
+    return !!obj && typeof obj === 'object' && 'size_x' in obj && obj['location_id'] === strLocationID;
+}
+
 function objLOCATION(obj, strLocationID) {
-    if (obj && typeof obj === 'object') {
-        if ('size_x' in obj && 'location_id' in obj && typeof obj['location_id'] === 'string' && obj['location_id'] === strLocationID) {
-            return obj;
-        }
-        for (const key in obj) {
-            if (objLOCATION(obj[key], strLocationID)) {
-                return obj[key];
-            }
-        }
+    const direct = obj?.[strLocationID];
+    if (isSaveLocation(direct, strLocationID)) {
+        return direct;
     }
     return false;
+    if (isSaveLocation(obj?.farm, 'farm')) {
+        console.log(`Save file has no ${strLocationID} location`);
+        return false;
+    }
+    return getSaveRecord(false, strLocationID, obj, (o) => isSaveLocation(o, strLocationID));
 }
 
 function copyClipboard(objElem, strText) {
@@ -389,34 +447,6 @@ function copyClipboard(objElem, strText) {
     });
 }
 
-function copyClipboardJSON(objElem) {
-    var strJson = $('#settings_json').val();
-    if (isJsonString(strJson)) {
-
-        const [bolChangesDetected, arrChanges, objNewData] = compareData(strJson);
-
-        if (bolChangesDetected) {
-            $('#json_alert').addClass('show').addClass('yellow');
-            $('#json_alert .info').html('You have copied JSON code that contains unsaved changes');
-        }
-
-        var el = document.createElement('textarea');
-        el.value = strJson;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-
-        $(objElem).addClass('copied').delay(3000).queue(function (next) {
-            $(this).removeClass('copied');
-        });
-
-    } else {
-        $('#json_alert').addClass('show');
-        $('#json_alert .info').html('JSON code is invalid');
-    }
-}
-
 function openJsonPopup() {
     $('#extracting_alert').removeClass('show').removeClass('green').removeClass('yellow');
     $('#json_alert').removeClass('show').removeClass('green').removeClass('yellow');
@@ -424,286 +454,157 @@ function openJsonPopup() {
 }
 
 function isJsonString(str) {
+function tryParseJson(str) {
     try {
-        JSON.parse(str);
+        return JSON.parse(str);
     } catch (e) {
-        return false;
+        return undefined;
     }
-    return true;
 }
 
-function compareData(strJson) {
+const ARROW_RIGHT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9" viewBox="0 0 16 15.9">
+    <path d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
+        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
+</svg>`;
 
-    const strPage = $('#json_button_popup').attr('data-page');
+const SORT_LABELS = { az: 'Alphabetical (A-Z)', za: 'Alphabetical (Z-A)' };
 
-    let objNewData = JSON.parse(strJson);
-    var bolChangesDetected = false;
-    let arrChanges = [];
-    let objOldData = {};
+function sortLabel(strSort) {
+    return SORT_LABELS[strSort] || 'In game';
+}
 
-    switch (strPage) {
-        case "tracker":
-            arrTabs.forEach(function (strTab) {
-                if (strTab in objMistriaData) {
-                    objOldData[strTab] = [...objMistriaData[strTab]];
-                }
-            });
-            objOldData.options = [...objMistriaData.options];
-            objOldData.favorites = [...objMistriaData.favorites];
-            if ('sort' in objMistriaData) {
-                objOldData.sort = objMistriaData.sort;
-            }
-            if ('tab' in objMistriaData) {
-                objOldData.tab = objMistriaData.tab;
-            }
+function sameArray(arr1, arr2) {
+    return arr1.length === arr2.length && arr1.every((value, index) => value === arr2[index]);
+}
 
-            //remove duplicates for new data
+function cloneJson(value) {
+    return typeof value === 'undefined' ? value : JSON.parse(JSON.stringify(value));
+}
+
+function snapshotTrackerData() {
+    const objData = {};
+    arrTabs.forEach(function (strTab) {
+        if (strTab in objMistriaData) {
+            objData[strTab] = [...objMistriaData[strTab]];
+        }
+    });
+    objData.options = [...objMistriaData.options];
+    objData.favorites = [...objMistriaData.favorites];
+    if ('sort' in objMistriaData) {
+        objData.sort = objMistriaData.sort;
+    }
+    if ('tab' in objMistriaData) {
+        objData.tab = objMistriaData.tab;
+    }
+    return objData;
+}
+
+function snapshotPlannerData(objPlanner, bolDeepCopy = true) {
+    const copy = bolDeepCopy ? cloneJson : (value) => value;
+    const objData = {
+        options: [...(objPlanner.options || [])],
+        activeLocation: objPlanner.activeLocation || 'farm',
+        locations: copy(objPlanner.locations || {}),
+    };
+    ['season', 'house_upgrade', 'farmhouse_design', 'multiplier', 'offsetCanvas', 'layout'].forEach((key) => {
+        if (key in objPlanner) {
+            objData[key] = copy(objPlanner[key]);
+        }
+    });
+    return objData;
+}
+
+function compareData(kind, objNewData) {
+    let bolChangesDetected = false;
+    const arrChanges = [];
+    const addRow = (strLabel, oldValue, newValue, bolChanged) => {
+        const strRow = `${strLabel}: ${oldValue} ${ARROW_RIGHT_SVG} ${newValue}`;
+        if (bolChanged) {
+            bolChangesDetected = true;
+            arrChanges.push(`<b>${strRow}</b>`);
+        } else {
+            arrChanges.push(strRow);
+        }
+    };
+    const addStatus = (strLabel, bolChanged) => {
+        if (bolChanged) {
+            bolChangesDetected = true;
+            arrChanges.push(`<b>${strLabel}: changed</b>`);
+        } else {
+            arrChanges.push(`${strLabel}: unchanged`);
+        }
+    };
+
+    switch (kind) {
+        case 'tracker': {
+            const objOldData = snapshotTrackerData();
+
             arrTabs.forEach(function (strTab) {
                 if (strTab in objMistriaData) {
                     objNewData[strTab] = [...new Set(objNewData[strTab])];
                 }
+                objOldData[strTab]?.sort();
+                objNewData[strTab]?.sort();
             });
             objNewData.options = [...new Set(objNewData.options)];
 
-            //sort arrays for comparison
             arrTabs.forEach(function (strTab) {
-                if (strTab in objOldData) {
-                    objOldData[strTab].sort();
-                }
-                if (strTab in objNewData) {
-                    objNewData[strTab].sort();
-                }
+                addRow(capitalizeFirstLetter(strTab), objOldData[strTab].length, objNewData[strTab].length,
+                    !sameArray(objOldData[strTab], objNewData[strTab]));
             });
+            addRow('Layout toggles', objOldData.options.length, objNewData.options.length,
+                !sameArray(objOldData.options, objNewData.options));
 
-            // Compare old and new data
-            var strOldSort = '';
-            var strNewSort = '';
-            switch (objOldData.sort) {
-                case 'az':
-                    strOldSort = 'Alphabetical (A-Z)';
-                    break;
-                case 'za':
-                    strOldSort = 'Alphabetical (Z-A)';
-                    break;
-                default:
-                    strOldSort = 'In game';
-            }
-
-            switch (objNewData.sort) {
-                case 'az':
-                    strNewSort = 'Alphabetical (A-Z)';
-                    break;
-                case 'za':
-                    strNewSort = 'Alphabetical (Z-A)';
-                    break;
-                default:
-                    strNewSort = 'In game';
-            }
-
-            arrTabs.forEach(function (strTab) {
-                if (objOldData[strTab].length === objNewData[strTab].length && objOldData[strTab].every((value, index) => value === objNewData[strTab][index])) {
-                    arrChanges.push(`${capitalizeFirstLetter(strTab)}: ${objOldData[strTab].length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData[strTab].length}`);
-                } else {
-                    bolChangesDetected = true;
-                    arrChanges.push(`<b>${capitalizeFirstLetter(strTab)}: ${objOldData[strTab].length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData[strTab].length}</b>`);
-                }
-            });
-
-            if (objOldData.options.length === objNewData.options.length && objOldData.options.every((value, index) => value === objNewData.options[index])) {
-                arrChanges.push(`Layout toggles: ${objOldData.options.length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.options.length}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Layout toggles: ${objOldData.options.length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.options.length}</b>`);
-            }
-
-            if (strOldSort === strNewSort) {
-                arrChanges.push(`Sort settings: ${strOldSort} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${strNewSort}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Sort settings: ${strOldSort} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${strNewSort}</b>`);
-            }
+            const strOldSort = sortLabel(objOldData.sort);
+            const strNewSort = sortLabel(objNewData.sort);
+            addRow('Sort settings', strOldSort, strNewSort, strOldSort !== strNewSort);
             break;
-        case "planner":
-            objOldData.options = [...objMistriaDataPlanner.options];
+        }
+        case 'planner': {
+            const objPlannerCurrent = (typeof objMistriaDataPlanner !== 'undefined' && objMistriaDataPlanner)
+                ? objMistriaDataPlanner
+                : (readLocalStorageValue('mistria_data_planner') || {});
+            const objOldData = snapshotPlannerData(objPlannerCurrent, false);
 
-            if ('season' in objMistriaDataPlanner) {
-                objOldData.season = objMistriaDataPlanner.season;
+            if (!Array.isArray(objNewData.options)) {
+                objNewData.options = [];
             }
 
-            if ('house_upgrade' in objMistriaDataPlanner) {
-                objOldData.house_upgrade = objMistriaDataPlanner.house_upgrade;
-            }
+            addRow('Season', objOldData.season, objNewData.season, objOldData.season !== objNewData.season);
+            addRow('House Upgrade', objOldData.house_upgrade, objNewData.house_upgrade,
+                objOldData.house_upgrade !== objNewData.house_upgrade);
 
-            if ('multiplier' in objMistriaDataPlanner) {
-                objOldData.multiplier = objMistriaDataPlanner.multiplier;
-            }
-
-            if ('offsetCanvas' in objMistriaDataPlanner) {
-                objOldData.offsetCanvas = JSON.stringify(objMistriaDataPlanner.offsetCanvas);
-            }
-
-            if ('layout' in objMistriaDataPlanner) {
-                objOldData.layout = JSON.stringify(objMistriaDataPlanner.layout);
-            }
-
-            if (objOldData.season === objNewData.season) {
-                arrChanges.push(`Season: ${objOldData.season} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.season}`);
+            const oldDesign = objOldData.farmhouse_design || 'stone_cottage';
+            const newDesign = objNewData.farmhouse_design || 'stone_cottage';
+            if (oldDesign === newDesign) {
+                arrChanges.push(`House design: ${newDesign}`);
             } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Season: ${objOldData.season} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.season}</b>`);
-            }
-            if (objOldData.house_upgrade === objNewData.house_upgrade) {
-                arrChanges.push(`House Upgrade: ${objOldData.house_upgrade} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.house_upgrade}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>House Upgrade: ${objOldData.house_upgrade} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.house_upgrade}</b>`);
-            }
-            if (objOldData.multiplier === objNewData.multiplier) {
-                arrChanges.push(`Zoom: ${objOldData.multiplier} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.multiplier}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Zoom: ${objOldData.multiplier} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.multiplier}</b>`);
-            }
-            if (objOldData.offsetCanvas === JSON.stringify(objNewData.offsetCanvas)) {
-                arrChanges.push(`Map offset: ${objOldData.offsetCanvas} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${JSON.stringify(objNewData.offsetCanvas)}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Map offset: ${objOldData.offsetCanvas} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${JSON.stringify(objNewData.offsetCanvas)}</b>`);
+                addRow('House design', oldDesign, newDesign, true);
             }
 
-            if (objOldData.layout === JSON.stringify(objNewData.layout)) {
-                arrChanges.push(`Layout: unchanged`);
-            } else {
+            addRow('Zoom', objOldData.multiplier, objNewData.multiplier, objOldData.multiplier !== objNewData.multiplier);
+
+            const strOldOffset = JSON.stringify(objOldData.offsetCanvas);
+            const strNewOffset = JSON.stringify(objNewData.offsetCanvas);
+            addRow('Map offset', strOldOffset, strNewOffset, strOldOffset !== strNewOffset);
+
+            addStatus('Layout', JSON.stringify(objOldData.layout) !== JSON.stringify(objNewData.layout));
+
+            if (
+                JSON.stringify(objOldData.locations) !== JSON.stringify(objNewData.locations || {}) ||
+                objOldData.activeLocation !== (objNewData.activeLocation || 'farm')
+            ) {
                 bolChangesDetected = true;
-                arrChanges.push(`<b>Layout: changed</b>`);
+                arrChanges.push(`<b>Rooms and surfaces: changed</b>`);
             }
 
-            if (objOldData.options.length === objNewData.options.length && objOldData.options.every((value, index) => value === objNewData.options[index])) {
-                arrChanges.push(`Layout toggles: ${objOldData.options.length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.options.length}`);
-            } else {
-                bolChangesDetected = true;
-                arrChanges.push(`<b>Layout toggles: ${objOldData.options.length} 
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15.9"
-                                    viewBox="0 0 16 15.9">
-                                    <path id="arrow_right"
-                                        d="M2985.922-7255h-.083l-.017,0h-.01l-.018,0h-.009l-.019,0h-.008l-.02,0h-.008l-.019,0-.009,0-.018,0-.01,0a.056.056,0,0,1-.016,0l-.012,0-.014,0-.014,0-.011,0-.017,0-.008,0-.02-.006-.006,0-.021-.009h0l-.023-.01h0l-.014-.005h0l-.01,0h0l-.012,0-.007,0a.072.072,0,0,1-.017-.008l-.014-.007-.009,0-.021-.012h0a1.147,1.147,0,0,1-.257-.194l-6.82-6.9a1.129,1.129,0,0,1,.008-1.6,1.129,1.129,0,0,1,1.6.009l4.888,4.943v-11a1.131,1.131,0,0,1,1.129-1.129,1.131,1.131,0,0,1,1.13,1.129v10.993l4.889-4.94a1.128,1.128,0,0,1,1.6-.009,1.129,1.129,0,0,1,.008,1.6l-6.8,6.88a1.235,1.235,0,0,1-.108.1l0,0-.012.009,0,0h0l-.008.005-.009.007,0,0-.011.008s0,0-.006,0l-.005,0-.013.009,0,0h0l0,0-.014.009h0l0,0,0,0a1.089,1.089,0,0,1-.135.072h0a.144.144,0,0,1-.022.01l0,0-.02.008-.009,0-.016.006-.013,0-.012,0-.016.005-.009,0-.019.006h-.006l-.021.006h0l-.023.005h0l-.024.005h0l-.024,0h0l-.024,0h0l-.024,0h0l-.022,0h-.007l-.02,0h-.137Z"
-                                        transform="translate(7271.001 2993.899) rotate(-90)" fill="#242424" />
-                                </svg>
-                                ${objNewData.options.length}</b>`);
-            }
+            addRow('Layout toggles', objOldData.options.length, objNewData.options.length,
+                !sameArray(objOldData.options, objNewData.options));
             break;
+        }
     }
 
-    if (!bolChangesDetected) {
-        return [false, [], objNewData];
-    } else {
-        return [true, arrChanges, objNewData];
-    }
+    return [bolChangesDetected, bolChangesDetected ? arrChanges : [], objNewData];
 }
 
 function deleteData() {
@@ -711,104 +612,298 @@ function deleteData() {
 
     $('#popup-delete-data').off('click').on('click', function () {
         localStorage.clear();
-        // localStorage.setItem('new_planner', 1);
         window.location.reload();
     });
 }
-function saveJson() {
-    const strPage = $('#json_button_popup').attr('data-page');
-    var strJson = $('#settings_json').val();
-    if (isJsonString(strJson)) {
-        const [bolChangesDetected, arrChanges, objNewData] = compareData(strJson, strPage);
-        $('#accept_changes').show();
 
-        $('#changes').html(
-            arrChanges.map(c => `<li>${c}</li>`).join('')
-        );
-
-        $('#popup-accept').off('click').on('click', function () {
-            if (isJsonString($('#output').html())) {
-                var jsonBlocks = JSON.parse($('#output').html());
-                cleanForWrapped(jsonBlocks);
-            }
-
-            switch (strPage) {
-                case "tracker":
-                    objMistriaData = objNewData;
-
-                    // convert arrays to sets for to remove duplicates 
-                    arrTabs.forEach(function (strTab) {
-                        if (strTab in objMistriaData) {
-                            objMistriaData[strTab] = new Set(objMistriaData[strTab]);
-                        } else {
-                            objMistriaData[strTab] = new Set(objMistriaDataDefault[strTab]);
-                        }
-                    });
-                    objMistriaData.options = ('options' in objMistriaData ? new Set(objMistriaData.options) : new Set(objMistriaDataDefault.options));
-                    objMistriaData.favorites = ('favorites' in objMistriaData ? new Set(objMistriaData.favorites) : new Set());
-
-                    saveData();
-                    break;
-                case "planner":
-                    objMistriaDataPlanner = objNewData;
-                    // convert arrays to sets for to remove duplicates
-                    objMistriaDataPlanner.options = ('options' in objMistriaDataPlanner ? new Set(objMistriaDataPlanner.options) : new Set(objMistriaDataPlannerDefault.options));
-
-                    saveDataPlanner();
-                    break;
-            }
-
-            window.location.reload();
-        });
-    } else {
-        $('#json_alert').addClass('show');
-        $('#json_alert .info').html('JSON code is invalid');
+const SITE_BACKUP_FORMAT = 'mistria_site_backup';
+const SITE_BACKUP_VERSION = 1;
+function readLocalStorageValue(key) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return undefined;
+    try {
+        return JSON.parse(raw);
+    } catch (e) {
+        return raw;
     }
 }
 
-function saveAsJsonFile(strElemID) {
+function collectSiteLocalStorage() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        data[key] = readLocalStorageValue(key);
+    }
+    return data;
+}
 
+function flushCurrentPageData() {
     const strPage = $('#json_button_popup').attr('data-page');
+    try {
+        if (strPage === 'planner' && typeof saveDataPlanner === 'function') {
+            saveDataPlanner();
+        }
+        if (strPage === 'tracker' && typeof saveData === 'function') {
+            saveData();
+        }
+    } catch (e) {
+    }
+}
 
-    var strJson = $('#' + strElemID).val();
-    if (isJsonString(strJson)) {
-        const [bolChangesDetected, arrChanges, objNewData] = compareData(strJson);
+function buildSiteBackup() {
+    return {
+        format: SITE_BACKUP_FORMAT,
+        version: SITE_BACKUP_VERSION,
+        exportedAt: new Date().toISOString(),
+        data: collectSiteLocalStorage(),
+    };
+}
 
-        if (bolChangesDetected) {
-            $('#json_alert').addClass('show').addClass('yellow');
-            $('#json_alert .info').html('You have saved JSON file that contains unsaved changes');
+function getBackupPayload(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    if (obj.format === SITE_BACKUP_FORMAT && obj.data && typeof obj.data === 'object') {
+        return obj.data;
+    }
+    if ('mistria_data' in obj || 'mistria_data_planner' in obj || 'mistria_wrapped' in obj || 'mistria_table' in obj) {
+        return obj;
+    }
+    return null;
+}
+
+function detectSettingsJsonKind(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 'unknown';
+    if (getBackupPayload(obj)) return 'backup';
+    if ('layout' in obj && typeof obj.layout === 'object') return 'planner';
+    if ('schema_version' in obj && ('season' in obj || 'house_upgrade' in obj || 'activeLocation' in obj)) {
+        return 'planner';
+    }
+    const trackerHints = ['gifts', 'museum', 'almanac', 'scrolls', 'animals', 'customization', 'perks', 'perks_disabled', 'dates', 'favorites'];
+    if (trackerHints.some((key) => key in obj)) return 'tracker';
+    if (typeof arrTabs !== 'undefined' && arrTabs.some((tab) => tab in obj)) return 'tracker';
+    return 'unknown';
+}
+
+function writeLocalStorageEntry(key, value) {
+    if (typeof value === 'undefined') return;
+    if (value === null) {
+        localStorage.removeItem(key);
+        return;
+    }
+    localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+}
+
+function applySiteBackup(objBackup) {
+    const data = getBackupPayload(objBackup);
+    if (!data) return false;
+    Object.entries(data).forEach(([key, value]) => writeLocalStorageEntry(key, value));
+    return true;
+}
+
+function applyLegacyTrackerData(objNewData) {
+    writeLocalStorageEntry('mistria_data', objNewData);
+    if (typeof objMistriaData !== 'undefined' && typeof saveData === 'function') {
+        objMistriaData = objNewData;
+        arrTabs.forEach(function (strTab) {
+            if (strTab in objMistriaData) {
+                objMistriaData[strTab] = new Set(objMistriaData[strTab]);
+            } else {
+                objMistriaData[strTab] = new Set(objMistriaDataDefault[strTab]);
+            }
+        });
+        objMistriaData.options = ('options' in objMistriaData ? new Set(objMistriaData.options) : new Set(objMistriaDataDefault.options));
+        objMistriaData.favorites = ('favorites' in objMistriaData ? new Set(objMistriaData.favorites) : new Set());
+        saveData();
+    }
+}
+
+function applyLegacyPlannerData(objNewData) {
+    writeLocalStorageEntry('mistria_data_planner', objNewData);
+    if (typeof objMistriaDataPlanner !== 'undefined' && typeof saveDataPlanner === 'function') {
+        objMistriaDataPlanner = objNewData;
+        objMistriaDataPlanner.options = ('options' in objMistriaDataPlanner ? new Set(objMistriaDataPlanner.options) : new Set(objMistriaDataPlannerDefault.options));
+        saveDataPlanner();
+    }
+}
+
+function compareBackupData(objBackup) {
+    const incoming = getBackupPayload(objBackup) || {};
+    const current = collectSiteLocalStorage();
+    const arrChanges = [];
+    let bolChangesDetected = false;
+    const keys = new Set([...Object.keys(current), ...Object.keys(incoming)]);
+
+    keys.forEach((key) => {
+        const before = current[key];
+        const after = incoming[key];
+        if (typeof after === 'undefined') return;
+        const same = JSON.stringify(before) === JSON.stringify(after);
+        const label = key.replace(/^mistria_/, '').replace(/_/g, ' ');
+        if (same) {
+            arrChanges.push(`${label}: unchanged`);
+        } else {
+            bolChangesDetected = true;
+            arrChanges.push(`<b>${label}: will be updated</b>`);
+        }
+    });
+
+    if (!arrChanges.length) {
+        arrChanges.push('No site data found in this file');
+    }
+
+    return [bolChangesDetected, arrChanges, objBackup];
+}
+
+function downloadJsonFile(objData, strFilename) {
+    const element = document.createElement('a');
+    element.setAttribute(
+        'href',
+        'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(objData, undefined, 4)),
+    );
+    element.setAttribute('download', strFilename);
+    element.style.display = 'none';
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+}
+
+function saveJson(objParsed) {
+    const kind = detectSettingsJsonKind(objParsed);
+    if (kind === 'unknown') {
+        $('#json_alert').addClass('show');
+        $('#json_alert .info').html('Unrecognized JSON. Use a site backup, or an older tracker/planner export.');
+        return;
+    }
+
+    let bolChangesDetected;
+    let arrChanges;
+    let objNewData;
+    if (kind === 'backup') {
+        [bolChangesDetected, arrChanges, objNewData] = compareBackupData(objParsed);
+    } else {
+        [bolChangesDetected, arrChanges, objNewData] = compareData(kind, objParsed);
+    }
+
+    $('#accept_changes').show();
+    $('#changes').html(arrChanges.map((c) => `<li>${c}</li>`).join(''));
+
+    $('#popup-accept').off('click').on('click', function () {
+        if (objImportedSave) {
+            cleanForWrapped(objImportedSave);
         }
 
-        var element = document.createElement('a');
-        element.setAttribute('href', 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(objNewData, undefined, 4)));
-        element.setAttribute('download', `mistria_${strPage}.json`);
+        if (kind === 'backup') {
+            applySiteBackup(objNewData);
+        } else if (kind === 'tracker') {
+            applyLegacyTrackerData(objNewData);
+        } else if (kind === 'planner') {
+            applyLegacyPlannerData(objNewData);
+        }
 
-        element.style.display = 'none';
-        document.body.appendChild(element);
+        window.location.reload();
+    });
+}
 
-        element.click();
+function saveAsJsonFile() {
+    flushCurrentPageData();
+    const backup = buildSiteBackup();
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = String(now.getFullYear());
+    downloadJsonFile(backup, `mistia_app_backup_${dd}${mm}${yyyy}.json`);
+    $('#json_alert').removeClass('show').removeClass('yellow').addClass('show').addClass('green');
+    $('#json_alert .info').html('Saved full site backup (tracker, planner, and other local data)');
+}
 
-        document.body.removeChild(element);
+function importSettingsJsonFile(event) {
+    const file = event?.target?.files?.[0];
+    if (!file) return;
 
-    } else {
+    $('#json_alert').removeClass('show').removeClass('green').removeClass('yellow');
+    $('#json_alert .info').html('');
+
+    const reader = new FileReader();
+    reader.onload = function () {
+        const objParsed = tryParseJson(String(reader.result || ''));
+        if (typeof objParsed === 'undefined') {
+            $('#json_alert').addClass('show');
+            $('#json_alert .info').html('JSON file is invalid');
+            event.target.value = '';
+            return;
+        }
+
+        saveJson(objParsed);
+        event.target.value = '';
+    };
+    reader.onerror = function () {
         $('#json_alert').addClass('show');
-        $('#json_alert .info').html('JSON code is invalid');
+        $('#json_alert .info').html('Could not read JSON file');
+        event.target.value = '';
+    };
+    reader.readAsText(file);
+}
+
+$(document).on('change', '#settings_json_input', importSettingsJsonFile);
+
+const HOUSE_UPGRADE_BY_SIZE = {
+    small: 0,
+    large: 1,
+    large_west: 2,
+    large_west_east: 3,
+};
+
+const FARMHOUSE_DESIGN_IDS = new Set([
+    'stone_cottage',
+    'adobe_one',
+    'adobe_two',
+    'adobe_three',
+    'leafy_cottage_one',
+    'leafy_cottage_two',
+    'leafy_cottage_three',
+    'timbered_one',
+    'timbered_two',
+    'timbered_three',
+    'victorian_one',
+    'victorian_two',
+    'victorian_three',
+]);
+
+function houseUpgradeFromPlayer(player) {
+    if (!player) return null;
+    if (player.upper_floor) return 4;
+    if (Object.prototype.hasOwnProperty.call(HOUSE_UPGRADE_BY_SIZE, player.size_upgrade)) {
+        return HOUSE_UPGRADE_BY_SIZE[player.size_upgrade];
     }
+    return null;
+}
+
+function farmhouseDesignFromPlayer(player) {
+    const design = player?.home_variant;
+    return FARMHOUSE_DESIGN_IDS.has(design) ? design : null;
+}
+
+function dragonStatueRepaired(jsonBlocks) {
+    const game = objGAMEDATA(jsonBlocks);
+    const facts = game?.t2_world_facts;
+    if (facts && Number(facts.progression_repaired_dragon_shrine) > 0) return true;
+    const history = game?.scene_history;
+    return Array.isArray(history) && history.includes('the_unusual_tree_pt_1');
 }
 
 function extractPlannerData(jsonBlocks, strLocation) {
 
+    const inferSoilUnderCrops = strLocation !== 'farm';
     const intCurrentlyDrawingSoil = objMistriaDataPlanner.options.has('mode_wet') ? objSoilIndex.wetSoil : objSoilIndex.soil;
 
     const directions = ['east', 'north', 'west', 'south'];
     const objLocation = objLOCATION(jsonBlocks, strLocation);
     let objLayout = {};
-    let setItems = new Set();
     let setItemsSkipped = new Set();
     let intCountTotal = 0;
 
-    if (objLocation) {
-        objLocation['object_list'].forEach(function (objItem) {
+        if (objLocation) {
+        const importPlannerObjects = (objectList, originX, originY) => {
+        objectList.forEach(function (objItem) {
 
             const strItemKey = objItem['object_id'];
 
@@ -817,37 +912,25 @@ function extractPlannerData(jsonBlocks, strLocation) {
                 return;
             }
 
-            setItems.add(strItemKey)
             const intItemIndex = objItemKeyDict[strItemKey][0];
 
             let strDirection = false;
             let strColor = false;
 
-            let x = objItem['top_left_x'];
-            let y = objItem['top_left_y'];
+            let x = originX + Number(objItem['top_left_x']);
+            let y = originY + Number(objItem['top_left_y']);
 
-            //draw soil underneath
-            if (objSpriteCategories.crops.includes(intItemIndex)) {
-
-                if (!('none' in objLayout)) {
-                    objLayout['none'] = {}
-                }
-
-                if (!(objSoilIndex.soil in objLayout['none'])) {
-                    objLayout['none'][objSoilIndex.soil] = []
-                }
-                objLayout['none'][objSoilIndex.soil].push([x, y]);
-
+            if (inferSoilUnderCrops && objSpriteCategories.crops.includes(intItemIndex)) {
+                objLayout.none ??= {};
+                objLayout.none[objSoilIndex.soil] ??= [];
+                objLayout.none[objSoilIndex.soil].push([x, y]);
                 if (intCurrentlyDrawingSoil === objSoilIndex.wetSoil) {
-                    if (!(objSoilIndex.wetSoil in objLayout['none'])) {
-                        objLayout['none'][objSoilIndex.wetSoil] = []
-                    }
-                    objLayout['none'][objSoilIndex.wetSoil].push([x, y]);
+                    objLayout.none[objSoilIndex.wetSoil] ??= [];
+                    objLayout.none[objSoilIndex.wetSoil].push([x, y]);
                 }
             }
 
-            if (objSpriteCategories.trees.includes(intItemIndex)) {
-                //no clue why
+            if (itemUsesTreeFootprint(intItemIndex)) {
                 x = x + 2;
                 y = y + 2;
             }
@@ -855,14 +938,22 @@ function extractPlannerData(jsonBlocks, strLocation) {
             if (typeof objItem["cardinal_index"] !== 'undefined') {
                 strDirection = directions[objItem["cardinal_index"]];
             }
-            if (typeof objItem["variant"] !== 'undefined') {
+            if (typeof objItem["variant"] !== 'undefined' && objBuild.objVariants[strItemKey]) {
                 strColor = objBuild.objVariants[strItemKey][objItem["variant"]];
             }
+            if (
+                !strColor
+                && typeof objItem["variant_idx"] === 'number'
+                && typeof sprites !== 'undefined'
+                && sprites.hasSpriteVariants(objKeyItemDict[intItemIndex].at(-1))
+            ) {
+                strColor = `v${Math.min(99, Math.max(0, Math.round(objItem["variant_idx"] * 100)))}`;
+            }
 
-            if (typeof strDirection === 'undefined' || !strDirection) {
+            if (!strDirection) {
                 strDirection = 'none';
             }
-            if (typeof strColor === 'undefined' || !strColor) {
+            if (!strColor) {
                 strColor = 'none';
             }
 
@@ -885,22 +976,153 @@ function extractPlannerData(jsonBlocks, strLocation) {
             }
             objLayout[strDirection_Color][intItemIndex].push([x, y]);
             intCountTotal++;
-        });
 
-        return [objLayout, setItems.size, intCountTotal, setItemsSkipped];
+            const nested = objItem.sub_grid_blob?.object_list;
+            if (nested?.length) importPlannerObjects(nested, x, y);
+        });
+        };
+        importPlannerObjects(objLocation['object_list'], 0, 0);
+
+        return [objLayout, intCountTotal, setItemsSkipped];
     }
-    return [false, 0];
+    return [false];
+}
+
+const PLANNER_SURFACE_LOCATIONS = {
+    farmhouse: 'player_home',
+    farmhouse_north: 'player_home_north',
+    farmhouse_east: 'player_home_east',
+    farmhouse_west: 'player_home_west',
+    farmhouse_upper: 'player_home_upper_central',
+    farmhouse_east_upper: 'player_home_upper_east',
+    farmhouse_west_upper: 'player_home_upper_west',
+};
+const PLANNER_LOCATION_MAP = { farm: 'farm', ...PLANNER_SURFACE_LOCATIONS };
+function extractTrackerImport(jsonBlocks) {
+    const player = objPLAYER(jsonBlocks);
+    const objExtracted = {
+        gifts: extractGiftKeys(objNPC(jsonBlocks)) || false,
+        museum: objMUSEUM(jsonBlocks) || false,
+        almanac: extractAlmanacKeys(player?.['items_acquired']) || false,
+        scrolls: player?.['morning_recipe_unlocks'] || false,
+        animals: extractAnimalData(player) || false,
+        customization: player?.['cosmetic_unlocks'] || false,
+        perks: extractPerksData(player) || false,
+        perks_disabled: extractPerksData(player, true) || false,
+        dates: extractDatePhotoKeys(player?.['date_history']),
+    };
+
+    const objData = snapshotTrackerData();
+    const arrFound = [];
+    const arrMissing = [];
+    arrTabs.forEach(function (strTab) {
+        if (objExtracted[strTab]) {
+            arrFound.push(`${objExtracted[strTab].length} ${strTab} items were found`);
+            objData[strTab] = [...new Set(objExtracted[strTab])];
+        } else {
+            arrMissing.push(strTab);
+        }
+    });
+
+    return { data: objData, found: arrFound, missing: arrMissing };
+}
+
+function extractPlannerImport(jsonBlocks, farmBin) {
+    const objData = snapshotPlannerData(objMistriaDataPlanner);
+    objData.schema_version = 2;
+
+    const setItemsSkipped = new Set();
+    let intImportedLocations = 0;
+    let intImportedItems = 0;
+    let farmTerrainInfo = null;
+    Object.entries(PLANNER_LOCATION_MAP).forEach(([plannerLocation, saveLocation]) => {
+        const [layout, countTotal, skipped] = extractPlannerData(jsonBlocks, saveLocation);
+        if (!layout) return;
+        objData.layout[intSaveSlot][plannerLocation] = layout;
+        intImportedLocations++;
+        intImportedItems += countTotal;
+        skipped.forEach(item => setItemsSkipped.add(item));
+    });
+    const farmRecord = objLOCATION(jsonBlocks, 'farm');
+    if (farmRecord && farmBin) {
+        objData.layout[intSaveSlot].farm ??= {};
+        farmTerrainInfo = applyFarmTerrainToLayout(
+            objData.layout[intSaveSlot].farm,
+            farmBin,
+            farmRecord,
+        );
+        intImportedItems += farmTerrainInfo.added;
+    }
+    const objInfoGameData = objGAMEDATA(jsonBlocks);
+
+    const arrSeasons = ['spring', 'summer', 'fall', 'winter'];
+    const intSeason = objInfoGameData['t2_world_facts']['season'];
+    objData.season = arrSeasons[Math.floor(((intSeason / 86400)) / 28)];
+
+    const player = objPLAYER(jsonBlocks);
+    const houseUpgrade = houseUpgradeFromPlayer(player);
+    const farmhouseDesign = farmhouseDesignFromPlayer(player);
+    if (houseUpgrade !== null) objData.house_upgrade = houseUpgrade;
+    if (farmhouseDesign) objData.farmhouse_design = farmhouseDesign;
+    const statueRepaired = dragonStatueRepaired(jsonBlocks);
+    if (statueRepaired) {
+        if (!objData.options.includes('mode_repaired_statue')) {
+            objData.options.push('mode_repaired_statue');
+        }
+    } else {
+        objData.options = objData.options.filter(option => option !== 'mode_repaired_statue');
+    }
+    const findSurfaceItem = (kind, style) => {
+        const entries = Object.entries(objRoomPlanner?.surfaces?.[kind] || {});
+        return entries.find(([, surface]) => surface.style === style)?.[0];
+    };
+    Object.entries(PLANNER_SURFACE_LOCATIONS).forEach(([plannerLocation, saveLocation]) => {
+        objData.locations[plannerLocation] ??= {};
+        const flooringStyle = player?.floorings?.[saveLocation]?.flooring;
+        const wallpaperStyle = player?.wallpapers?.[saveLocation]?.wallpaper;
+        const flooringItem = findSurfaceItem('flooring', flooringStyle);
+        const wallpaperItem = findSurfaceItem('wallpaper', wallpaperStyle);
+        if (flooringItem) objData.locations[plannerLocation].flooring = flooringItem;
+        if (wallpaperItem) objData.locations[plannerLocation].wallpaper = wallpaperItem;
+    });
+
+    const ok = !!(intImportedLocations || (farmTerrainInfo && farmTerrainInfo.added));
+    const arrFound = [];
+    if (ok) {
+        if (intImportedLocations) {
+            arrFound.push(`${intImportedItems} items were found across ${intImportedLocations} locations`);
+        }
+        if (farmTerrainInfo && (farmTerrainInfo.dirt || farmTerrainInfo.soil)) {
+            const terrainParts = [];
+            if (farmTerrainInfo.dirt) terrainParts.push(`${farmTerrainInfo.dirt} dirt path tiles`);
+            if (farmTerrainInfo.soil) terrainParts.push(`${farmTerrainInfo.soil} tilled soil tiles`);
+            arrFound.push(`Farm terrain: ${terrainParts.join(', ')}`);
+        }
+        if (houseUpgrade !== null) {
+            arrFound.push(`House upgrade ${houseUpgrade + 1}${farmhouseDesign ? `, ${farmhouseDesign}` : ''}`);
+        }
+        arrFound.push(statueRepaired ? 'Dragon statue is repaired' : 'Dragon statue is still broken');
+        if (setItemsSkipped.size) {
+            arrFound.push(`Some items couldn't be placed - ${[...setItemsSkipped].join(', ')}`)
+        }
+    }
+
+    return { data: objData, found: arrFound, skipped: setItemsSkipped, ok };
+}
+
+function showMissingData(strText) {
+    $('#extracting_alert').addClass('show');
+    $('#extracting_alert .info').append(strText);
+    $('#extracting_alert .info').append('</br>');
 }
 
 $(function () {
     $("#save_input").on("change", function (event) {
-        $('#parsing_alert').removeClass('show');
-        $('#parsing_alert .info').html('');
         $('#json_alert').removeClass('show').removeClass('green').removeClass('yellow');
         $('#json_alert .info').html('');
         $('#extracting_alert').removeClass('show').removeClass('green').removeClass('yellow');
         $('#extracting_alert .info').html('');
-        $("#output").hide();
+        objImportedSave = null;
         let file = event.target.files[0];
         if (!file) return;
 
@@ -911,125 +1133,52 @@ $(function () {
             try {
                 let arrayBuffer = e.target.result;
                 let byteArray = new Uint8Array(arrayBuffer);
-                let jsonBlocks = decodeSave(byteArray).records;
+                const decodedSave = decodeSave(byteArray);
+                let jsonBlocks = decodedSave.records;
+                const farmBin = decodedSave.farm;
 
                 $("#json_button_popup").removeClass("loading");
 
                 if (jsonBlocks && Object.keys(jsonBlocks).length) {
                     const strPage = $('#json_button_popup').attr('data-page');
-                    // console.log(jsonBlocks)
-
-                    let objOldData = {};
                     let arrFound = [];
-                    let setItemsSkipped;
-                    let bolShowError = false;
+                    let bolFullSuccess = false;
+                    let objImportData = null;
 
                     switch (strPage) {
-                        case "tracker":
-                            let objMistriaDataExtracted = {
-                                gifts: extractGiftKeys(objNPC(jsonBlocks)) || false,
-                                museum: objMUSEUM(jsonBlocks) || false,
-                                almanac: extractAlmanacKeys(objPLAYER(jsonBlocks)['items_acquired']) || false,
-                                scrolls: objPLAYER(jsonBlocks)['morning_recipe_unlocks'] || false,
-                                animals: extractAnimalData(objPLAYER(jsonBlocks)) || false,
-                                customization: objPLAYER(jsonBlocks)['cosmetic_unlocks'] || false,
-                                perks: extractPerksData(objPLAYER(jsonBlocks)) || false,
-                                perks_disabled: extractPerksData(objPLAYER(jsonBlocks), true) || false,
+                        case "tracker": {
+                            const result = extractTrackerImport(jsonBlocks);
+                            arrFound.push(...result.found);
+                            if (result.found.length) {
+                                objImportData = result.data;
                             }
-
-                            arrTabs.forEach(function (strTab) {
-                                if (strTab in objMistriaData) {
-                                    objOldData[strTab] = [...objMistriaData[strTab]];
-                                }
+                            result.missing.forEach((strTab) => {
+                                showMissingData(`Couldn't find ${strTab} data`);
                             });
-                            objOldData.options = [...objMistriaData.options];
-                            objOldData.favorites = [...objMistriaData.favorites];
-                            if ('sort' in objMistriaData) {
-                                objOldData.sort = objMistriaData.sort;
-                            }
-                            if ('tab' in objMistriaData) {
-                                objOldData.tab = objMistriaData.tab;
-                            }
-
-                            arrTabs.forEach(function (strTab) {
-                                if (objMistriaDataExtracted[strTab]) {
-                                    arrFound.push(`${objMistriaDataExtracted[strTab].length} ${strTab} items were found`);
-                                    objOldData[strTab] = [...new Set(objMistriaDataExtracted[strTab])];
-                                    $('#settings_json').val(JSON.stringify(objOldData, undefined, 4));
-
-                                } else {
-                                    bolShowError = true;
-                                    $('#extracting_alert').addClass('show');
-                                    $('#extracting_alert .info').append(`Couldn't find ${strTab} data`);
-                                    $('#extracting_alert .info').append('</br>');
-                                }
-                            });
+                            bolFullSuccess = !result.missing.length;
                             break;
-                        case "planner":
-                            objOldData.options = [...objMistriaDataPlanner.options];
-
-                            if ('season' in objMistriaDataPlanner) {
-                                objOldData.season = objMistriaDataPlanner.season;
-                            }
-
-                            if ('house_upgrade' in objMistriaDataPlanner) {
-                                objOldData.house_upgrade = objMistriaDataPlanner.house_upgrade;
-                            }
-
-                            if ('multiplier' in objMistriaDataPlanner) {
-                                objOldData.multiplier = objMistriaDataPlanner.multiplier;
-                            }
-
-                            if ('offsetCanvas' in objMistriaDataPlanner) {
-                                objOldData.offsetCanvas = JSON.parse(JSON.stringify(objMistriaDataPlanner.offsetCanvas));
-                            }
-
-                            if ('layout' in objMistriaDataPlanner) {
-                                objOldData.layout = JSON.parse(JSON.stringify(objMistriaDataPlanner.layout));
-                            }
-
-                            const [objLayout, intCountItems, intCountTotal, setItemsSkippedTemp] = extractPlannerData(jsonBlocks, 'farm');
-                            setItemsSkipped = setItemsSkippedTemp;
-                            const objInfoGameData = objGAMEDATA(jsonBlocks);
-
-                            const arrSeasons = ['spring', 'summer', 'fall', 'winter'];
-                            const intSeason = objInfoGameData['t2_world_facts']['season'];
-                            const intCurrentSeason = arrSeasons[Math.floor(((intSeason / 86400)) / 28)];
-                            objOldData.season = intCurrentSeason;
-
-                            if (objLayout) {
-                                objOldData.layout[intSaveSlot].farm = objLayout;
-
-                                arrFound.push(`${intCountItems} different items were found, ${intCountTotal} in total`);
-                                if (setItemsSkipped.size) {
-                                    arrFound.push(`Some items couldn't be placed - ${[...setItemsSkipped].join(', ')}`)
-                                }
-                                // objOldData[strTab] = [...new Set(objMistriaDataExtracted[strTab])];
-                                $('#settings_json').val(JSON.stringify(objOldData, undefined, 4));
-
+                        }
+                        case "planner": {
+                            const result = extractPlannerImport(jsonBlocks, farmBin);
+                            if (result.ok) {
+                                arrFound.push(...result.found);
+                                objImportData = result.data;
                             } else {
-                                bolShowError = true;
-                                $('#extracting_alert').addClass('show');
-                                $('#extracting_alert .info').append(`Couldn't find layout data`);
-                                $('#extracting_alert .info').append('</br>');
+                                showMissingData(`Couldn't find layout data`);
                             }
-
+                            bolFullSuccess = result.ok && !result.skipped.size;
                             break;
+                        }
                     }
 
-                    if (bolShowError) {
-                        showParsingError();
-                    }
+                    objImportedSave = jsonBlocks;
 
-                    if (typeof jsonBlocks === 'object') {
-                        $('#output').show().text(JSON.stringify(jsonBlocks, null, 2));
-                    }
-
-                    if (arrFound.length) {
-                        $('#json_alert .info').html(`Data extraction was ${(strPage === 'planner' && !setItemsSkipped.size) || arrFound.length == arrTabs.length ? '' : 'partly'} succesful. Click "Save" to store changes:</br>
+                    if (arrFound.length && objImportData) {
+                        $('#json_alert .info').html(`Data extraction was ${bolFullSuccess ? '' : 'partly'} succesful:</br>
                             ${arrFound.join('</br>')}`
                         );
                         $('#json_alert').addClass('show').addClass('yellow');
+                        saveJson(objImportData);
                     } else {
                         $('#json_alert .info').html('Couldn\'t retrieve data')
                         $('#json_alert').addClass('show')
@@ -1038,7 +1187,6 @@ $(function () {
                 } else {
                     $('#extracting_alert').addClass('show');
                     $('#extracting_alert .info').html('Failed to decode file');
-                    showParsingError()
                 }
 
             } catch (err) {
@@ -1046,7 +1194,6 @@ $(function () {
                 $('#extracting_alert').addClass('show');
                 $('#extracting_alert .info').html("Failed to decode file:\n" + err);
                 console.log(err)
-                showParsingError()
             }
         };
         reader.readAsArrayBuffer(file);

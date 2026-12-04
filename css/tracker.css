@@ -5,6 +5,7 @@
 .wrapped_show,
 .scrolls_show,
 .perks_show,
+.dates_show,
 .animals_show {
     display: none;
 }
@@ -16,6 +17,7 @@
 #page.wrapped .wrapped_show,
 #page.scrolls .scrolls_show,
 #page.perks .perks_show,
+#page.dates .dates_show,
 #page.animals .animals_show {
     display: block;
 }
@@ -27,6 +29,7 @@
 #page.wrapped span.wrapped_show,
 #page.scrolls span.scrolls_show,
 #page.perks span.perks_show,
+#page.dates span.dates_show,
 #page.animals span.animals_show {
     display: inline;
 }
@@ -256,7 +259,7 @@ input[type="checkbox"].styled:checked+label {
 #page.wrapped label[for="mode_chbexpand_switches"],
 #page.mode_list #filter_content .switches .switch_wrap:is(.switch_wrap_name, .switch_wrap_mini),
 #page.mode_disable_tooltip #filter_content .switches .switch_wrap.switch_wrap_mini_tooltip,
-#page.wrapped #filter_content .switches .switch_wrap:not(.switch_wrap_dark, .switch_wrap_stars) {
+#page.wrapped #filter_content .switches .switch_wrap:not(.switch_wrap_dark) {
     display: none;
 }
 
