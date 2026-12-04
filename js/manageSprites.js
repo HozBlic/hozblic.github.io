@@ -170,25 +170,40 @@ class SpriteStore {
                         }
                     ,[])
 
-                    seasons.forEach(season => {
-                        if (object.sprites[season] && matchedColors.length) {
-                            matchedColors.forEach(([color, index]) => {
-                                variations[`${color}_south_${season}`] = {
-                                    sprite: object.sprites[season][index],
-                                    door_closed: object.door_closed[index],
-                                    farm_plate: object.farm_plate,
-                                    farm_bell: object.stable?.farm_bell ? {sprite: object.stable.farm_bell.idle, offset: object.stable.farm_bell.offset} : null,
-                                    ramp: Array.isArray(object?.ramps) && object.ramps[index]
-                                }
-                            })
-                        } else {
-                            seasons.forEach(season => {
-                                if (object.sprites[season]) {
-                                    variations[`south_${season}`] = object.sprites[season]
-                                }
-                            })
-                        }
-                    })
+                    // No color in the sprite name (mini museum): still attach its door.
+                    if (!matchedColors.length && object.door_closed) {
+                        seasons.forEach(season => {
+                            const seasonSprites = object.sprites[season]
+                            if (!seasonSprites) return
+                            variations[`south_${season}`] = {
+                                sprite: lastSprite(seasonSprites),
+                                door_closed: lastSprite(object.door_closed),
+                                farm_plate: object.farm_plate,
+                                farm_bell: object.stable?.farm_bell ? {sprite: object.stable.farm_bell.idle, offset: object.stable.farm_bell.offset} : null,
+                                ramp: Array.isArray(object.ramps) ? lastSprite(object.ramps) : object.ramps
+                            }
+                        })
+                    } else {
+                        seasons.forEach(season => {
+                            if (object.sprites[season] && matchedColors.length) {
+                                matchedColors.forEach(([color, index]) => {
+                                    variations[`${color}_south_${season}`] = {
+                                        sprite: object.sprites[season][index],
+                                        door_closed: object.door_closed[index],
+                                        farm_plate: object.farm_plate,
+                                        farm_bell: object.stable?.farm_bell ? {sprite: object.stable.farm_bell.idle, offset: object.stable.farm_bell.offset} : null,
+                                        ramp: Array.isArray(object?.ramps) && object.ramps[index]
+                                    }
+                                })
+                            } else {
+                                seasons.forEach(innerSeason => {
+                                    if (object.sprites[innerSeason]) {
+                                        variations[`south_${innerSeason}`] = object.sprites[innerSeason]
+                                    }
+                                })
+                            }
+                        })
+                    }
                 } else {
                     seasons.forEach(season => {
                         if (object.sprites[season]) {
