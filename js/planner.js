@@ -6141,7 +6141,7 @@ $(function () {
             fetchJson('../json/rooms_planner.json?v=1'),
             fetchJson('../json/dict.json?v=5'),
             fetchJson('../json/dict_reverse.json?v=5'),
-            fetchJson('../json/categories.json?v=6'),
+            fetchJson('../json/categories.json?v=7'),
             fetchJson('../json/zindexes.json?v=3'),
             fetchJson('../json/collision.json'),
             fetchJson('../json/collision_houseupgrade.json'),

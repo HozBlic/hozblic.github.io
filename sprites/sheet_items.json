@@ -98320,7 +98320,7 @@
         }
     },
     "meta": {
-        "image": "sheet_items.png?v=1",
+        "image": "sheet_items.png",
         "format": "RGBA8888",
         "size": {
             "w": 4096,
