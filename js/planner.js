@@ -3265,7 +3265,7 @@ function generateTempSection(objSection = false, objCellCoord = false, bolHighli
             .reduce((acc, obj) => (
                 Object.entries(obj).forEach(([k, { coord }]) => {
                     const key = coord.join(','); // "x,y"
-                    if (arrDefaultElements.includes(key)) {
+                    if (strActiveLocation === 'farm' && arrDefaultElements.includes(key)) {
                         return;
                     }
 
@@ -3609,7 +3609,7 @@ function updateChecklist() {
                 }
                 coords.forEach((arrCoord) => {
                     const key = arrCoord.join(','); // "x,y"
-                    if (arrDefaultElements.includes(key)) {
+                    if (strActiveLocation === 'farm' && arrDefaultElements.includes(key)) {
                         return;
                     }
                     objItemsForChecklist[intItemIndex].push(arrCoord)
