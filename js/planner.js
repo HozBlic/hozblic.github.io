@@ -4344,7 +4344,6 @@ function createTipDirection(intItemIndex) {
     return $objTip.prop('outerHTML');
 }
 
-async function loadMenuItems() {
 function addSurfaceTab(kind, label, icon) {
     const wrapper = $('<div>', { class: 'dropdown_wrap surface_tab', id: `tab_dropdown_${kind}` });
     wrapper.append(`
@@ -5784,7 +5783,6 @@ function versionControl(strAction = false) {
     updateChecklist();
 }
 
-function saveDataPlanner(bolUpdateGrids = false, bolVersionChange = false) {
 function canonicalHistorySnapshot(value) {
     if (Array.isArray(value)) {
         const items = value.map(canonicalHistorySnapshot);
@@ -6480,7 +6478,6 @@ $(function () {
                     } else if (strMode === 'selection_mode') {
 
                         if (bolIsDraggingSection) {
-                            if (objStartCellCoord.x === objCurrentCellCoord.x && objStartCellCoord.y === objCurrentCellCoord.y) {
                             if (!bolSectionLeftStartCell && objStartCellCoord.x === objCurrentCellCoord.x && objStartCellCoord.y === objCurrentCellCoord.y) {
                                 return;
                             }

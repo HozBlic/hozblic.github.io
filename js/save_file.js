@@ -453,7 +453,6 @@ function openJsonPopup() {
     $('#json_button_popup').show();
 }
 
-function isJsonString(str) {
 function tryParseJson(str) {
     try {
         return JSON.parse(str);
