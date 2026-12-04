@@ -328,9 +328,10 @@ class SpriteStore {
 
             for(let ord = 0; ord <= 15; ord++) {
                 const fenceKey = `${furnitureKey}_${ord}`
-                const fenceSprite = `${fenceSpriteBase}_${ord}`
+                const texture = this.textures[`${fenceSpriteBase}_${ord}`] || this.textures[fenceSpriteBase]
+                if (!texture) continue
                 this.setSingleObjectData(
-                    {name: `${fenceKey}_${variationKey}`, ...defaults, ...furnitureData, ...variation, texture: this.textures[fenceSprite]
+                    {name: `${fenceKey}_${variationKey}`, ...defaults, ...furnitureData, ...variation, texture
                 })
             }
         })
@@ -477,7 +478,7 @@ class SpriteStore {
         const fetchJson = (url) => fetch(url).then((response) => response.json())
         // this.spriteSheetMeta = await (await fetch('../json/sheet_sprites.json')).json()
         ;[this.textureSheet, this.objectData, this.tileSpriteMeta] = await Promise.all([
-            PIXI.Assets.load('../sprites/sheet_items.json?v=5'),
+            PIXI.Assets.load('../sprites/sheet_items.json?v=6'),
             fetchJson('../sprites/fiddle_sprites.json?v=4'),
             fetchJson('../sprites/sheet_exterior.json?v=2'),
         ])
@@ -622,7 +623,7 @@ class SpriteStore {
         // TODO remove fallback
         possibleKeys = Array.from(new Set([textureKey, ...possibleKeys, ...directionSeasonCombos.map(combo => `${textureKey}_${combo}`)])) // dedupe
 
-        const foundKey = possibleKeys.find(key => this.singleObjectData[key])
+        const foundKey = possibleKeys.find(key => this.singleObjectData[key]?.texture)
         const foundObject = this.singleObjectData[foundKey]
         const foundTexture = foundObject?.texture
 
