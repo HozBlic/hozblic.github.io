@@ -4,11 +4,10 @@ const arrObtain = [
 
     "Chicken Statue",
     "Treasure Box",
-    "Treasure Chests",
     "Wishing Well",
     "spacing",
 
-    "Ship a",
+    ["Ship a", "Ship an item"],
     "Birthday gift",
     "Quest",
     "Request",
@@ -40,8 +39,7 @@ const arrObtain = [
     "Ranching",
     "spacing",
 
-    "Breaking objects",
-    "Destroying crystals",
+    ["Breaking", "Breaking objects"],
     "Mimics",
     "Mining",
     "Slaying",
@@ -54,9 +52,8 @@ const arrObtain = [
     "spacing",
 
     "Cutting Grass",
-    "Cutting trees/branches",
-    "Large Stumps",
-    "Regular Stumps and Trees",
+    "Cutting Down Trees and Branches",
+    "Cutting Down Big Stumps",
     "spacing",
 ]
 
@@ -64,17 +61,15 @@ const arrObtainEasy = [
     "Archaeology",
     "Balor's Wagon",
     "Blacksmith",
-    "Breaking objects",
     "Bug Catching",
     "Carpenter",
     "Cooking",
     "Cutting Grass",
-    "Cutting trees/branches",
+    "Cutting Down Trees and Branches",
     "Vera's Stall",
     "Wheedle's Stall",
     "Darcy's Stall",
     "Merri's Stall",
-    "Destroying crystals",
     "Diving",
     "Farming",
     "Fishing",
@@ -82,11 +77,10 @@ const arrObtainEasy = [
     "General Store",
     "Harvesting",
     "Hayden's Shop",
-    "Large Stumps",
+    "Cutting Down Big Stumps",
     "Milling",
     "Mining",
     "Ranching",
-    "Regular Stumps and Trees",
     "Slaying",
     "Tackle Shop",
     "The Inn",
@@ -3859,12 +3853,13 @@ function loadMenuItems() {
 
 
     // create menu checkboxes
-    arrObtain.forEach(function (strObtain, i) {
-        if (strObtain === 'spacing') {
+    arrObtain.forEach(function (obtain, i) {
+        if (obtain === 'spacing') {
             $('#checkbox_filter_items').append(`<div class="spacing"></div>`)
         } else {
+            const [strObtain, strLabel] = Array.isArray(obtain) ? obtain : [obtain, obtain];
             $('#checkbox_filter_items').append(`<input value="${strObtain.replace('\'', '')}" type='checkbox' class="styled obtain_cbx" id="chb_${i}"></input>
-                <label for="chb_${i}">${strObtain == 'Ship a' ? 'Ship an item' : strObtain}</label>`);
+                <label for="chb_${i}">${strLabel}</label>`);
         }
     });
 
