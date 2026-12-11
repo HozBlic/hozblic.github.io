@@ -3086,7 +3086,42 @@ function applyPlannerItemPosition(sprite, intItemIndex, x, y) {
     if (slot) raiseAboveHost(sprite, slot);
 }
 
-function checkTileHasCollision(objSelection, bolUseDiggableGrid = true, intItemIndex = false) {
+function ruleTokenAt(ruleGrid, localX, localY, direction) {
+    if (typeof ruleGrid === 'string') return ruleGrid.charAt(0) || 'F';
+    if (!Array.isArray(ruleGrid) || !ruleGrid.length) return 'F';
+
+    const height = ruleGrid.length;
+    const width = ruleGrid[0].length;
+    const facing = direction && direction !== 'none' ? direction : 'south';
+    if (facing === 'south') return ruleGrid[localY]?.[localX] || 'F';
+
+    for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+            const rotated = rotateChildCell(x, y, width, height, facing);
+            if (rotated.x === localX && rotated.y === localY) return ruleGrid[y][x];
+        }
+    }
+    return 'F';
+}
+
+function roomCellAllowsRule(x, y, token) {
+    if (token === 'A') return true;
+    const grid = token === 'W' ? arrGrid_RoomWall : arrGrid_RoomFloor;
+    return grid?.[y]?.[x] === 1;
+}
+
+function footprintBreaksRuleGrid(objSelection, ruleGrid, direction) {
+    for (let y = objSelection.y0; y <= objSelection.y1; y++) {
+        for (let x = objSelection.x0; x <= objSelection.x1; x++) {
+            if (y < 0 || x < 0 || arrGrid_RoomFloor[y]?.[x] === undefined) continue;
+            const token = ruleTokenAt(ruleGrid, x - objSelection.x0, y - objSelection.y0, direction);
+            if (!roomCellAllowsRule(x, y, token)) return true;
+        }
+    }
+    return false;
+}
+
+function checkTileHasCollision(objSelection, bolUseDiggableGrid = true, intItemIndex = false, direction = 'south', sprite = null) {
     // return false;
 
     if (bolUseDiggableGrid) {
@@ -3101,6 +3136,10 @@ function checkTileHasCollision(objSelection, bolUseDiggableGrid = true, intItemI
             ) {
                 placementGrid = arrGrid_GreenhouseCrop;
             } else {
+                const ruleGrid = furnitureRecord(intItemIndex)?.rule_grid || sprite?.meta?.rule_grid;
+                if (ruleGrid && arrGrid_RoomFloor && arrGrid_RoomWall) {
+                    return footprintBreaksRuleGrid(objSelection, ruleGrid, direction);
+                }
                 placementGrid = objSpriteCategories.wall.includes(intItemIndex)
                     ? arrGrid_RoomWall
                     : arrGrid_RoomFloor;
@@ -4219,7 +4258,7 @@ function updateTempCollisions(objPosition = false) {
                         bolHitsElement = true;
                     }
 
-                } else if (checkTileHasCollision(objItemArea, true, intItemIndex)) {
+                } else if (checkTileHasCollision(objItemArea, true, intItemIndex, strDirection, sprite)) {
                     //hits predefined untouchable cells
                     bolHitsElement = true;
 
