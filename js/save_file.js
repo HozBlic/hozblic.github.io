@@ -360,6 +360,17 @@ function extractGiftKeys(objNpcs) {
     }
 }
 
+function datePhotoEntries(jsonBlocks) {
+    const history = objPLAYER(jsonBlocks)?.date_history;
+    const photoRecord = jsonBlocks?.date_photos;
+    const photos = Array.isArray(photoRecord) ? photoRecord : photoRecord?.photos;
+    if (!Array.isArray(history) && !Array.isArray(photos)) return false;
+    return [
+        ...(Array.isArray(history) ? history : []),
+        ...(Array.isArray(photos) ? photos : []),
+    ];
+}
+
 function extractDatePhotoKeys(arrDateHistory) {
     if (!Array.isArray(arrDateHistory)) return false;
     const objPhotoItems = objTabs.dates.info.photo_items;
@@ -1008,7 +1019,7 @@ function extractTrackerImport(jsonBlocks) {
         customization: player?.['cosmetic_unlocks'] || false,
         perks: extractPerksData(player) || false,
         perks_disabled: extractPerksData(player, true) || false,
-        dates: extractDatePhotoKeys(player?.['date_history']),
+        dates: extractDatePhotoKeys(datePhotoEntries(jsonBlocks)),
     };
 
     const objData = snapshotTrackerData();
